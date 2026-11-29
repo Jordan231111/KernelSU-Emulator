@@ -32,8 +32,8 @@ CALLS = [
 
 
 def main():
-    if frida.__version__ != "17.26.3" or importlib.metadata.version("frida-tools") != "14.13.1":
-        raise SystemExit("This measured correction targets Frida 17.26.3 / tools 14.13.1")
+    if frida.__version__ != "17.28.1" or importlib.metadata.version("frida-tools") != "14.13.2":
+        raise SystemExit("This measured correction targets Frida 17.28.1 / tools 14.13.2")
     path = Path(frida_tools.__file__).parent / "bridges/java.js"
     data = path.read_bytes()
     original = data.replace(NEW.encode(), OLD.encode())

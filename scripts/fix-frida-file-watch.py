@@ -19,8 +19,8 @@ def main():
     if sys.platform != "darwin":
         print("Native file watching retained on this platform")
         return
-    if importlib.metadata.version("frida-tools") != "14.13.1":
-        raise SystemExit("This correction targets frida-tools 14.13.1")
+    if importlib.metadata.version("frida-tools") != "14.13.2":
+        raise SystemExit("This correction targets frida-tools 14.13.2")
     root = Path(frida_tools.__file__).parent
     updates = []
     for name, checksum in ORIGINALS.items():

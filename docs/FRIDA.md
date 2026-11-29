@@ -1,16 +1,9 @@
-# Frida on the qualified MuMu installation
+# Frida on MuMu
 
-The existing desktop client/Python **17.26.3**, frida-tools **14.13.1**, and
-matching undetected-frida Android kit remain installed. No second client or
-server version was installed. The local inventory is `~/Documents/temp/RE_TOOLS_INVENTORY.md`.
-
-Upstream Frida 17.27.3 is newer. This audit retains the user's matched 17.26.3
-client/server/gadget/inject set and its measured ELF-discovery, libc, stat-reader,
-TinyCC/Capstone, instruction-trace and CLI lifecycle corrections. The later
-[release notes](https://frida.re/news/2026/11/19/frida-17-27-3-released/)
-do not establish a repair for the Java/child-gating failure reproduced below.
-Upgrading one binary would discard the qualified pairing without establishing
-compatibility of the other components.
+Use undetected-frida **17.28.1** for the client, server, Gadget and inject binaries,
+with **frida-tools 14.13.2**. The primary Python and isolated IL2CPP CLI environment
+use the same versions and host compatibility repairs. The local inventory is
+`~/Documents/temp/RE_TOOLS_INVENTORY.md`.
 
 ## Device setup and Gadget
 
@@ -27,7 +20,7 @@ that block reuses the running server. A userdata reset requires installation aga
 To deploy or replace it from the matching ARM64 kit:
 
     adb devices -l
-    adb -s "$RE_ANDROID_SERIAL" push "$HOME/Documents/temp/undetected-frida-17.26.3/undetected-frida-server-17.26.3-android-arm64" /data/local/tmp/uf-server.new
+    adb -s "$RE_ANDROID_SERIAL" push "$HOME/Documents/temp/undetected-frida-17.28.1/undetected-frida-server-17.28.1-android-arm64" /data/local/tmp/uf-server.new
     adb -s "$RE_ANDROID_SERIAL" shell "su -c 'pkill -x uf-server || true'"
     adb -s "$RE_ANDROID_SERIAL" shell "su -c 'chmod 755 /data/local/tmp/uf-server.new && mv /data/local/tmp/uf-server.new /data/local/tmp/uf-server'"
     adb -s "$RE_ANDROID_SERIAL" shell "su -c '/data/local/tmp/uf-server -D </dev/null >/dev/null 2>&1'"
@@ -39,13 +32,13 @@ matching 32-bit support. Use the ARM server on a 32-bit device and select
 inject/Gadget libraries for the target process ABI.
 
 The device source is
-`~/Tools/RE/zygisk/undetected-frida-17.26.3`, with its ELF/library-discovery
+`~/Tools/RE/zygisk/undetected-frida-17.28.1`, with its ELF/library-discovery
 compatibility changes. Rebuild using
-`~/Tools/RE/zygisk/undetected-frida-17.26.3/compat/build-android.sh [arm|arm64]`.
+`~/Tools/RE/zygisk/undetected-frida-17.28.1/compat/build-android.sh [arm|arm64]`.
 
 ### Zygisk Gadget fallback
 
-Use the matching kit ZIP, `undetected-frida-zygisk-17.26.3-v1.9.0.zip`, when server
+Use the matching kit ZIP, `undetected-frida-zygisk-17.28.1-v1.9.0.zip`, when server
 injection fails. KernelSU installation: `adb -s "$RE_ANDROID_SERIAL" shell "su -c '/data/adb/ksu/bin/ksud module install /data/local/tmp/uf-zygisk.zip'"` after pushing that ZIP to `/data/local/tmp/uf-zygisk.zip`; reboot once after installation.
 
 [ZygiskFrida](https://github.com/lico-n/ZygiskFrida/blob/v1.9.0/docs/advanced_config.md)
@@ -117,19 +110,19 @@ permissions. The tested configuration keeps SELinux enforcing and AVC spoofing O
 
 ## Reproducible corrections
 
-After reinstalling Frida 17.26.3 / tools 14.13.1, run these from this repository
+After reinstalling Frida 17.28.1 / tools 14.13.2, run these from this repository
 with the Python belonging to the existing Frida environment:
 
 ```sh
 RE_FRIDA_PYTHON=/opt/homebrew/opt/python@3.11/bin/python3.11
-"$RE_FRIDA_PYTHON" "$HOME/Tools/RE/zygisk/undetected-frida-17.26.3/compat/fix-frida-tools.py"
+"$RE_FRIDA_PYTHON" "$HOME/Tools/RE/zygisk/undetected-frida-17.28.1/compat/fix-frida-tools.py"
 "$RE_FRIDA_PYTHON" scripts/fix-frida-java-bridge.py
 "$RE_FRIDA_PYTHON" scripts/fix-frida-file-watch.py
 ```
 
 For the existing IL2CPP CLI environment, set `RE_FRIDA_PYTHON` to
 `~/Tools/RE/venvs/frida-il2cpp-bridge-0.14.0/bin/python` instead.
-The two repository scripts check the exact tools version and qualified original
+The repair scripts check the tools version and qualified original
 source before editing. They preserve the other installed compatibility changes.
 These repair host tools; installing KernelSU alone does not apply them.
 
@@ -144,91 +137,60 @@ and Epic Conquest 2. The qualified bundled bridge SHA-256 is
 Hot Java tracing uses `scripts/frida-android-init.js` before installing hooks.
 Deoptimization prevents optimized callers from retaining stale hook paths after
 unload. It affects only the instrumented process, and a process restart clears
-that state. Native trace hooks call the original implementation. The final
-lifecycle suite repeatedly unloads real Choreographer frame hooks while the game
-continues rendering.
+that state. Native trace hooks call the original implementation. The lifecycle test repeatedly unloads Choreographer frame hooks while its selected
+application continues rendering.
 
 The macOS REPL/tracer file monitor did not deliver live changes reliably. Its
 replacement checks metadata for explicitly watched files with one shared worker
 every 0.5 seconds. Live trace-handler reload and compiler watch were exercised;
 no guest filesystem permissions or app configuration change.
 
-The r2frida Android initialization bug concatenated `modulebase` and `jniEnv`
-into one invalid number. `patches/r2frida-6.2.6-info.patch` emits separate flags.
-The existing 6.2.6 plugin at source `6f9091ebe9273a85c42e37245be8b50cdce6008d`
-was rebuilt with the existing 17.26.3 devkit and installed in its existing path.
-The corrected plugin reads `7f 45 4c 46` at EC2's module base without errors.
-Its SHA-256 is `4fa34dde446548e659bb22ffb8007fa1d22d85f8fb683b03f0f525380337a0ed`.
+r2frida 6.2.6 uses the Frida 17.28.1 macOS ARM64 devkit.
+`patches/r2frida-6.2.6-info.patch` keeps the module-base and JNI-environment flags
+separate.
 To reproduce in `~/.local/share/radare2/r2pm/git/r2frida`, apply the patch, run
 `make config.h`, `make -j4`, and `make user-install`. No new checkout is needed.
 
-## Measured feature coverage
+## Runtime requirements
 
-The named application was **Epic Conquest 2 3.1.5/code 509**,
-`com.GacoGames.EC2`, ARM64, Unity **6000.3.8f1**. These results come from that
-process unless the table says otherwise. Root belongs to the instrumentation
-server; the app remains an ordinary app UID.
+- Use a terminal or PTY for interactive, asynchronous CLI tracing.
+- Use `frida-trace` for native and Java function calls on this MuMu kernel.
+  `frida-strace` needs kernel facilities that this kernel does not expose.
+- Leave child gating disabled while a Java bridge is loaded. Native-only child
+  gating is a separate supported sequence. Ordinary app spawn/resume uses `-f`.
+- Select an application thread for `frida-itrace`. A GumJS event-loop thread is
+  unsuitable as the instruction-trace target.
+- An IL2CPP target must finish Unity initialization before metadata operations.
 
-| Feature | Expected and observed |
-| --- | --- |
-| Attach, unload, detach, reconnect | Matching PID and working RPC after a fresh session; passed |
-| Emulator restart and inventory commands | Two cold boots: the original start command and the revised complete reconnect/start block both pass. The revised block discovers the changed port without a prior ADB connection, preserves the server hash, and reuses one PID when repeated. EC2 Java/native/RPC and detach pass afterward |
-| Spawn/resume | Attach while paused, resume and retain a live app; passed |
-| Session stress | 500 complete attach/load/RPC/unload/detach cycles in EC2; 200 in the diagnostic APK; passed |
-| Native instrumentation | 100,000 original calls and 100,000 hook callbacks, CModule, replacement/revert, NativeCallback, errno, symbols and instruction parsing; passed |
-| Java instrumentation | 10,000 conditional hooks, original calls, revert, fields, arrays, class registration, class loaders, casts, heap enumeration and main-thread scheduling; passed |
-| Java stacks | A real Java Thread callback produces the diagnostic method and Thread.run frames; passed |
-| RPC/messaging | Structured values, promises, binary values, deliberate RPC exception and bidirectional binary messaging; passed |
-| Memory | Owned-buffer reads/writes/scans, protection, ARM64 generated code returning 42, relocation, access monitor and Cloak; passed |
-| Files, SQLite, streams, sockets | Own scratch-file/database/pipe and loopback roundtrips; passed |
-| QJS/V8 and bytecode | Both runtimes, QJS bytecode and script unload; passed |
-| JavaScript Worker | Separate ES-module worker returns 42 through RPC and terminates; passed. Flattening its module with an ordinary bundle loses its worker entrypoint, so the fixture preserves separate modules |
-| Stalker | Owned native worker produces call/block events, then unfollows, joins and completes; passed |
-| Library injection | File and blob injection run the diagnostic entrypoint, produce the expected own-cache marker and unload; passed |
-| Live CLI traces | Actual EGL/Vulkan and Java frame calls, handler reload, instruction trace with nonempty ITR2 chunks, clean stop and surviving game; passed |
-| CLI file transfer | 1 MiB push/list/pull/remove, identical SHA-256; passed |
-| Persistent session | A test-only TCP transport is broken, Session.resume reconnects, and RPC counter continues from 1 to 2; passed |
-| IL2CPP | Native domain/core-library APIs; bridge enumerates 114 assemblies, finds UnityEngine.Time.get_deltaTime, invokes it on Unity's main thread and traces it; passed |
-| TLS/helper examples | Diagnostic APK only: native/Java lookup helpers and a controlled unauthenticated example.com request. Native BoringSSL and Java Conscrypt hooks observe the known request and response. No game traffic or add-on configuration is captured; passed |
-| Child gating with native instrumentation | Unload Java preparation, gate the app's child, call native RPC in it, resume, and observe exit 23; passed |
-| Child gating with an active Java bridge | Expected exit 23; observed child SIGSEGV/exit 139 while the parent survives. Reproduced with QJS and V8. Ordinary ungated child execution passes. Global deoptimization and trial inherited-VM cleanup guards did not repair it; those guards were not installed |
-| frida-strace | Fails to start; guest has no `/sys/kernel/btf/vmlinux`. This 4.19 kernel lacks the BTF/ring-buffer environment required by the syscall tracer; native function tracing works |
-| RustModule / Kernel API | This installed Android agent has no RustModule global and reports Kernel.available=false. These are not qualified capabilities of this server build |
+## Testing the installation
 
-The Java/child-gating combination is a remaining upstream compatibility defect,
-consistent with [Frida issue 2422](https://github.com/frida/frida/issues/2422).
-The passing native-only sequence is a usable workflow, not proof that the failing
-combination has been fixed. The audit therefore does **not** claim every Frida
-API or every combination works. ObjC/Swift, Windows APIs and non-ARM64 instruction
-writers are not Android ARM64 features.
-
-For Java sessions, leave `Session.enable_child_gating()` unused, or call
-`session.disable_child_gating()` if enabled. Without gating, ordinary child
-execution works; attaching later can miss early calls or short-lived helpers.
-For the passing native sequence, unload and detach Java agents first, attach a
-native-only session, enable gating, instrument the child, then resume it before
-detaching. Normal `-f` app spawning does not require this child-gating sequence.
-Objection and DEXDump bundle separate agents; the core coverage above does not
-establish that every command in those tools works or patch their Java bridges.
-
-## Repeating the checks
-
-Use the existing matching server from the inventory, with authorized Shell root.
-Build and install the diagnostic APK when testing it; the Frida harness does not
-grant it root. Build test fixtures with `bash tests/guest/build-frida-fixtures.sh`.
+Build and install the repository's diagnostic APK with
+`bash tests/guest/build-android.sh`. Build its supporting fixtures with
+`bash tests/guest/build-frida-fixtures.sh`.
 
 ```sh
-/opt/homebrew/opt/python@3.11/bin/python3.11 tests/guest/qualify_frida.py --instance 0 --package com.GacoGames.EC2 --cycles 500
-/opt/homebrew/opt/python@3.11/bin/python3.11 tests/guest/qualify_frida_cli.py --instance 0 --package com.GacoGames.EC2 --seconds 20 --filesystem
-/opt/homebrew/opt/python@3.11/bin/python3.11 tests/guest/qualify_frida_lifecycle.py --instance 0 --package com.GacoGames.EC2 --cycles 100
-/opt/homebrew/opt/python@3.11/bin/python3.11 tests/guest/qualify_frida_extra.py --instance 0 --package com.GacoGames.EC2
-/opt/homebrew/opt/python@3.11/bin/python3.11 tests/guest/qualify_frida_helpers.py --instance 0
+python3 tests/guest/qualify_frida.py --instance 0 --package io.github.kernelsuemulator.probe --cycles 100
+python3 tests/guest/qualify_frida_helpers.py --instance 0
 ```
 
-Run guest/UI suites sequentially: they share the foreground activity. The extra
-suite returns failure for the unresolved Java/child-gating case instead of
-turning it into a pass. `--case native_child_gating` isolates the working sequence.
-The scripts record expected/observed results in ignored `out/audit/`; raw captures
-remain local. Restart the selected target after hot tracing to clear temporary
-classes and deoptimization. No gameplay values, saves or add-on configurations
-are modified.
+For frame-based tracing, select a test application that continuously renders through
+EGL or Vulkan. The plain diagnostic Activity does not exercise that renderer path.
+
+```sh
+python3 tests/guest/qualify_frida_cli.py --instance 0 --package "$RE_TARGET_APP" --seconds 20 --filesystem
+python3 tests/guest/qualify_frida_lifecycle.py --instance 0 --package "$RE_TARGET_APP" --cycles 30
+python3 tests/guest/qualify_frida_extra.py --instance 0 --package "$RE_TARGET_APP" --case native_child_gating
+```
+
+Run the device suites sequentially because they share the foreground application.
+The harnesses write their reports and captures to ignored `out/audit/`.
+Restart the selected application after tracing to release temporary Java classes
+and deoptimization state.
+
+## Current API notes
+
+`BinaryMetadata.from_file()` reads a Frida binary's version and architectures without
+executing it. Sessions that use Gadget injection accept `gadget_path` on attach.
+On non-rooted Android, attach to an already running debuggable app is supported.
+Use module-instance symbol lookups and `--pause` when a spawned process should stay
+suspended. The REPL and tracer load their bundled Java bridge automatically.
