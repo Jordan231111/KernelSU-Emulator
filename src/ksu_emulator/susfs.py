@@ -130,8 +130,8 @@ def build_susfs(output: Path | None = None, profile_id: str = PROFILE_ID) -> dic
         f"versionCode={spec['module_version_code']}\nauthor=KernelSU-Emulator contributors\n"
         "description=Version-locked SUSFS LKM port for MuMu Pro on Apple Silicon. Reboot required for removal.\n")
     (module / "skip_mount").write_bytes(b"")
-    for name, source in SCRIPT_TEMPLATES.items():
-        (module / name).write_text(template(source, profile, spec), newline="\n")
+    for name, script_template in SCRIPT_TEMPLATES.items():
+        (module / name).write_text(template(script_template, profile, spec), newline="\n")
     for name in ("post-fs-data.sh", "susfs-sc", "ksu_susfs"):
         (module / name).chmod(0o755)
     # KernelSU deliberately removes customize.sh after installation.
