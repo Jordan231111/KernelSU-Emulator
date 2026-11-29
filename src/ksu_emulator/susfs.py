@@ -1,14 +1,16 @@
 """Pinned MuMu SUSFS build, standard KernelSU module packaging and inspection."""
 from __future__ import annotations
 
+import hashlib
+import io
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import tarfile
 import tempfile
-import shlex
 import uuid
 import zipfile
 from pathlib import Path
@@ -20,11 +22,19 @@ from .elf import module_info, verify_imports
 from .profiles import HEX256, ID_PATTERN, build_settings, expected_vermagic, matches, repository_file
 from .mumu import MuMu
 
-MODULE_FILES = {"module.prop", "customize.sh", "post-fs-data.sh", "boot-completed.sh", "skip_mount",
+SCRIPT_TEMPLATES = {name: f"scripts/susfs-{name}.in" for name in ("customize.sh", "post-fs-data.sh")}
+MODULE_FILES = {"module.prop", *SCRIPT_TEMPLATES, "skip_mount",
                 "susfs_guard_lkm.ko", "susfs-sc", "ksu_susfs", "payload.sha256"}
 RUNTIME_FILES = MODULE_FILES - {"customize.sh", "payload.sha256"}
 RECIPE = ("scripts/Dockerfile", "scripts/build_module.py", "scripts/build-in-container.sh",
-          "scripts/susfs-post-fs-data.sh.in", "scripts/susfs-customize.sh.in", "scripts/susfs-boot-completed.sh")
+          *SCRIPT_TEMPLATES.values())
+# Permit existing release bundles to be checked and installed with updated scripts.
+LEGACY_BOOT_SCRIPT = "boot-completed.sh"
+LEGACY_SCRIPT_HASHES = {
+    "customize.sh": "650eb701920e23243102226b0330389ef8c414a8229433c4c8fb3f778c75c097",
+    "post-fs-data.sh": "9a096a8c72676ca81652c8a1d6a85c2fc4de4e059882979f339f630f42661ed0",
+    LEGACY_BOOT_SCRIPT: "8d047fd7209bef32c24a571d50167f6a07b15795178e0cf475d0cbfd7232cc40",
+}
 
 
 def specification(profile_id: str = PROFILE_ID) -> tuple[dict, dict]:
@@ -72,6 +82,10 @@ def template(name: str, profile: dict, spec: dict) -> str:
     return content
 
 
+def payload_checksums(hashes: dict[str, str]) -> str:
+    return "".join(f"{digest}  {name}\n" for name, digest in sorted(hashes.items()))
+
+
 def build_susfs(output: Path | None = None, profile_id: str = PROFILE_ID) -> dict:
     profile, spec = specification(profile_id)
     output = (output or ROOT / "out" / spec["id"]).expanduser().resolve()
@@ -116,13 +130,13 @@ def build_susfs(output: Path | None = None, profile_id: str = PROFILE_ID) -> dic
         f"versionCode={spec['module_version_code']}\nauthor=KernelSU-Emulator contributors\n"
         "description=Version-locked SUSFS LKM port for MuMu Pro on Apple Silicon. Reboot required for removal.\n")
     (module / "skip_mount").write_bytes(b"")
-    (module / "customize.sh").write_text(template("scripts/susfs-customize.sh.in", profile, spec), newline="\n")
-    (module / "post-fs-data.sh").write_text(template("scripts/susfs-post-fs-data.sh.in", profile, spec), newline="\n")
-    (module / "boot-completed.sh").write_bytes(repository_file("scripts/susfs-boot-completed.sh").read_bytes())
-    for name in ("post-fs-data.sh", "boot-completed.sh", "susfs-sc", "ksu_susfs"):
+    for name, source in SCRIPT_TEMPLATES.items():
+        (module / name).write_text(template(source, profile, spec), newline="\n")
+    for name in ("post-fs-data.sh", "susfs-sc", "ksu_susfs"):
         (module / name).chmod(0o755)
     # KernelSU deliberately removes customize.sh after installation.
-    (module / "payload.sha256").write_text("".join(f"{sha256(module / name)}  {name}\n" for name in sorted(RUNTIME_FILES)), newline="\n")
+    runtime_hashes = {name: sha256(module / name) for name in RUNTIME_FILES}
+    (module / "payload.sha256").write_text(payload_checksums(runtime_hashes), newline="\n")
     archive = output / (spec["id"] + ".zip")
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as zipped:
         for name in sorted(MODULE_FILES):
@@ -160,24 +174,27 @@ def validate_susfs(directory: Path) -> dict:
         archive = directory / (spec["id"] + ".zip")
         if value["archive"] != archive.name or archive.is_symlink() or sha256(archive) != value["archive_sha256"]:
             raise Error("SUSFS ZIP integrity check failed")
-        if set(value["files"]) != MODULE_FILES:
+        legacy = profile["id"] == PROFILE_ID and LEGACY_BOOT_SCRIPT in value["files"]
+        module_files = MODULE_FILES | {LEGACY_BOOT_SCRIPT} if legacy else MODULE_FILES
+        if set(value["files"]) != module_files:
             raise Error("Unexpected SUSFS payload file set")
         with zipfile.ZipFile(archive) as zipped:
-            if len(zipped.namelist()) != len(MODULE_FILES) or set(zipped.namelist()) != MODULE_FILES:
+            if len(zipped.namelist()) != len(module_files) or set(zipped.namelist()) != module_files:
                 raise Error("Unsafe or incomplete SUSFS ZIP")
-            import hashlib
-            for name in MODULE_FILES:
+            for name in module_files:
                 if hashlib.sha256(zipped.read(name)).hexdigest() != value["files"][name]:
                     raise Error(f"SUSFS payload changed: {name}")
             if value["files"]["ksu_susfs"] != spec["userspace_sha256"]:
                 raise Error("The SUSFS client differs from its canonical pin")
-            for name in ("customize.sh", "post-fs-data.sh"):
-                expected = template("scripts/susfs-" + name + ".in", profile, spec)
-                if zipped.read(name) != expected.encode():
+            expected_scripts = LEGACY_SCRIPT_HASHES if legacy else {
+                name: hashlib.sha256(template(source, profile, spec).encode()).hexdigest()
+                for name, source in SCRIPT_TEMPLATES.items()
+            }
+            for name, digest in expected_scripts.items():
+                if value["files"][name] != digest:
                     raise Error(f"SUSFS script differs from the selected install recipe: {name}")
-            if zipped.read("boot-completed.sh") != repository_file("scripts/susfs-boot-completed.sh").read_bytes():
-                raise Error("SUSFS boot completion script differs from the selected install recipe")
-            payload = "".join(f"{value['files'][name]}  {name}\n" for name in sorted(RUNTIME_FILES))
+            runtime_files = module_files - {"customize.sh", "payload.sha256"}
+            payload = payload_checksums({name: value["files"][name] for name in runtime_files})
             if zipped.read("payload.sha256") != payload.encode():
                 raise Error("SUSFS boot checksums do not cover the runtime payload")
             info = module_info(zipped.read("susfs_guard_lkm.ko"), expected_name="susfs_guard_lkm")
@@ -194,7 +211,10 @@ def validate_susfs(directory: Path) -> dict:
                 value["sources"]["susfs.tar.gz"] != spec["source"]["sha256"] or
                 value["sources"]["userspace.tar.gz"] != spec["userspace_source"]["sha256"]):
             raise Error("SUSFS source archives are not the pinned upstream inputs")
-        verify_recipe(directory / "sources/recipe.tar.gz", value["recipe"], recipe_files(profile, spec))
+        recipes = recipe_files(profile, spec)
+        if legacy:
+            recipes += ("scripts/susfs-boot-completed.sh",)
+        verify_recipe(directory / "sources/recipe.tar.gz", value["recipe"], recipes)
         return value
     except (KeyError, TypeError, OSError, ValueError, EOFError, tarfile.TarError, zipfile.BadZipFile) as exc:
         raise Error(f"Invalid SUSFS bundle: {exc}") from exc
@@ -225,6 +245,21 @@ def verify_susfs(mumu: MuMu, index: int, profile_id: str = PROFILE_ID) -> dict:
     return result
 
 
+def update_legacy_archive(archive: Path, destination: Path, manifest: dict) -> None:
+    data = archive.read_bytes()
+    if hashlib.sha256(data).hexdigest() != manifest["archive_sha256"]:
+        raise Error("SUSFS ZIP changed after validation")
+    profile, spec = manifest["profile"], manifest["specification"]
+    with zipfile.ZipFile(io.BytesIO(data)) as original:
+        files = {name: original.read(name) for name in RUNTIME_FILES.difference(SCRIPT_TEMPLATES)}
+    files.update({name: template(source, profile, spec).encode() for name, source in SCRIPT_TEMPLATES.items()})
+    runtime_hashes = {name: hashlib.sha256(files[name]).hexdigest() for name in RUNTIME_FILES}
+    files["payload.sha256"] = payload_checksums(runtime_hashes).encode()
+    with zipfile.ZipFile(destination, "w", zipfile.ZIP_DEFLATED) as zipped:
+        for name, content in sorted(files.items()):
+            zipped.writestr(name, content)
+
+
 def install_susfs(mumu: MuMu, index: int, bundle: Path, experimental: bool = False) -> dict:
     bundle = bundle.expanduser().resolve()
     manifest = validate_susfs(bundle)
@@ -240,43 +275,32 @@ def install_susfs(mumu: MuMu, index: int, bundle: Path, experimental: bool = Fal
     if adb.shell("getprop sys.ksu_mumu_policy.fallback") or adb.shell("getprop sys.ksu_mumu_policy.boot_health") == "failed":
         raise Error("Resolve the SELinux startup health failure before adding another kernel component")
     stage = "/data/local/tmp/mumu-susfs-" + uuid.uuid4().hex + ".zip"
-    adb.push(bundle / manifest["archive"], stage)
-    installed = False
     try:
+        archive = bundle / manifest["archive"]
+        archive_hash = manifest["archive_sha256"]
+        with tempfile.TemporaryDirectory(prefix="ksu-susfs-install-") as temp:
+            if LEGACY_BOOT_SCRIPT in manifest["files"]:
+                updated = Path(temp) / archive.name
+                update_legacy_archive(archive, updated, manifest)
+                archive, archive_hash = updated, sha256(updated)
+            adb.push(archive, stage)
         uploaded = adb.shell("sha256sum " + shlex.quote(stage)).split()
-        if not uploaded or uploaded[0] != manifest["archive_sha256"]:
+        if not uploaded or uploaded[0] != archive_hash:
             raise Error("The uploaded SUSFS ZIP differs from the checked bundle")
         print(adb.su("/data/adb/ksud module install " + shlex.quote(stage)), flush=True)
-        installed = True
-        adb.shell("rm -f " + shlex.quote(stage))
-        adb.su(f"rm -f /data/adb/modules/{spec['module_id']}/disable /data/adb/modules_update/{spec['module_id']}/disable")
-        mumu.stop(index)
-        mumu.start(index)
-        if was_hardened:
-            from .hardening import wait_hardening
-            if not wait_hardening(mumu, index, profile["id"])["verified"]:
-                raise Error("SELinux service checks failed after SUSFS installation")
-        result = verify_susfs(mumu, index, profile["id"])
-        if not result["verified"]:
-            raise Error("SUSFS startup did not complete")
-        return result
-    except (Error, OSError, ValueError) as exc:
+    finally:
         try:
             adb.shell("rm -f " + shlex.quote(stage), check=False)
         except (Error, OSError):
             pass
-        if not installed:
-            raise
-        # Its own pending-boot guard prevents a failed boot from loading it again.
-        # Also request the standard module disable path when ADB is available.
-        try:
-            # A panicked guest still looks running to MuMu. Cold-boot first so
-            # the persistent pending marker can suppress that failed engine.
-            mumu.stop(index)
-            adb = mumu.start(index)
-            adb.su("touch /data/adb/modules/" + spec["module_id"] + "/disable")
-            mumu.stop(index)
-            mumu.start(index)
-        except (Error, OSError) as disable_error:
-            raise Error(f"SUSFS installation failed: {exc}. Could not disable the module: {disable_error}. Disable {spec['module_id']} in Manager.") from exc
-        raise Error(f"SUSFS installation failed: {exc}. The module was disabled and the instance cold-booted.") from exc
+    adb.su(f"rm -f /data/adb/modules/{spec['module_id']}/disable /data/adb/modules_update/{spec['module_id']}/disable")
+    mumu.stop(index)
+    mumu.start(index)
+    if was_hardened:
+        from .hardening import wait_hardening
+        if not wait_hardening(mumu, index, profile["id"])["verified"]:
+            raise Error("SELinux service checks failed after SUSFS installation")
+    result = verify_susfs(mumu, index, profile["id"])
+    if not result["verified"]:
+        raise Error("SUSFS startup did not complete. See /data/adb/ksu-emulator/susfs.log.")
+    return result

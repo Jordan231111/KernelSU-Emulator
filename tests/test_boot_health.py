@@ -6,9 +6,9 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
-from src.ksu_emulator.common import ROOT
+from src.ksu_emulator.common import Error, ROOT
 from src.ksu_emulator.hardening import wait_hardening
-from src.ksu_emulator.susfs import verify_susfs
+from src.ksu_emulator.susfs import install_susfs, specification, verify_susfs
 
 
 class BootHealthTests(unittest.TestCase):
@@ -31,6 +31,26 @@ class BootHealthTests(unittest.TestCase):
         self.assertEqual(result["path_counters"], "counter=3")
         self.assertEqual(result["version"], "v2.3.0")
         self.assertFalse(result["verified"])
+
+    def test_susfs_install_reports_failure_without_disabling_the_module(self):
+        mumu = Mock()
+        adb = mumu.connect.return_value
+        profile, spec = specification()
+        archive_hash = "a" * 64
+        manifest = {"profile": profile, "specification": spec, "archive": "susfs.zip",
+                    "archive_sha256": archive_hash, "files": {}}
+        adb.shell.side_effect = ["0", "", "passed", archive_hash, ""]
+        adb.su.return_value = ""
+        with patch("src.ksu_emulator.susfs.validate_susfs", return_value=manifest), \
+             patch("src.ksu_emulator.install.verify", return_value={"persistent_install_ready": True}), \
+             patch("src.ksu_emulator.susfs.verify_susfs", return_value={"verified": False}), \
+             patch("builtins.print"):
+            with self.assertRaisesRegex(Error, "SUSFS startup did not complete"):
+                install_susfs(mumu, 0, ROOT)
+        mumu.stop.assert_called_once_with(0)
+        mumu.start.assert_called_once_with(0)
+        self.assertEqual(adb.su.call_count, 2)
+        self.assertTrue(adb.su.call_args.args[0].startswith("rm -f "))
 
     def test_boot_completed_does_not_bypass_service_stability(self):
         booting = {"verified": False, "fallback": None}

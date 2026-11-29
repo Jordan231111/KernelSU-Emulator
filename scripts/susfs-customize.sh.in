@@ -12,8 +12,8 @@ set_perm_recursive "$MODPATH" 0 0 0755 0644
 set_perm "$MODPATH/post-fs-data.sh" 0 0 0755
 set_perm "$MODPATH/susfs-sc" 0 0 0755
 set_perm "$MODPATH/ksu_susfs" 0 0 0755
-set_perm "$MODPATH/boot-completed.sh" 0 0 0755
 /data/adb/ksud susfs autoload disable || abort 'Cannot disable the incompatible bundled GKI loader'
+# Remove the obsolete recovery marker when replacing an older package.
 rm -f /data/adb/ksu-emulator/susfs-pending
 ui_print '- Ready for a full MuMu stop/start'
 ui_print '- This engine is pinned until reboot; disabling/removal takes effect at the next cold boot'

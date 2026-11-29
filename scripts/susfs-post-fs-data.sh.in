@@ -6,13 +6,6 @@ mkdir -p /data/adb/ksu-emulator
 exec >>/data/adb/ksu-emulator/susfs.log 2>&1
 echo "MuMu SUSFS startup: $(date -u)"
 setprop sys.ksu_mumu.susfs_ready 0
-state=/data/adb/ksu-emulator/susfs-pending
-boot=$(cat /proc/sys/kernel/random/boot_id)
-if [ -f "$state" ] && [ "$(cat "$state")" != "$boot" ]; then
-    echo 'A previous SUSFS boot did not finish; leaving the engine disabled for recovery.'
-    setprop sys.ksu_mumu.susfs_fallback previous-boot
-    exit 1
-fi
 [ "$(cat /proc/sys/kernel/osrelease)" = '@KERNEL_RELEASE@' ] || exit 20
 [ "$(cat /proc/sys/kernel/version)" = '@KERNEL_VERSION@' ] || exit 21
 [ "$(sha256sum /proc/config.gz | cut -d ' ' -f 1)" = '@CONFIG_SHA256@' ] || exit 22
@@ -25,8 +18,6 @@ if /data/adb/ksud susfs support >/dev/null 2>&1; then
     echo 'Another SUSFS engine is already active; refusing a duplicate load.'
     exit 25
 fi
-printf '%s' "$boot" >"$state"
-sync
 /data/adb/ksud insmod "$MODDIR/susfs_guard_lkm.ko" enable_log=0 su_ctx=u:r:ksu:s0
 [ "$(/data/adb/ksud susfs version)" = '@SUSFS_VERSION@' ] || exit 26
 [ "$(/data/adb/ksud susfs variant)" = NON-GKI ] || exit 27

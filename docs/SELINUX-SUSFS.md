@@ -77,6 +77,6 @@ python3 ksu.py verify-hardening --instance INDEX
 python3 ksu.py verify-susfs --instance INDEX
 ```
 
-`verify-susfs` checks the boot readiness property, fallback state, protocol version and variant. The reported path counters accumulate during the current boot. An increase in `precopy_hidden` records directory entries the port filtered. The command reports `behavior_tested: false` because it performs no per-feature exercise. The [guest tests](../tests/guest/README.md) have separate behavioral checks.
+`verify-susfs` checks the boot readiness property, protocol version and variant. It also reports recovery status from older packages. The reported path counters accumulate during the current boot. An increase in `precopy_hidden` records directory entries the port filtered. The command reports `behavior_tested: false` because it performs no per-feature exercise. The [guest tests](../tests/guest/README.md) have separate behavioral checks.
 
 To stop loading SUSFS, disable **MuMu SUSFS** in Next's Modules screen and cold-boot. Keep SELinux enforcing. Do not hot-unload either kernel module.
