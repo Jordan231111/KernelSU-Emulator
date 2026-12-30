@@ -115,6 +115,13 @@ permissions. The tested configuration keeps SELinux enforcing and AVC spoofing O
 
 ## Reproducible corrections
 
+The maintained sources are pushed to these branches:
+
+- [Frida 17.32.3 build and compatibility scripts](https://github.com/Jordan231111/undetected-frida/tree/mumu-frida-17.32.3/compat).
+- [FRIDA-DEXDump compatibility fixes](https://github.com/Jordan231111/frida-dexdump/tree/frida-17-maintenance).
+- [NeoZygisk compatibility loader and NDK 30 build](https://github.com/Jordan231111/NeoZygisk/tree/frida-compat).
+
+
 After reinstalling Frida 17.32.3 / tools 14.13.2, run these from this repository
 with the Python belonging to the existing Frida environment:
 
