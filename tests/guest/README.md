@@ -127,7 +127,7 @@ Remove diagnostic APKs, guest probe files and temporary mounts after testing. Ke
 
 ## Existing Frida toolchain
 
-[Frida qualification](../../docs/FRIDA.md) documents the 17.28.1 toolchain,
+[Frida qualification](../../docs/FRIDA.md) documents the 17.32.3 toolchain,
 local compatibility corrections and reproducible commands. Build its
 test-only DEX/library with `bash tests/guest/build-frida-fixtures.sh`. The main,
 CLI, lifecycle, extra and helper suites operate sequentially on their named apps.

@@ -1,6 +1,6 @@
 # Frida on MuMu
 
-Use undetected-frida **17.28.1** for the client, server, Gadget and inject binaries,
+Use undetected-frida **17.32.3** for the client, server, Gadget and inject binaries,
 with **frida-tools 14.13.2**. The primary Python and isolated IL2CPP CLI environment
 use the same versions and host compatibility repairs. The local inventory is
 `~/Documents/temp/RE_TOOLS_INVENTORY.md`.
@@ -20,7 +20,7 @@ that block reuses the running server. A userdata reset requires installation aga
 To deploy or replace it from the matching ARM64 kit:
 
     adb devices -l
-    adb -s "$RE_ANDROID_SERIAL" push "$HOME/Documents/temp/undetected-frida-17.28.1/undetected-frida-server-17.28.1-android-arm64" /data/local/tmp/uf-server.new
+    adb -s "$RE_ANDROID_SERIAL" push "$HOME/Documents/temp/undetected-frida-17.32.3/undetected-frida-server-17.32.3-android-arm64" /data/local/tmp/uf-server.new
     adb -s "$RE_ANDROID_SERIAL" shell "su -c 'pkill -x uf-server || true'"
     adb -s "$RE_ANDROID_SERIAL" shell "su -c 'chmod 755 /data/local/tmp/uf-server.new && mv /data/local/tmp/uf-server.new /data/local/tmp/uf-server'"
     adb -s "$RE_ANDROID_SERIAL" shell "su -c '/data/local/tmp/uf-server -D </dev/null >/dev/null 2>&1'"
@@ -32,13 +32,18 @@ matching 32-bit support. Use the ARM server on a 32-bit device and select
 inject/Gadget libraries for the target process ABI.
 
 The device source is
-`~/Tools/RE/zygisk/undetected-frida-17.28.1`, with its ELF/library-discovery
+`~/Tools/RE/zygisk/undetected-frida-17.32.3`, with its ELF/library-discovery
 compatibility changes. Rebuild using
-`~/Tools/RE/zygisk/undetected-frida-17.28.1/compat/build-android.sh [arm|arm64]`.
+`~/Tools/RE/zygisk/undetected-frida-17.32.3/compat/build-android.sh [arm|arm64]`.
 
 ### Zygisk Gadget fallback
 
-Use the matching kit ZIP, `undetected-frida-zygisk-17.28.1-v1.9.0.zip`, when server
+When replacing installed Gadget binaries directly, restore root ownership and
+`u:object_r:system_file:s0` on `libgadget.so` and `libgadget32.so` after the move;
+ADB-pushed files otherwise keep `shell_data_file` and SELinux rejects executable
+mapping in an app. Keep mode 0644 and SELinux enforcing.
+
+Use the matching kit ZIP, `undetected-frida-zygisk-17.32.3-v1.9.0.zip`, when server
 injection fails. KernelSU installation: `adb -s "$RE_ANDROID_SERIAL" shell "su -c '/data/adb/ksu/bin/ksud module install /data/local/tmp/uf-zygisk.zip'"` after pushing that ZIP to `/data/local/tmp/uf-zygisk.zip`; reboot once after installation.
 
 [ZygiskFrida](https://github.com/lico-n/ZygiskFrida/blob/v1.9.0/docs/advanced_config.md)
@@ -110,12 +115,12 @@ permissions. The tested configuration keeps SELinux enforcing and AVC spoofing O
 
 ## Reproducible corrections
 
-After reinstalling Frida 17.28.1 / tools 14.13.2, run these from this repository
+After reinstalling Frida 17.32.3 / tools 14.13.2, run these from this repository
 with the Python belonging to the existing Frida environment:
 
 ```sh
 RE_FRIDA_PYTHON=/opt/homebrew/opt/python@3.11/bin/python3.11
-"$RE_FRIDA_PYTHON" "$HOME/Tools/RE/zygisk/undetected-frida-17.28.1/compat/fix-frida-tools.py"
+"$RE_FRIDA_PYTHON" "$HOME/Tools/RE/zygisk/undetected-frida-17.32.3/compat/fix-frida-tools.py"
 "$RE_FRIDA_PYTHON" scripts/fix-frida-java-bridge.py
 "$RE_FRIDA_PYTHON" scripts/fix-frida-file-watch.py
 ```
@@ -145,7 +150,11 @@ replacement checks metadata for explicitly watched files with one shared worker
 every 0.5 seconds. Live trace-handler reload and compiler watch were exercised;
 no guest filesystem permissions or app configuration change.
 
-r2frida 6.2.6 uses the Frida 17.28.1 macOS ARM64 devkit.
+The instruction tracer also uses the ARM64 `dmb ish` mnemonic with a compiler
+memory clobber; the current CModule compiler rejects its former `.int` spelling.
+`compat/fix-frida-tools.py` carries this correction with the existing tracer fixes.
+
+r2frida 6.2.6 uses the Frida 17.32.3 macOS ARM64 devkit.
 `patches/r2frida-6.2.6-info.patch` keeps the module-base and JNI-environment flags
 separate.
 To reproduce in `~/.local/share/radare2/r2pm/git/r2frida`, apply the patch, run
