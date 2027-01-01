@@ -9,7 +9,7 @@ A profile must describe a measured kernel, not just an Android version or produc
 5. Verify manager authentication, ordinary shell execution, `execveat`, cold boots, boot scripts, and failure reporting. Test graphics and Android startup after the kernel integration. Known hardening migration and removal use verified working copies and retained original-system rollback images. Unknown file changes must fail closed; userdata must not be reset.
 6. Add immutable source revisions and SHA-256 checksums. Extend the profile loader and build script's explicit target list only after those tests pass. Extend the build recipe and qualify runtime behavior for each additional target.
 
-For a modern GKI target, investigate the upstream module and KMI path first. For a vendor non-GKI target, retaining its kernel can preserve emulator drivers, but requires measured ABI compatibility. Replacing a whole kernel remains an option when the necessary vendor source and boot path are available.
+For a modern GKI target, investigate the upstream module and KMI path first. For a vendor non-GKI target, retaining its kernel can preserve emulator drivers, but requires measured ABI compatibility. A replacement kernel needs compatible vendor interfaces and a supported boot path. Those interfaces require either matching source or sufficient binary reconstruction and independent qualification.
 
 The current MuMu profile uses a Docker Linux toolchain and an Android common source base. Its build-time structure padding matches that measured kernel; remeasure the offsets when changing targets.
 

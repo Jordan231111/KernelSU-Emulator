@@ -51,7 +51,7 @@ actual FD ID's presence in the app's visible mount table.
 
 The API suite additionally expects an ARM32 `path_probe32` built with the installed NDK; MuMu currently rejects its execution and the report records that result. The UID suite installs its own APK, exercises the independent LKM's priority UID filters and package removal, then removes it. These suites cold-boot afterward to clear transient rules and spoofed values. They retain JSON evidence in `out/audit/`.
 
-Do not run a previously failed binary repeatedly after a panic. Inspect the host/guest logs and correct the failing hook before another attempt. The harness does not make backups.
+Do not run a previously failed binary repeatedly after a panic. Inspect the host/guest logs and correct the failing hook before another attempt.
 
 ## Real Android application
 
@@ -182,9 +182,9 @@ Remove diagnostic APKs, guest probe files and temporary mounts after testing. Ke
 local compatibility corrections and reproducible commands. Build its
 test-only DEX/library with `bash tests/guest/build-frida-fixtures.sh`. The main,
 CLI, lifecycle, extra and helper suites operate sequentially on their named apps.
-The January 1 final-artifact runs pass both controlled native and Java child-gating cases with Shell restrictions On and Off. This supersedes the earlier Java-fixture failure, not a claim that every application tolerates child gating. Java-heavy `frida-discover` teardown remains a separate failing case.
+The extra suite covers controlled native and Java child gating with Shell SU ADB Only On and Off. Run the cases on each target application that needs child gating. Function discovery requires clean tracer exit; use the Stalker regression suite to check blocked-syscall teardown.
 
-## January 1 regressions and companion workflows
+## Regressions and companion workflows
 
 Use a disposable lab; some suites install/remove the owned APK or cold-boot the selected instance. Build all native probes with `bash tests/guest/build-native.sh`.
 
@@ -199,6 +199,6 @@ python3 tests/guest/qualify_media.py --instance INDEX --list-codecs
 
 The backport suite tests mixed-VMA and hugetlb pagemap output, preserves neighboring entries and restores the temporary huge-page pool. Revocation uses a real filtered app and an owned root helper; it does not pretend revocation removes existing root credentials. The command suite validates DEXDump output, objection, r2frida, portal join and compiler watch; it records discovery failure/strace unavailability individually. Gadget requires the explicitly configured compatible loader and library, and restores its exact configuration bytes.
 
-Codec inventory is only manufacturer declaration. The current audit additionally decoded through both advertised c2.qti/OMX.qcom AVC and HEVC names, plus software HEVC, with complete frame/EOS/GL-texture checks. Existing software AVC, real app rendering, sensors and silent audio are separate observations.
+Check each selected codec with decoded-frame counts, end-of-stream handling and delivery to a GL texture. Cover the c2.qti and OMX.qcom AVC/HEVC entries and software codecs separately. Check real app rendering, sensors and silent audio in the diagnostic APK.
 
-Use `qualify_frida_unity.py` only with an explicitly authorized initialized Unity target and reviewed diagnostic agent. `qualify_frida_frontends.py` selects the actual maintained Medusa/RMS source and environment while creating isolated mutable copies; see [Frida instructions](../../docs/FRIDA.md). APKs, signing keys and game metadata dumps are not release payloads. Current artifact hashes, routes, commands and limits are in the [January 1 audit](../../docs/AUDIT-2027-01-01.md).
+Use `qualify_frida_unity.py` only with an explicitly authorized initialized Unity target and reviewed diagnostic agent. `qualify_frida_frontends.py` selects the actual maintained Medusa/RMS source and environment while creating isolated mutable copies; see [Frida instructions](../../docs/FRIDA.md). APKs, signing keys and game metadata dumps are not release payloads. Current artifact hashes, routes, commands and limits are in the [production qualification](../../docs/PRODUCTION-2027-01-01.md).
