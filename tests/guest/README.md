@@ -197,7 +197,7 @@ python3 tests/guest/qualify_frida_gadget.py --instance INDEX --cycles 30
 python3 tests/guest/qualify_media.py --instance INDEX --list-codecs
 ```
 
-The backport suite tests mixed-VMA and hugetlb pagemap output, preserves neighboring entries and restores the temporary huge-page pool. Revocation uses a real filtered app and an owned root helper; it does not pretend revocation removes existing root credentials. The command suite validates DEXDump output, objection, r2frida, portal join and compiler watch; it records discovery failure/strace unavailability individually. Gadget requires the explicitly configured compatible loader and library, and restores its exact configuration bytes.
+The backport suite tests mixed-VMA and hugetlb pagemap output, preserves neighboring entries and restores the temporary huge-page pool. Revocation tests a real filtered app, rejects subsequent privileged requests and checks the credentials of an existing root helper until the harness stops it. The command suite validates DEXDump output, objection, r2frida, portal join and compiler watch; it records each command's result, including kernel-dependent strace unavailability. Gadget requires the explicitly configured compatible loader and library, and restores its exact configuration bytes.
 
 Check each selected codec with decoded-frame counts, end-of-stream handling and delivery to a GL texture. Cover the c2.qti and OMX.qcom AVC/HEVC entries and software codecs separately. Check real app rendering, sensors and silent audio in the diagnostic APK.
 
