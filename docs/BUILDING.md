@@ -42,17 +42,18 @@ The diagnostic APK additionally requires a JDK, Android platform/build-tools and
 an Android NDK. Its JNI library tests the actual app context; the normal installer
 and core/SUSFS builds do not require the Android SDK or NDK. See the [dependency matrix](PRODUCTION-2027-01-01.md) for the selected versions.
 
-To create a complete local release ZIP from a Git checkout after qualification:
+To package v1.2.0, run these commands from the matching Git checkout after qualification.
 
 ```sh
-python3 scripts/package_release.py --output out/releases/KernelSU-Emulator-2027-01-01-mumu-pro-1.9.2-arm64.zip
+python3 scripts/package_release.py --output out/releases/KernelSU-Emulator-v1.2.0-mumu-pro-1.9.2-arm64.zip
+mv out/releases/KernelSU-Emulator-v1.2.0-mumu-pro-1.9.2-arm64.zip.sha256 out/releases/SHA256SUMS-v1.2.0.txt
 ```
 
 The packager checks both qualified bundles, includes Git-visible source under
 the repository's source/documentation directories, corresponding source archives
 and licenses, and verifies every archived checksum. It excludes ignored research,
-VM data and build scratch files. It does not publish anything or overwrite an
-existing archive. Distribute the ZIP with its adjacent `.sha256` file.
+VM data and build scratch files. It writes the archive locally and refuses to
+overwrite one. The release checksum file covers the installer ZIP only.
 
 The SUSFS build pins independent-LKM main `be2580f2` and applies `patches/susfs-main-mumu.patch`. Apply only the patches listed in the profile. The profile lists the exact eight files whose upstream CRLF endings are normalized before zero-fuzz patching. Module package 1.4.0, engine 2.3.0-mumu4.19 and control protocol v2.4.0 have distinct meanings.
 

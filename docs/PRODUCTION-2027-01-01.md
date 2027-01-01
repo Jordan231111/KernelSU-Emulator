@@ -1,6 +1,6 @@
 # Supported-target production qualification — January 1, 2027
 
-This is the current delivery record for **macOS on Apple Silicon, MuMu Pro 1.9.2, ARM64 Android 12/API 32 and the proprietary Linux 4.19.195 kernel**. Research date: January 1, 2027 UTC. Compared local baseline: `4646e818cd6732b550317336940a190b9af8705d`. Qualification was captured before publication; the source changes were subsequently committed and pushed as `95d0691af1255f270bc9b43fed35e5bcbdfedcd4`. The generated ZIP is a local delivery, not a published GitHub Release.
+[KernelSU-Emulator v1.2.0](https://github.com/Jordan231111/KernelSU-Emulator/releases/tag/v1.2.0) supports **macOS on Apple Silicon, MuMu Pro 1.9.2, ARM64 Android 12/API 32 and the proprietary Linux 4.19.195 kernel**. The January 1, 2027 UTC qualification compares baseline `4646e818cd6732b550317336940a190b9af8705d` with the runtime changes in `95d0691af1255f270bc9b43fed35e5bcbdfedcd4`.
 
 This supersedes the earlier [January 1 snapshot](AUDIT-2027-01-01.md) and its Frida results where identified below. The [December 31 audit](AUDIT-2026-12-31.md) remains historical. Qualification applies to the exact artifacts and workflows listed here, not every optional upstream feature, every app or an assurance of undetectability.
 

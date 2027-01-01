@@ -7,17 +7,20 @@ The installer uses MuMu's original kernel and the selected instance's private sy
 The stack supports ARM64 Android 12 on the proprietary Linux 4.19 kernel: signed Next **v3.5.0** Manager/ksud, the maintained **legacy** kernel implementation with **UAPI 7**, and MuMu SUSFS **1.4.0** based on maintained independent-LKM main plus measured 4.19 adaptations. App and Manager seccomp filters remain active; root authorization is checked on every privileged control operation.
 
 See the [current audit and component matrix](docs/PRODUCTION-2027-01-01.md), [complete SUSFS upgrade assessment](docs/SUSFS-UPGRADE-2027-01-01.md), [Windows comparison](docs/WINDOWS-COMPARISON-2027-01-01.md), and [Frida qualification](docs/FRIDA-PRODUCTION-2027-01-01.md).
+
 ## Download
 
-The local dated delivery is `out/releases/KernelSU-Emulator-2027-01-01-mumu-pro-1.9.2-arm64.zip`, with its adjacent `.zip.sha256` file. It contains matching prebuilt `out/core/` and `out/susfs/` bundles, installer sources, source archives, documentation and licenses. It is not a newly published GitHub release. Verify it before extracting:
+Download the [v1.2.0 installer ZIP](https://github.com/Jordan231111/KernelSU-Emulator/releases/download/v1.2.0/KernelSU-Emulator-v1.2.0-mumu-pro-1.9.2-arm64.zip) and [SHA256SUMS-v1.2.0.txt](https://github.com/Jordan231111/KernelSU-Emulator/releases/download/v1.2.0/SHA256SUMS-v1.2.0.txt) into the same folder. If you need the emulator, download [MuMuPlayer Pro Global 1.9.2](https://github.com/Jordan231111/KernelSU-Emulator/releases/download/v1.2.0/MuMuPlayer-Pro-Global-1.9.2.dmg).
+
+From that folder, verify the installer ZIP before extracting it.
 
 ```sh
-cd out/releases
-shasum -a 256 -c KernelSU-Emulator-2027-01-01-mumu-pro-1.9.2-arm64.zip.sha256
+shasum -a 256 -c SHA256SUMS-v1.2.0.txt
 ```
 
-To generate the bundles locally, follow [Building](docs/BUILDING.md). Docker is required for building; installation uses the prebuilt bundles.
-Requirements:
+The installer ZIP includes the prebuilt `out/core/` and `out/susfs/` bundles. GitHub's source archives require [building the bundles](docs/BUILDING.md) with Docker.
+
+## Requirements
 
 - macOS on Apple Silicon and MuMuPlayer Pro **1.9.2**.
 - Python **3.11.8 or later** and Android Platform Tools (`adb`).
@@ -56,11 +59,19 @@ Uninstall any other root framework first. For Magisk, use its **Complete Uninsta
 
 KernelSU Next should show **Working**. Test MuMu's Recent Apps button and Clear All. Grant other apps root individually.
 
-Use the verification commands after installation and updates. `harden-existing` migrates recognized policy and label configurations after checking their fingerprints.
+## Upgrade
 
-Installation changes only the selected instance. Known hardening migrations and full removal stage a checked working disk and retain an original-system rollback copy. Userdata is not reset. Development and qualification used isolated labs; original instances 0 and 1 were not modified.
+Extract the new installer ZIP into a fresh directory. Run `python3 ksu.py list` there and replace `0` with your instance index. Close apps before the upgrade restarts MuMu.
 
-On a repeat core install, the installer checks the installed payload, init script, Manager APK, and running kernel before changing MuMu settings. An exact, healthy match returns `already_installed`. To update an existing installation, use matching current bundles and run `python3 ksu.py upgrade --instance 0 --bundle out/core`, then `python3 ksu.py harden-existing --instance 0 --bundle out/core --susfs-bundle out/susfs` and `python3 ksu.py clean-vendor-root --instance 0`. The hardening command migrates reviewed older policy/label recipes and updates SUSFS; an unknown modified recipe is preserved and rejected. These commands validate staged files and the next cold boot. Existing Shell/app grants and saved feature settings remain in place. A disabled SUSFS module stays disabled on update; enable it explicitly in Manager when wanted.
+```sh
+python3 ksu.py upgrade --instance 0 --bundle out/core
+python3 ksu.py harden-existing --instance 0 --bundle out/core --susfs-bundle out/susfs
+python3 ksu.py clean-vendor-root --instance 0
+```
+
+Run the four [verification commands](#fresh-installation) after the upgrade. Shell and app grants, feature settings and the SUSFS enabled or disabled state carry over.
+
+The installer checks file fingerprints before migrating a supported policy or label configuration. It stops on unrecognized changes. Hardening migrations and [full removal](docs/REMOVAL.md) retain a rollback copy of the selected instance's system disk and preserve userdata.
 
 Keep Manager, daemon, kernel contract and bundles together. Updating only the
 Manager APK can introduce an incompatible daemon. Bundle checks reject a stale
