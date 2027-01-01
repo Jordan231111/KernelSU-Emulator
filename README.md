@@ -4,9 +4,9 @@ Install KernelSU Next and the MuMu SUSFS port on **MuMuPlayer Pro 1.9.2 for Appl
 
 The installer uses MuMu's original kernel and the selected instance's private system disk. Other MuMu builds and Windows are unsupported.
 
-This checkout contains the **January 1, 2027 update** for the supported ARM64 Android 12 / proprietary Linux 4.19 target: signed Next **v3.5.0** Manager/ksud, the maintained **legacy** kernel implementation with **UAPI 7**, and MuMu SUSFS **1.4.0** based on maintained independent-LKM main plus measured 4.19 adaptations. App and Manager seccomp filters remain active; root authorization is checked on every privileged control operation.
+The stack supports ARM64 Android 12 on the proprietary Linux 4.19 kernel: signed Next **v3.5.0** Manager/ksud, the maintained **legacy** kernel implementation with **UAPI 7**, and MuMu SUSFS **1.4.0** based on maintained independent-LKM main plus measured 4.19 adaptations. App and Manager seccomp filters remain active; root authorization is checked on every privileged control operation.
 
-See the [current audit and component matrix](docs/PRODUCTION-2027-01-01.md), [complete SUSFS upgrade assessment](docs/SUSFS-UPGRADE-2027-01-01.md), [Windows comparison](docs/WINDOWS-COMPARISON-2027-01-01.md), and [Frida qualification](docs/FRIDA-PRODUCTION-2027-01-01.md). The December 31 audit is preserved as history.
+See the [current audit and component matrix](docs/PRODUCTION-2027-01-01.md), [complete SUSFS upgrade assessment](docs/SUSFS-UPGRADE-2027-01-01.md), [Windows comparison](docs/WINDOWS-COMPARISON-2027-01-01.md), and [Frida qualification](docs/FRIDA-PRODUCTION-2027-01-01.md).
 ## Download
 
 The local dated delivery is `out/releases/KernelSU-Emulator-2027-01-01-mumu-pro-1.9.2-arm64.zip`, with its adjacent `.zip.sha256` file. It contains matching prebuilt `out/core/` and `out/susfs/` bundles, installer sources, source archives, documentation and licenses. It is not a newly published GitHub release. Verify it before extracting:
@@ -16,7 +16,7 @@ cd out/releases
 shasum -a 256 -c KernelSU-Emulator-2027-01-01-mumu-pro-1.9.2-arm64.zip.sha256
 ```
 
-The published [v1.1.2 release](https://github.com/Jordan231111/KernelSU-Emulator/releases/tag/v1.1.2) is the older v3.4.2/UAPI-5 snapshot. Use its matching source when installing those older bundles. Docker is needed to build from source, not to install the dated delivery.
+To generate the bundles locally, follow [Building](docs/BUILDING.md). Docker is required for building; installation uses the prebuilt bundles.
 Requirements:
 
 - macOS on Apple Silicon and MuMuPlayer Pro **1.9.2**.
@@ -56,7 +56,7 @@ Uninstall any other root framework first. For Magisk, use its **Complete Uninsta
 
 KernelSU Next should show **Working**. Test MuMu's Recent Apps button and Clear All. Grant other apps root individually.
 
-If v1.1.0 stopped during the vendor-root check, rerun step 1 with this release. If it stopped during the offline SELinux label check, rerun step 3. The installer verifies the existing files and resumes the disk work. On an existing installation, apply the SUSFS startup update with `python3 ksu.py install-susfs --instance 0 --bundle out/susfs`.
+Use the verification commands after installation and updates. `harden-existing` migrates recognized policy and label configurations after checking their fingerprints.
 
 Installation changes only the selected instance. Known hardening migrations and full removal stage a checked working disk and retain an original-system rollback copy. Userdata is not reset. Development and qualification used isolated labs; original instances 0 and 1 were not modified.
 
@@ -102,9 +102,8 @@ Support is **ARM64 only**. Every native APK examined in the two original install
 - [SELinux and SUSFS](docs/SELINUX-SUSFS.md)
 - [Service permissions and troubleshooting](docs/SERVICE-POLICY.md)
 - [Disk Cleanup repair and qualification](docs/DISK-CLEANUP.md)
-- [December 31 audit and component revisions](docs/AUDIT-2026-12-31.md)
+- [Production qualification and component revisions](docs/PRODUCTION-2027-01-01.md)
 - [All Windows fixes and applicability](docs/WINDOWS-COMPARISON-2027-01-01.md)
-- [November 20 audit — historical](docs/AUDIT-2026-11-20.md)
 - [Frida compatibility and qualification](docs/FRIDA.md)
 - [Building](docs/BUILDING.md)
 - [Guest tests](tests/guest/README.md)

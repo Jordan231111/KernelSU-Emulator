@@ -64,14 +64,14 @@ revocation. Policy updates require both UID 0 and SELinux load-policy permission
 Shell grants additionally default to an ADB/KernelSU ancestor check; saved owner
 preferences remain effective. Ordinary apps, granted apps and Manager retain their app seccomp filter. Authorized specialization supplies a CLOEXEC control FD instead of requiring a reboot syscall from the filtered app. Every privileged ioctl rechecks current authorization. A grant made after process startup requires an app restart for FD provisioning; revocation rejects later privileged requests in the same process. Explicit root escape removes the filter only from the resulting root helper. Revocation cannot strip privileges or restore filters already removed from such a helper; stop owned helpers or cold-boot the instance. Actual app isolation is tested independently of visibility flags.
 
-See [the current audit](AUDIT-2027-01-01.md) for source/artifact identity and the
+See [the production qualification](PRODUCTION-2027-01-01.md) for source/artifact identity and the
 [Windows comparison](WINDOWS-COMPARISON-2027-01-01.md) for the different x86/6.1 architecture.
 
 ## Current independent SUSFS integration
 
-The active engine is maintained main `be2580f2`, not the formerly retained `761b9308`. A single rebased patch carries the measured 4.19 ABI adapters and selected v2.4 fixes. The [complete applicability ledger](SUSFS-UPGRADE-2027-01-01.md) distinguishes inherited refactors, backports, excluded experiments and unresolved behavior. The source layout is split into entry, state, policy and physical hook layers; target-specific sleepable wrappers handle VFS ownership where generic probe callbacks cannot safely release a path.
+The engine uses independent-LKM main `be2580f2` with one MuMu patch for the measured 4.19 ABI and selected v2.4 fixes. The [complete applicability ledger](SUSFS-UPGRADE-2027-01-01.md) distinguishes inherited refactors, backports, excluded experiments and unresolved behavior. The source layout is split into entry, state, policy and physical hook layers; target-specific sleepable wrappers handle VFS ownership where generic probe callbacks cannot safely release a path.
 
-The pagemap adapter filters each completed PMD/hugetlb VMA callback's output. It does not alter page tables or adjacent entries. The main path index publishes inode/device rules through RCU, and loop refresh checks a generation before committing. Core and SUSFS self-pin until cold boot, while hook teardown still retains ownership on failed restoration. That does not claim successful fault-injection testing or support for hot unload.
+The pagemap adapter filters each completed PMD/hugetlb VMA callback's output. It does not alter page tables or adjacent entries. The main path index publishes inode/device rules through RCU, and loop refresh checks a generation before committing. Core and SUSFS self-pin until cold boot, while hook teardown still retains ownership on failed restoration. Hot unload is unsupported.
 
 Known hardening migrations and [full removal](REMOVAL.md) validate fingerprints and installation records before staging disk changes. An original-system rollback copy is retained; unrelated files and userdata survive. Factory restoration cannot recover custom state an old installer never recorded.
 
