@@ -1,8 +1,11 @@
 # Guest qualification
 
+Use a disposable lab and replace `INDEX` with its recorded instance index.
+The original instances 0 and 1 are not the qualification targets.
+
 Disk Cleanup qualification uses `maintenance_probe.c` (ARM64, built with the
 same static guest compiler as the other native probes) and
-`python3 tests/guest/qualify_disk_cleanup.py --instance 0`. It creates and removes
+`python3 tests/guest/qualify_disk_cleanup.py --instance INDEX`. It creates and removes
 only its own files, checks reclaimed host allocation and retained-file hashes,
 and exercises denied identities, unsupported commands, and disconnected clients.
 The actual MuMu Data → Clean button is also tested separately; see
@@ -22,7 +25,7 @@ docker run --rm -v "$PWD:/repo:ro" -v "$PWD/out/guest-tests/native:/out" \
     aarch64-linux-gnu-gcc-9 -O2 -static -pthread -Wall -Wextra \
       /repo/tests/guest/$name.c -o /out/$name
   done'
-python3 tests/guest/qualify.py --instance 0
+python3 tests/guest/qualify.py --instance INDEX
 ```
 
 Use the actual instance index. The harness tests protected path access (including `O_PATH` and target aliases), unchanged Unix modes, concurrent path/directory activity, kstat, mapped-file observations, open redirection, bind-mount hiding, fdinfo and 30 new namespaces. It writes a JSON record in `out/guest-tests/` and cold-boots the instance afterward to clear transient map rules. The simulated unprivileged processes use UID 19999, zero effective capabilities and the `untrusted_app` SELinux domain. They complement the real APK test; they do not reproduce every Android zygote/category/profile detail.
@@ -32,10 +35,10 @@ The getdents stress has eight path workers and a separate observer reading the o
 The kstat stress makes 160,000 stat calls while another thread checks the shared result buffers for the original inode. The public API and edge suites exercise the current Sidex client, filesystem identity, deferred/loop rules, full-clone metadata, map_files, smaps rollup, overlay copy-up views and AVC text separately:
 
 ```sh
-python3 tests/guest/qualify_susfs_api.py --instance 0
-python3 tests/guest/qualify_susfs_edges.py --instance 0
-python3 tests/guest/qualify_susfs_uid.py --instance 0
-python3 tests/guest/qualify_mount_lifecycle.py --instance 0
+python3 tests/guest/qualify_susfs_api.py --instance INDEX
+python3 tests/guest/qualify_susfs_edges.py --instance INDEX
+python3 tests/guest/qualify_susfs_uid.py --instance INDEX
+python3 tests/guest/qualify_mount_lifecycle.py --instance INDEX
 ```
 
 The mount lifecycle suite tests automatic KSU bind tagging, preservation of the
@@ -46,7 +49,7 @@ before creating mounts, avoiding propagation into Android's normal mount tree.
 It checks lifecycle probe misses, allocation failures, cache saturation and the
 actual FD ID's presence in the app's visible mount table.
 
-The API suite additionally expects an ARM32 `path_probe32` built with the installed NDK; MuMu currently rejects its execution and the report records that result. The UID suite installs its own APK, exercises the canonical v2.4 filters and package removal, then removes it. These suites cold-boot afterward to clear transient rules and spoofed values. They retain JSON evidence in `out/audit/`.
+The API suite additionally expects an ARM32 `path_probe32` built with the installed NDK; MuMu currently rejects its execution and the report records that result. The UID suite installs its own APK, exercises the independent LKM's priority UID filters and package removal, then removes it. These suites cold-boot afterward to clear transient rules and spoofed values. They retain JSON evidence in `out/audit/`.
 
 Do not run a previously failed binary repeatedly after a panic. Inspect the host/guest logs and correct the failing hook before another attempt. The harness does not make backups.
 
@@ -66,9 +69,11 @@ The resulting `out/guest-tests/android/probe.apk` has a local diagnostic signing
 
 The JNI report also contains real prctl values, netlink request errors and KSU
 control-FD results. A disposable child tests the ordinary app's seccomp rejection
-of reboot(2); do not call that syscall in the Activity thread. Authorized apps
-on the legacy kernel are specialized without that filter. The probe retains a
-control FD so revocation can be checked in the same running process.
+of reboot(2); do not call that syscall in the Activity thread. Ordinary apps,
+Manager and granted app processes retain their app seccomp filter. Authorized
+specialization supplies a CLOEXEC control FD, which the probe retains to test
+same-process revocation. Explicit root escape has a separate filter transition;
+revocation does not undo privileges already held by a running root helper.
 
 ```sh
 python3 tests/guest/qualify_modernization.py --instance INDEX
@@ -129,7 +134,7 @@ mkdir -p out/guest-tests/native
 "$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/darwin-x86_64/bin/aarch64-linux-android26-clang" \
   -O2 -static -Wl,--strip-all -Wall -Wextra tests/guest/selinux_probe.c \
   -o out/guest-tests/native/selinux_probe
-python3 tests/guest/qualify_selinux_hiding.py --instance 0 --leave-on
+python3 tests/guest/qualify_selinux_hiding.py --instance INDEX --leave-on
 ```
 
 Use the NDK host directory appropriate to your computer and your explicit instance index. The harness tests hiding On, saved Off after cold boot, and saved On after another cold boot. It checks allowed/invalid/root contexts and an access query from a zero-capability UID 19999 process in the app_zygote domain. A pre-existing memory mapping carries results back because that domain cannot write the root shell's PTY; the tested SELinux interfaces are opened after dropping privileges. This does not grant the probe new policy permissions and does not simulate the entire app-zygote lifecycle.
@@ -143,10 +148,10 @@ Test surface-backed video decoding and MuMu's native input channel after policy 
 With a JDK, Android SDK and `ffmpeg` installed:
 
 ```sh
-python3 tests/guest/qualify_media.py --instance 0 --repeats 3
-python3 tests/guest/qualify_media.py --instance 0 --size 1920x1080 --repeats 2
-python3 tests/guest/qualify_media.py --instance 0 --codec c2.android.hevc.decoder --encoder libx265
-python3 tests/guest/qualify_media.py --instance 0 --codec c2.android.vp9.decoder --encoder libvpx-vp9
+python3 tests/guest/qualify_media.py --instance INDEX --repeats 3
+python3 tests/guest/qualify_media.py --instance INDEX --size 1920x1080 --repeats 2
+python3 tests/guest/qualify_media.py --instance INDEX --codec c2.android.hevc.decoder --encoder libx265
+python3 tests/guest/qualify_media.py --instance INDEX --codec c2.android.vp9.decoder --encoder libvpx-vp9
 ```
 
 Substitute the intended instance index. The harness generates its own two-second clip, uses Android's real codec service, imports graphic buffers, delivers frames to a SurfaceTexture and checks 60 frames plus end-of-stream. The client is UID 2000; the decoding service retains its real `mediaswcodec` identity. This is a media-service regression test, not a replacement for an ordinary-app isolation test. All generated classes, video clips and guest payloads are removed automatically.

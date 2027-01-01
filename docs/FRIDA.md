@@ -102,14 +102,25 @@ and array-returning `Process.enumerateModules()`.
 
 ## NeoZygisk compatibility
 
-The loader source is
-`~/Tools/RE/zygisk/NeoZygisk-frida-compat-pr182-2.4-298`. Instance 0 uses upstream
-`cc0bbba` plus the mutable-map correction and
-[PR #182](https://github.com/JingMatrix/NeoZygisk/pull/182)'s executable-page
-correction, version `v2.4 (301-cc0bbba-frida-compat-pr182)`.
-`patches/neozygisk-frida-compat.patch` contains both corrections relative to that
-upstream commit. Preserve both when rebuilding: they address different mapping
-permissions. The tested configuration keeps SELinux enforcing and AVC spoofing Off.
+The maintained source checkout is
+`~/Tools/RE/zygisk/NeoZygisk-frida-compat-pr182-2.4-298`. Its directory name is a
+historical label, not proof of the installed loader's revision. The January 1
+audit recorded source HEAD `447ef82` plus seven existing local modifications.
+That source builds with NDK `30.0.16248370`; its retained README's r27c instruction
+is stale. The isolated rebuild differs from the installed binary and was not
+substituted for it. This checkout's origin points to another local checkout;
+the public maintenance branch is linked below.
+
+The actual loader copied read-only into the labs identifies as
+`v2.4 (301-cc0bbba-frida-compat-pr182)`; its `lib64/libzygisk.so` SHA-256 is
+`675083ef67fab4ccf023f2ccba1603c2d1452e08f2c7e9aa83812afe71829551`.
+`patches/neozygisk-frida-compat.patch` records the reviewed compatibility changes
+against the stated upstream base. Preserve the mutable-map, executable-page and
+reused-source-mapping protections; their ownership and permission corrections
+are distinct. The [production qualification](FRIDA-PRODUCTION-2027-01-01.md)
+records the tested binary/configuration, with real SELinux enforcement and AVC
+spoofing Off. It does not establish full source-to-binary reproducibility or
+complete trace invisibility for the separate NeoZygisk repository.
 
 ## Reproducible corrections
 
@@ -140,9 +151,13 @@ The Java correction supplies the missing API-32 ARM64 Instrumentation offset
 `0x150`, measured from MuMu's actual `EnableDeoptimization` instructions and
 cross-checked against Android 12/12L source. It holds ART's mutator lock through
 the bridge's existing suspend/resume helper during deoptimization and method
-patch teardown. `Java.deoptimizeEverything()` now passes in the diagnostic APK
-and Epic Conquest 2. The qualified bundled bridge SHA-256 is
-`0d63427b4281cacbf14b79824038bf150dc93478042c05f8f7637c073c60a127`.
+patch teardown. The final correction also guards inherited raw-fork destructors
+using libc getpid while preserving parent-process cleanup. The current qualified
+bridge SHA-256 is
+`7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f`.
+The earlier `0d634…` bridge established the API-32/deoptimization correction,
+including the historical Epic Conquest 2 result; final diagnostic and Archero
+results are separately identified in the production qualification.
 
 Hot Java tracing uses `scripts/frida-android-init.js` before installing hooks.
 Deoptimization prevents optimized callers from retaining stale hook paths after
