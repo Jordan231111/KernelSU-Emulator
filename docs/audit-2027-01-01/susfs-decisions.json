@@ -1,0 +1,808 @@
+{
+  "loader": {
+    "title": "Tracefs probe loader, maps, parallel workers and cache",
+    "verdict": "not applicable",
+    "decision": "The upstream GKI loader is not shipped or executed. Our exact-Image loader uses measured symbols and ordinary insmod, with synchronous startup and checked payload hashes. No shared tracefs mutation, speculative KMI selection or per-release map cache is introduced. Generic loader fixes remain in the pinned source archive, not the runtime.",
+    "regression": "Clean build; cold boot; reject wrong Image/driver/bundle; actual feature probes.",
+    "local_files": [
+      "scripts/susfs-post-fs-data.sh.in",
+      "scripts/susfs-customize.sh.in",
+      "src/ksu_emulator/susfs.py"
+    ],
+    "local_evidence": [
+      {
+        "path": "scripts/susfs-post-fs-data.sh.in",
+        "sha256": "6a22a63391afe7b1a706da2e26f9b8616df1c805be031c4f164e73ede349e42a",
+        "url": "../scripts/susfs-post-fs-data.sh.in"
+      },
+      {
+        "path": "scripts/susfs-customize.sh.in",
+        "sha256": "a7d73197d8733522e9df70fec70d89f9ed4efe8fb9770d5db861fa49acb83de5",
+        "url": "../scripts/susfs-customize.sh.in"
+      },
+      {
+        "path": "src/ksu_emulator/susfs.py",
+        "sha256": "319b95ccb89ca7bd693d31cd359a3ef1564f1d814fbe8ed51e3a89c035ced7b3",
+        "url": "../src/ksu_emulator/susfs.py"
+      }
+    ]
+  },
+  "build": {
+    "title": "GKI CI, upstream packaging, documentation and issue templates",
+    "verdict": "not applicable",
+    "decision": "These changes maintain upstream GKI builds or its website. MuMu uses its own hash-checked Docker build, profile, ZIP and startup scripts. Keep the source history, without importing Telegram publishing, upstream device paths or GKI binaries. Empty artifacts and bundle/source mismatches are already rejected locally.",
+    "regression": "Clean source/archive/checksum build; host bundle validation; matching release ZIP.",
+    "local_files": [
+      "scripts/Dockerfile",
+      "scripts/build_module.py",
+      "src/ksu_emulator/bundle.py",
+      "scripts/package_release.py"
+    ],
+    "local_evidence": [
+      {
+        "path": "scripts/Dockerfile",
+        "sha256": "1ff6ae89bfd6d6ff647d659b92244afe3415189c2668185b48b06a698d625002",
+        "url": "../scripts/Dockerfile"
+      },
+      {
+        "path": "scripts/build_module.py",
+        "sha256": "ddc5707a494a5b41bd574a171a9b1e2794945aa17e445f30bec90794d8da192a",
+        "url": "../scripts/build_module.py"
+      },
+      {
+        "path": "src/ksu_emulator/bundle.py",
+        "sha256": "736f2c53ad9f0474737ba288e1e92816da5b0a07829f570e0fe47a5f51349e4a",
+        "url": "../src/ksu_emulator/bundle.py"
+      },
+      {
+        "path": "scripts/package_release.py",
+        "sha256": "4debfc9f4022981b0827f2380e3f1ace850ebedfb4f159592a8b6bc5a23fd071",
+        "url": "../scripts/package_release.py"
+      }
+    ]
+  },
+  "hook-centre": {
+    "title": "Central hook registration and typed feature layers",
+    "verdict": "directly reusable",
+    "decision": "Upgrade to maintained main, including the central hook table and split state/policy/physical layers. Rebase measured 4.19 wrappers and ownership instead of overlaying the old monolithic patch. Native syscall prototypes remain pt_regs-based; compat slots are independent.",
+    "regression": "Clean ARM64 build/import/layout checks; public API; authorization; surface and repeated feature-toggle suites.",
+    "local_files": [
+      "kernel/susfs_hooks.c",
+      "kernel/susfs_hooks.h",
+      "kernel/susfs_hook_engine.c"
+    ],
+    "local_evidence": [
+      {
+        "path": "kernel/susfs_hooks.c",
+        "sha256": "55801de5648199cd434ccd9d0e2ae9e41af2247564599ac70bf3db672e7a91f1",
+        "url": "../patches/susfs-main-mumu.patch#L5004"
+      },
+      {
+        "path": "kernel/susfs_hooks.h",
+        "sha256": "6633d7b098b4476509e86289018fbb22ea103472997c85e16db92da49c745fcc",
+        "url": "https://github.com/inforcqb/susfs4ksu-for-lkm/blob/be2580f29a1cefe9b15f2e53e964a6bd9bc0491e/kernel/susfs_hooks.h"
+      },
+      {
+        "path": "kernel/susfs_hook_engine.c",
+        "sha256": "65e7852aaa9202ed6897600d110c00c57707f721b434d3debd805547dcce6d5b",
+        "url": "../patches/susfs-main-mumu.patch#L4980"
+      }
+    ]
+  },
+  "uname": {
+    "title": "uname, UTS and proc/sys consistency",
+    "verdict": "requires adaptation",
+    "decision": "Retain the measured __arm64_sys_newuname pt_regs calling convention while adopting maintained hook registration. Default syscall/proc/sys output remains the real, consistent MuMu identity. The optional configured uname spoof changes the syscall view only and is not coherent UTS/proc spoofing; do not claim that gap is fixed. The unsafe early inline attempt was superseded upstream.",
+    "regression": "uname syscall and /proc/version,/proc/sys/kernel views from app/root; Off/On/restored.",
+    "local_files": [
+      "kernel/susfs_uname.c",
+      "kernel/susfs_uname_phys.c",
+      "kernel/susfs_uname_data.c",
+      "kernel/susfs_lookup_stub.S"
+    ],
+    "local_evidence": [
+      {
+        "path": "kernel/susfs_uname.c",
+        "sha256": "bf45c7eaa0b970bf311f5c364b9f3ece1b74ff2f6e3aa9cc983c28d46a90bfe4",
+        "url": "https://github.com/inforcqb/susfs4ksu-for-lkm/blob/be2580f29a1cefe9b15f2e53e964a6bd9bc0491e/kernel/susfs_uname.c"
+      },
+      {
+        "path": "kernel/susfs_uname_phys.c",
+        "sha256": "6d945aa70643f4ba57bea25d2b9867122fb5b3a9a9a4033d3e87186093e645c3",
+        "url": "https://github.com/inforcqb/susfs4ksu-for-lkm/blob/be2580f29a1cefe9b15f2e53e964a6bd9bc0491e/kernel/susfs_uname_phys.c"
+      },
+      {
+        "path": "kernel/susfs_uname_data.c",
+        "sha256": "cc433bc97fb2fb1a993ef31b9d67d9ab86c9e3530ab279f27ddf16a361c84c90",
+        "url": "https://github.com/inforcqb/susfs4ksu-for-lkm/blob/be2580f29a1cefe9b15f2e53e964a6bd9bc0491e/kernel/susfs_uname_data.c"
+      },
+      {
+        "path": "kernel/susfs_lookup_stub.S",
+        "sha256": "fddc900e8ebdeb35d68cc7b8fcd7a795789a04daa3a95687d8b0a834982a0b9c",
+        "url": "https://github.com/inforcqb/susfs4ksu-for-lkm/blob/be2580f29a1cefe9b15f2e53e964a6bd9bc0491e/kernel/susfs_lookup_stub.S"
+      }
+    ]
+  },
+  "path-main": {
+    "title": "Path lookup/open coverage, fast path and stale-rule indexing",
+    "verdict": "requires adaptation",
+    "decision": "Adopt main lookup coverage, lockless RCU dual indexes and same-path replacement. Preserve inode+superblock identity, held-inode ownership, mode preservation and negative-lookup behavior. Local loop refresh also uses a generation check, preventing an old refresh from resurrecting a removed/replaced rule. Intermediate bring-up logs and fallback experiments are not separate shipped features.",
+    "regression": "Same path/new inode; old inode visible; loop replacement; concurrent path/kstat stress; negative paths and directory entries.",
+    "local_files": [
+      "kernel/sus_path.c",
+      "kernel/sus_path_index.h",
+      "kernel/sus_path_publish.h"
+    ],
+    "local_evidence": [
+      {
+        "path": "kernel/sus_path.c",
+        "sha256": "7f60722b0cf083123a806de9129353bc734b7f21ca24a1ea2df26ce37a97b66a",
+        "url": "../patches/susfs-main-mumu.patch#L2465"
+      },
+      {
+        "path": "kernel/sus_path_index.h",
+        "sha256": "0a278da1360d73e3c54aceafee0d0eda5a93c0053d603545823f8ae6b7f3b537",
+        "url": "https://github.com/inforcqb/susfs4ksu-for-lkm/blob/be2580f29a1cefe9b15f2e53e964a6bd9bc0491e/kernel/sus_path_index.h"
+      },
+      {
+        "path": "kernel/sus_path_publish.h",
+        "sha256": "5b26453a79d7912d3d5bf887b992082123bd835ef4e94870b56f3adb8e124a92",
+        "url": "https://github.com/inforcqb/susfs4ksu-for-lkm/blob/be2580f29a1cefe9b15f2e53e964a6bd9bc0491e/kernel/sus_path_publish.h"
+      }
+    ]
+  },
+  "arm64-stubs": {
+    "title": "ARM64 entry stubs, register preservation and landing guards",
+    "verdict": "requires adaptation",
+    "decision": "Retain main ARM64 entry/return stubs with the local 4.19 argument/return fixes. Preserve caller-saved registers and publish trampolines before detours. This Image has no kernel PAC/BTI/CFI: later 6.12 BTI guard-bit and KCFI thunk experiments do not justify patching its page tables or adopting the experimental unified stub.",
+    "regression": "Disassemble measured Image; clean module ABI; real path/uname/maps calls; boot and sustained Frida native hooks.",
+    "local_files": [
+      "kernel/susfs_lookup_stub.S",
+      "kernel/susfs_vfs_stub.S",
+      "kernel/HooKern/hk_inline.c"
+    ],
+    "local_evidence": [
+      {
+        "path": "kernel/susfs_lookup_stub.S",
+        "sha256": "fddc900e8ebdeb35d68cc7b8fcd7a795789a04daa3a95687d8b0a834982a0b9c",
+        "url": "https://github.com/inforcqb/susfs4ksu-for-lkm/blob/be2580f29a1cefe9b15f2e53e964a6bd9bc0491e/kernel/susfs_lookup_stub.S"
+      },
+      {
+        "path": "kernel/susfs_vfs_stub.S",
+        "sha256": "d903c11c8f086ab98cd1d44876cbca8af58493bf6399b8a5b2df424fae44d6de",
+        "url": "https://github.com/inforcqb/susfs4ksu-for-lkm/blob/be2580f29a1cefe9b15f2e53e964a6bd9bc0491e/kernel/susfs_vfs_stub.S"
+      },
+      {
+        "path": "kernel/HooKern/hk_inline.c",
+        "sha256": "4c5fc76b3cb1afec3041979088db1325232472899a4e072872afc09a286c73e0",
+        "url": "../patches/susfs-main-mumu.patch#L93"
+      }
+    ]
+  },
+  "redirect": {
+    "title": "Open redirection and O_PATH ownership",
+    "verdict": "requires adaptation",
+    "decision": "Keep the newer split layers but preserve the stronger local get_unused_fd_flags/fd_install ownership and 4.19 close semantics. O_PATH must not double-close a descriptor another thread reused. Return hooks release paths/files in a sleepable context.",
+    "regression": "O_PATH and redirect stress; error paths; FD identity and original/root access.",
+    "local_files": [
+      "kernel/susfs_opath_phys.c",
+      "kernel/susfs_or_entry_phys.c",
+      "kernel/susfs_open_redirect.c"
+    ],
+    "local_evidence": [
+      {
+        "path": "kernel/susfs_opath_phys.c",
+        "sha256": "2d83b3a44b6648096f5298f72b782ca5249e6973cf8daf72117020048f81221f",
+        "url": "../patches/susfs-main-mumu.patch#L5727"
+      },
+      {
+        "path": "kernel/susfs_or_entry_phys.c",
+        "sha256": "6c5630c75a371605aad5425f13179a85180125f8c3225e05da94359eeacf8306",
+        "url": "../patches/susfs-main-mumu.patch#L5903"
+      },
+      {
+        "path": "kernel/susfs_open_redirect.c",
+        "sha256": "07267b7a47e8884262f8c5ceeb267c8597bebf88dff8c090c3774ef242f7fb4f",
+        "url": "../patches/susfs-main-mumu.patch#L5844"
+      }
+    ]
+  },
+  "kstat-all-app": {
+    "title": "Make kstat spoofing unconditional for app UIDs",
+    "verdict": "unsuitable/regressive",
+    "decision": "Do not adopt the wider app-UID-only gate. Preserve KernelSU trusted/Manager/granted-app and per-profile umount semantics; root retains the real view. The upstream feature was reverted from main.",
+    "regression": "Ordinary/Manager/granted/root views and grant/revocation; explicit kstat rule.",
+    "local_files": [
+      "kernel/susfs_kstat.c",
+      "kernel/susfs_kstat_view.h",
+      "kernel/ksu_umount_gate.h"
+    ],
+    "local_evidence": [
+      {
+        "path": "kernel/susfs_kstat.c",
+        "sha256": "841e7dfee56105d8d5b0d0505da443d300ee0ff5f0ffa9f7641f0ad7fde77452",
+        "url": "../patches/susfs-main-mumu.patch#L5222"
+      },
+      {
+        "path": "kernel/susfs_kstat_view.h",
+        "sha256": "d44663b9c30566d32a8bbcd9770e9f19388b04de8764b03260ca851a8606df11",
+        "url": "https://github.com/inforcqb/susfs4ksu-for-lkm/blob/be2580f29a1cefe9b15f2e53e964a6bd9bc0491e/kernel/susfs_kstat_view.h"
+      },
+      {
+        "path": "kernel/ksu_umount_gate.h",
+        "sha256": "efa28081904362c9008da7e113ccc7824f523290e229190987cf5463962ab177",
+        "url": "../patches/susfs-main-mumu.patch#L343"
+      }
+    ]
+  },
+  "selinux-spoof": {
+    "title": "Forced SID parser, SELinux context/query rewriting and their fixes",
+    "verdict": "unsuitable/regressive",
+    "decision": "Do not add the v2.4 force-SID/parser/query subsystem. It writes policy-dependent inode/credential security blobs and virtualizes context queries; BTF/static-call/avdcache layouts from 5.10\u20136.18 are not MuMu 4.19 ABI evidence. The local policy enforces real access controls; spoofed query results are not enforcement. Its numerous crash fixes do not turn the excluded subsystem into a required security upgrade.",
+    "regression": "Live enforcing=1; real denied accesses; no permissive app domains; independent policy audit; Manager/root restrictions.",
+    "local_files": [
+      "profiles/mumu-pro-1.9.2-arm64/hardening/policy.rules",
+      "kernel/Makefile"
+    ],
+    "local_evidence": [
+      {
+        "path": "profiles/mumu-pro-1.9.2-arm64/hardening/policy.rules",
+        "sha256": "0e71ffe26f430bc64ee4d3573e89b21670bdc98c80ec5f735b71199c8dd51ae1",
+        "url": "../profiles/mumu-pro-1.9.2-arm64/hardening/policy.rules"
+      },
+      {
+        "path": "kernel/Makefile",
+        "sha256": "77155b48f361f7e55c329bddd4d57282cb1a72f50dfbcb817b8d1ebba69b3c47",
+        "url": "../patches/susfs-main-mumu.patch#L257"
+      }
+    ]
+  },
+  "statfs": {
+    "title": "Kstat statfs snapshots, capacity and hashed lookup",
+    "verdict": "requires adaptation",
+    "decision": "Backport 57a39dd, 3329a57 and 0701f7c: statfs snapshots, 256 rules and 64 buckets. Preserve the local app gate, 4.19 vfs_statfs signature and filesystem identity checks.",
+    "regression": "Allocate blocks after registering a snapshot; app remains at snapshot/root changes; add/remove all 256 entries.",
+    "local_files": [
+      "kernel/susfs_kstat.c"
+    ],
+    "local_evidence": [
+      {
+        "path": "kernel/susfs_kstat.c",
+        "sha256": "841e7dfee56105d8d5b0d0505da443d300ee0ff5f0ffa9f7641f0ad7fde77452",
+        "url": "../patches/susfs-main-mumu.patch#L5222"
+      }
+    ]
+  },
+  "uid": {
+    "title": "Priority UID filter, packages.list parsing and refresh",
+    "verdict": "already fixed/equivalent",
+    "decision": "Retain the local bounded immutable bitmap, RCU publication, root-context file read and five-second registry refresh. It implements all four native priority operations plus the existing control ABI. Do not hook KernelSU module text for an observer that the bounded worker already supplies. The newer extra /proc rule-management UI is not shipped; use the client/API. ARM32 execution is unsupported on the measured guest.",
+    "regression": "Four priority syscalls; package add/replace/remove refresh; hidden and unrelated UIDs; malformed/oversize requests; root/Manager authorization.",
+    "local_files": [
+      "kernel/mumu_uid_filter.c",
+      "tests/guest/qualify_susfs_uid.py"
+    ],
+    "local_evidence": [
+      {
+        "path": "kernel/mumu_uid_filter.c",
+        "sha256": "12944fab8225f71cdf5ee813d33f033f1de22132b521318168f101f24d4bfd15",
+        "url": "../patches/susfs-main-mumu.patch#L1321"
+      },
+      {
+        "path": "tests/guest/qualify_susfs_uid.py",
+        "sha256": "6b0755ee1230986102ea9fd07cdf7875bc020af9f3c79b1eba9c7fe3cedcdcef",
+        "url": "../tests/guest/qualify_susfs_uid.py"
+      }
+    ]
+  },
+  "cmdline": {
+    "title": "Command line / bootconfig publication",
+    "verdict": "already fixed/equivalent",
+    "decision": "Retain the local /proc/cmdline behavior and bounded buffers. MuMu 4.19 has no GKI bootconfig/6.18 saved_boot_config layout. No arbitrary write to a guessed symbol or fake kernel version is needed.",
+    "regression": "Compare default real command line; optional bounded configured value and restore.",
+    "local_files": [
+      "kernel/spoof_cmdline_phys.c",
+      "kernel/spoof_cmdline_data.c"
+    ],
+    "local_evidence": [
+      {
+        "path": "kernel/spoof_cmdline_phys.c",
+        "sha256": "3792845a77112189601290c0be385b7d18408c4662e3d4e8bbb187607f5ba5c3",
+        "url": "https://github.com/inforcqb/susfs4ksu-for-lkm/blob/be2580f29a1cefe9b15f2e53e964a6bd9bc0491e/kernel/spoof_cmdline_phys.c"
+      },
+      {
+        "path": "kernel/spoof_cmdline_data.c",
+        "sha256": "2cc6d24f07c660275a2fce3f6e0ed08b7d6da5fa23a6e54b337b057c884fff30",
+        "url": "https://github.com/inforcqb/susfs4ksu-for-lkm/blob/be2580f29a1cefe9b15f2e53e964a6bd9bc0491e/kernel/spoof_cmdline_data.c"
+      }
+    ]
+  },
+  "mount-path": {
+    "title": "v2.4 mount-source path-resolution faces and optimizations",
+    "verdict": "requires adaptation",
+    "decision": "Not adopted as a whole. Maintained main lacks mount_mnt/mount_fp. These add access denial for a resolved mount source, distinct from existing mount-list/FD metadata hiding. Their duplicate syscall walks, partial inline coverage and pathname pre-read bugs are real; local code does not execute that layer. A correct port needs measured 4.19 lookup/exec coverage and Binder-FD alias tests before enabling this wider access policy. Existing mount hiding is not claimed equivalent.",
+    "regression": "Existing mount-list, fdinfo, namespace, detach/reuse tests; future mount-source alias/Binder-FD/path-argument stress before adoption.",
+    "local_files": [
+      "kernel/sus_mount.c",
+      "kernel/sus_mount_view.c",
+      "tests/guest/qualify_mount_lifecycle.py"
+    ],
+    "local_evidence": [
+      {
+        "path": "kernel/sus_mount.c",
+        "sha256": "49aba5ae749e120254a42792413214fc255787f499c1247a8aa7548372610ffd",
+        "url": "../patches/susfs-main-mumu.patch#L1724"
+      },
+      {
+        "path": "kernel/sus_mount_view.c",
+        "sha256": "4c90e6b240248b066491ddf02684844c358d80fb2c034aedb5e861506308bfc3",
+        "url": "https://github.com/inforcqb/susfs4ksu-for-lkm/blob/be2580f29a1cefe9b15f2e53e964a6bd9bc0491e/kernel/sus_mount_view.c"
+      },
+      {
+        "path": "tests/guest/qualify_mount_lifecycle.py",
+        "sha256": "2d2d16e6b2f6514e6243fe3485fba3ca5a56d59ed46c3ef68df4ddfb635bc183",
+        "url": "../tests/guest/qualify_mount_lifecycle.py"
+      }
+    ]
+  },
+  "ancestor": {
+    "title": "Hidden ancestor traversal and metadata LSM coverage",
+    "verdict": "requires adaptation",
+    "decision": "Adapt resolved-component checks using bounded RCU ancestry; keep name/meta LSM hooks active even with inline coverage. Actual app_zygote SID is exempt where required, not spoofable comm=main. Binder-passed FDs under hidden ancestors remain a specific compatibility case, not a blanket hiding guarantee.",
+    "regression": "Hidden ancestor and metadata mutations; proc FD tests with comm=main; ordinary and trusted callers; actual Vector/Archero.",
+    "local_files": [
+      "kernel/sus_path.c",
+      "kernel/mumu_proc_fd.c"
+    ],
+    "local_evidence": [
+      {
+        "path": "kernel/sus_path.c",
+        "sha256": "7f60722b0cf083123a806de9129353bc734b7f21ca24a1ea2df26ce37a97b66a",
+        "url": "../patches/susfs-main-mumu.patch#L2465"
+      },
+      {
+        "path": "kernel/mumu_proc_fd.c",
+        "sha256": "edd2f929d28d6832779ab254720635859f8968d4b343f7d504e587cc9388e6c2",
+        "url": "../patches/susfs-main-mumu.patch#L1181"
+      }
+    ]
+  },
+  "create": {
+    "title": "Create-gate readiness, parentat ABI and filename ownership",
+    "verdict": "requires adaptation",
+    "decision": "Adopt main readiness/fallback fixes and retain measured 4.19 filename_parentat returning struct filename*. Guard NULL/error/non-kernel pointers and parent mount/dentry, retain filename ownership through done_path_create. MuMu resolves lookup_one_len fallback, so lookup_one_qstr_excl-only flag changes do not execute here.",
+    "regression": "100 create cycles, failed parent lookups, read-only parents and hidden-file errors; actual ABI/import checks.",
+    "local_files": [
+      "kernel/susfs_create_vfs.c",
+      "kernel/susfs_create_gate.c",
+      "tests/guest/qualify_modernization.py"
+    ],
+    "local_evidence": [
+      {
+        "path": "kernel/susfs_create_vfs.c",
+        "sha256": "0b201d4579ea392cd8f73c964e2544e52dafcf018427c18e4fa2985a66215ffa",
+        "url": "../patches/susfs-main-mumu.patch#L4327"
+      },
+      {
+        "path": "kernel/susfs_create_gate.c",
+        "sha256": "e259940070202933bcfe771727f476494479191a1feeb6dcc2e4aa2ae135115d",
+        "url": "../patches/susfs-main-mumu.patch#L3767"
+      },
+      {
+        "path": "tests/guest/qualify_modernization.py",
+        "sha256": "3e20d1337a1b267344c545a6aa608b22f746468dceef158f63a6409e52e5e52a",
+        "url": "../tests/guest/qualify_modernization.py"
+      }
+    ]
+  },
+  "main-revert": {
+    "title": "Main reverts v2.4 feature set",
+    "verdict": "directly reusable",
+    "decision": "Use the maintained main snapshot after 8d317ed. Ancestry is not proof that the earlier v2.4 features remain in main. This matrix separately accounts for each reverted family and selected backports; the protocol string is not engine parity.",
+    "regression": "Source pin/archive/patch checks; explicit feature behavior records.",
+    "local_files": [
+      "profiles/mumu-pro-1.9.2-arm64/susfs.json"
+    ],
+    "local_evidence": [
+      {
+        "path": "profiles/mumu-pro-1.9.2-arm64/susfs.json",
+        "sha256": "ad35dae1bfe480a036ff9956e54826491e2561084d598e3dbbe5e19411751e79",
+        "url": "../profiles/mumu-pro-1.9.2-arm64/susfs.json"
+      }
+    ]
+  },
+  "symbols": {
+    "title": "KallRecon bounds/tail trim and module symbol buffers",
+    "verdict": "not applicable",
+    "decision": "KallRecon is not linked into the MuMu module: the measured Image exports kallsyms interfaces. Built-in-only and any/module lookup remain separate; all local name buffers use KSYM_SYMBOL_LEN. The 2-MiB-aligned _end and token-table scanner failures cannot occur in this resolver.",
+    "regression": "Undefined-import inventory; exact vendor Image; built-in/module resolution checks; stack protector retained.",
+    "local_files": [
+      "kernel/mumu_symbols.c",
+      "kernel/Makefile"
+    ],
+    "local_evidence": [
+      {
+        "path": "kernel/mumu_symbols.c",
+        "sha256": "1b9da33019f000cab0759fe5c10839ec08f214ddac6fff771750a08e86629f1a",
+        "url": "../patches/susfs-main-mumu.patch#L1239"
+      },
+      {
+        "path": "kernel/Makefile",
+        "sha256": "77155b48f361f7e55c329bddd4d57282cb1a72f50dfbcb817b8d1ebba69b3c47",
+        "url": "../patches/susfs-main-mumu.patch#L257"
+      }
+    ]
+  },
+  "shutdown": {
+    "title": "Release registered inodes before superblock teardown",
+    "verdict": "requires adaptation",
+    "decision": "Backport the lifetime behavior with one measured sleepable generic_shutdown_super wrapper shared by SUS_PATH and mount identity caches. Do not add a competing probe or a PAC stub for a non-PAC function. The wrapper releases held inode references before original VFS teardown.",
+    "regression": "100 tmpfs mount/register/unmount cycles without clearing rules first; no inode-busy/VFS warnings; mount identity reuse.",
+    "local_files": [
+      "kernel/sus_path.c",
+      "kernel/sus_mount_identity.c"
+    ],
+    "local_evidence": [
+      {
+        "path": "kernel/sus_path.c",
+        "sha256": "7f60722b0cf083123a806de9129353bc734b7f21ca24a1ea2df26ce37a97b66a",
+        "url": "../patches/susfs-main-mumu.patch#L2465"
+      },
+      {
+        "path": "kernel/sus_mount_identity.c",
+        "sha256": "5a5a628b2f74ee066da0e4506a2d1d1e3ba424a6796138e16670c83586000daf",
+        "url": "https://github.com/inforcqb/susfs4ksu-for-lkm/blob/be2580f29a1cefe9b15f2e53e964a6bd9bc0491e/kernel/sus_mount_identity.c"
+      }
+    ]
+  },
+  "teardown": {
+    "title": "Owned hooks, failed restoration and teardown resolver lifetime",
+    "verdict": "requires adaptation",
+    "decision": "Backport all-live inline ownership, TABLE retry, raw backend reset, FP/LSM restore tracking and resolver lifetime. Failed restores retain ownership and block teardown; both kernel modules are additionally pinned until cold boot. Fault-injected restore failure is not runtime-qualified. Also repair structured kprobe rearm by clearing DISABLED as well as addr.",
+    "regression": "Repeated AVC/mount enable-disable cycles; unload rejection; cold-boot removal; host/source ownership review. Failure-injection remains unavailable.",
+    "local_files": [
+      "kernel/HooKern/hk_inline.c",
+      "kernel/HooKern/hk.c",
+      "kernel/susfs_hooks.c",
+      "kernel/susfs_fp_hook.c",
+      "kernel/lsm_hook.c"
+    ],
+    "local_evidence": [
+      {
+        "path": "kernel/HooKern/hk_inline.c",
+        "sha256": "4c5fc76b3cb1afec3041979088db1325232472899a4e072872afc09a286c73e0",
+        "url": "../patches/susfs-main-mumu.patch#L93"
+      },
+      {
+        "path": "kernel/HooKern/hk.c",
+        "sha256": "95700783993e6fe9eb1f684769cd86c0d7cc1927513a9f1a8fb5fd8730e533d3",
+        "url": "../patches/susfs-main-mumu.patch#L3"
+      },
+      {
+        "path": "kernel/susfs_hooks.c",
+        "sha256": "55801de5648199cd434ccd9d0e2ae9e41af2247564599ac70bf3db672e7a91f1",
+        "url": "../patches/susfs-main-mumu.patch#L5004"
+      },
+      {
+        "path": "kernel/susfs_fp_hook.c",
+        "sha256": "2be025427566b66a4c533e85b90be69ba3050694b7103a43de472e8691d0766a",
+        "url": "../patches/susfs-main-mumu.patch#L4713"
+      },
+      {
+        "path": "kernel/lsm_hook.c",
+        "sha256": "9c610d1ca9e017a5adb014bc5e2da73a9f26643e94521fa0f1e7a8c889913ddf",
+        "url": "../patches/susfs-main-mumu.patch#L358"
+      }
+    ]
+  },
+  "debug-stubs": {
+    "title": "Experimental unified stubs, arbitrary-symbol self-tests and watchdogs",
+    "verdict": "unsuitable/regressive",
+    "decision": "Keep these development-only features out of the release. They add arbitrary kernel hooking, RT/CPU-hotplug/panic watchdogs or memory dumps. The measured main stubs and owned regression probes cover this target without exposing those debug controls. Their fixes apply to excluded code, not missing production behavior.",
+    "regression": "No debug/watchdog module or proc control node in build/ZIP; host and guest regressions of active hooks.",
+    "local_files": [
+      "kernel/Makefile",
+      "scripts/package_release.py"
+    ],
+    "local_evidence": [
+      {
+        "path": "kernel/Makefile",
+        "sha256": "77155b48f361f7e55c329bddd4d57282cb1a72f50dfbcb817b8d1ebba69b3c47",
+        "url": "../patches/susfs-main-mumu.patch#L257"
+      },
+      {
+        "path": "scripts/package_release.py",
+        "sha256": "4debfc9f4022981b0827f2380e3f1ace850ebedfb4f159592a8b6bc5a23fd071",
+        "url": "../scripts/package_release.py"
+      }
+    ]
+  },
+  "lsm-layout": {
+    "title": "Dynamic BTF/instruction-derived LSM layouts",
+    "verdict": "not applicable",
+    "decision": "The proprietary 4.19 hook list and required offsets are measured and pinned; there are no 6.12 static-call LSM tables, KCFI thunks or runtime BTF. Retain the compatible list backend and exact symbol identity checks. Do not guess dynamic layouts from newer GKI instructions.",
+    "regression": "Compile-time layout checks plus real LSM denial/control tests on the exact Image.",
+    "local_files": [
+      "kernel/lsm_hook.c",
+      "profiles/mumu-pro-1.9.2-arm64/kernel.config"
+    ],
+    "local_evidence": [
+      {
+        "path": "kernel/lsm_hook.c",
+        "sha256": "9c610d1ca9e017a5adb014bc5e2da73a9f26643e94521fa0f1e7a8c889913ddf",
+        "url": "../patches/susfs-main-mumu.patch#L358"
+      },
+      {
+        "path": "profiles/mumu-pro-1.9.2-arm64/kernel.config",
+        "sha256": "7a870ba2704f131eac2e25d30f6e41806ebba035087bc37172d400128c08be47",
+        "url": "../profiles/mumu-pro-1.9.2-arm64/kernel.config"
+      }
+    ]
+  },
+  "errno": {
+    "title": "Hidden-path errno consistency and syscall validation",
+    "verdict": "requires adaptation",
+    "decision": "Backport ENOTDIR/EROFS/O_CREAT/unlink/rename handling, signed AArch64 int returns, and expanded native errno wrappers. Only translate after validating the failed operation/hidden path; do not drop wrappers merely because a subset of inline targets exists. Preserve real DAC/SELinux denials for ordinary paths.",
+    "regression": "Hidden versus missing siblings across 19 operations; writable and read-only parents; unlink/rename/link/chmod controls.",
+    "local_files": [
+      "kernel/mumu_path_errno.c",
+      "kernel/sus_path.c",
+      "kernel/susfs_create_gate.c",
+      "tests/guest/surfaces_probe.c"
+    ],
+    "local_evidence": [
+      {
+        "path": "kernel/mumu_path_errno.c",
+        "sha256": "b1351a8d6e43731adfac33de25e326c790b33eed2eb9b3723cab74729f3d4014",
+        "url": "../patches/susfs-main-mumu.patch#L1109"
+      },
+      {
+        "path": "kernel/sus_path.c",
+        "sha256": "7f60722b0cf083123a806de9129353bc734b7f21ca24a1ea2df26ce37a97b66a",
+        "url": "../patches/susfs-main-mumu.patch#L2465"
+      },
+      {
+        "path": "kernel/susfs_create_gate.c",
+        "sha256": "e259940070202933bcfe771727f476494479191a1feeb6dcc2e4aa2ae135115d",
+        "url": "../patches/susfs-main-mumu.patch#L3767"
+      },
+      {
+        "path": "tests/guest/surfaces_probe.c",
+        "sha256": "ab6eb28f53c9e3bd991fe30a2b26ab84d30e9bac3c3442cb6faeb308917b473e",
+        "url": "../tests/guest/surfaces_probe.c"
+      }
+    ]
+  },
+  "isolated": {
+    "title": "app_zygote isolated UID range",
+    "verdict": "requires adaptation",
+    "decision": "Include Android isolated app UIDs 90000\u201398999 in the hide gate while retaining trusted UID/profile checks. UID ranges are Android policy, not host CPU assumptions.",
+    "regression": "Gate/source check; ordinary/root/Manager views; actual app_zygote exclusion by SELinux SID in proc FD adapter.",
+    "local_files": [
+      "kernel/ksu_umount_gate.h",
+      "kernel/mumu_proc_fd.c"
+    ],
+    "local_evidence": [
+      {
+        "path": "kernel/ksu_umount_gate.h",
+        "sha256": "efa28081904362c9008da7e113ccc7824f523290e229190987cf5463962ab177",
+        "url": "../patches/susfs-main-mumu.patch#L343"
+      },
+      {
+        "path": "kernel/mumu_proc_fd.c",
+        "sha256": "edd2f929d28d6832779ab254720635859f8968d4b343f7d504e587cc9388e6c2",
+        "url": "../patches/susfs-main-mumu.patch#L1181"
+      }
+    ]
+  },
+  "fd": {
+    "title": "Proc FD symlinks and safe path release",
+    "verdict": "requires adaptation",
+    "decision": "Replace unsafe/prototype-dependent late probe handling with a measured proc_fd_link sleepable wrapper. Hide only the selected inode/device path, path_put exactly once, retain root/trusted views and actual app_zygote access.",
+    "regression": "Held FD before privilege drop; readlink and fstat; caller comm=main does not bypass; root view unchanged.",
+    "local_files": [
+      "kernel/mumu_proc_fd.c",
+      "kernel/mumu_map_files.c"
+    ],
+    "local_evidence": [
+      {
+        "path": "kernel/mumu_proc_fd.c",
+        "sha256": "edd2f929d28d6832779ab254720635859f8968d4b343f7d504e587cc9388e6c2",
+        "url": "../patches/susfs-main-mumu.patch#L1181"
+      },
+      {
+        "path": "kernel/mumu_map_files.c",
+        "sha256": "c5e4ba713cb16a90b9479a92de8ccb4345d11828ef0e7e51ce373dab194a03f2",
+        "url": "../patches/susfs-main-mumu.patch#L573"
+      }
+    ]
+  },
+  "map-callbacks": {
+    "title": "Map callbacks inlined on newer kernels",
+    "verdict": "already fixed/equivalent",
+    "decision": "Use measured 4.19 show_map/show_smap and local map_files/proc adapters. Add a new per-VMA pagemap callback adapter: the old whole-walk shortcut exposed mixed-VMA entries. Verify pmd and hugetlb callback ABI against the actual Image, not only headers.",
+    "regression": "Mixed anonymous/hidden VMAs; 512-entry huge mapping across PMD chunks; neighbors/read lengths/EINVAL/root PFNs; full maps/smaps/mem suite.",
+    "local_files": [
+      "kernel/sus_map.c",
+      "kernel/mumu_pagemap.c",
+      "tests/guest/pagemap_probe.c"
+    ],
+    "local_evidence": [
+      {
+        "path": "kernel/sus_map.c",
+        "sha256": "4fb413d91c40a507b5e5cf8419ad2fcb0a4971c4a7aad85866331854335f2410",
+        "url": "../patches/susfs-main-mumu.patch#L1578"
+      },
+      {
+        "path": "kernel/mumu_pagemap.c",
+        "sha256": "2ee222ed83dd7ad21e9e2f888c2b12c3b7fad79689d02e2dea38807e2a89cb97",
+        "url": "../patches/susfs-main-mumu.patch#L1001"
+      },
+      {
+        "path": "tests/guest/pagemap_probe.c",
+        "sha256": "f58791047dc44663b55836bb9abf0866fca9d185431fbef77684073271526ba2",
+        "url": "../tests/guest/pagemap_probe.c"
+      }
+    ]
+  },
+  "proc-controls": {
+    "title": "no_extra parameter and control-node suppression",
+    "verdict": "already fixed/equivalent",
+    "decision": "Preserve legacy no_extra meaning for compatibility. Existing expose_proc is the global boolean controlling all optional proc nodes. Do not silently change a parameter users may already set. Root authorization still applies when nodes exist.",
+    "regression": "Public control API; ordinary callers cannot read/write nodes; absent procfs create errors.",
+    "local_files": [
+      "kernel/susfs_control.h",
+      "kernel/sus_path.c"
+    ],
+    "local_evidence": [
+      {
+        "path": "kernel/susfs_control.h",
+        "sha256": "61d6ae0a111cea6ba5dd7334e61731ed72fd111c00272c54e5ae9859d1ae208f",
+        "url": "https://github.com/inforcqb/susfs4ksu-for-lkm/blob/be2580f29a1cefe9b15f2e53e964a6bd9bc0491e/kernel/susfs_control.h"
+      },
+      {
+        "path": "kernel/sus_path.c",
+        "sha256": "7f60722b0cf083123a806de9129353bc734b7f21ca24a1ea2df26ce37a97b66a",
+        "url": "../patches/susfs-main-mumu.patch#L2465"
+      }
+    ]
+  },
+  "proc-errors": {
+    "title": "Procfs create errno and low-UID fast path",
+    "verdict": "requires adaptation",
+    "decision": "Backport immutable cached procfs identity, ENOENT for hidden control-name creation and below-app-UID fast path. This avoids inventing ordinary filesystem EACCES for a missing procfs entry.",
+    "regression": "Hidden and absent /proc paths: mkdir/O_CREAT/O_EXCL; root normal view.",
+    "local_files": [
+      "kernel/sus_path.c",
+      "kernel/susfs_create_policy.c"
+    ],
+    "local_evidence": [
+      {
+        "path": "kernel/sus_path.c",
+        "sha256": "7f60722b0cf083123a806de9129353bc734b7f21ca24a1ea2df26ce37a97b66a",
+        "url": "../patches/susfs-main-mumu.patch#L2465"
+      },
+      {
+        "path": "kernel/susfs_create_policy.c",
+        "sha256": "99cb36e702971e3fffcedc60fe9ec86cda9a753c8ed2216d026333a200989290",
+        "url": "../patches/susfs-main-mumu.patch#L4182"
+      }
+    ]
+  },
+  "oom": {
+    "title": "Immutable low-memory feature-query reply",
+    "verdict": "requires adaptation",
+    "decision": "Backport c684294 so concurrent OOM replies do not mutate a shared output buffer. Feature declarations still do not prove behavior.",
+    "regression": "Host value/query tests; concurrent public API; allocation-failure injection not performed.",
+    "local_files": [
+      "kernel/susfs_supercall_data.c",
+      "kernel/susfs_supercall_policy.c"
+    ],
+    "local_evidence": [
+      {
+        "path": "kernel/susfs_supercall_data.c",
+        "sha256": "60fc25f269a79d7c2847339387b9687ca3a01f9b67c6ff23af7bbf74209db038",
+        "url": "../patches/susfs-main-mumu.patch#L5956"
+      },
+      {
+        "path": "kernel/susfs_supercall_policy.c",
+        "sha256": "cf7b6aef0f8c22d1a067d8f888786d121353847b05d10f2e2ebae67ba60c52ff",
+        "url": "../patches/susfs-main-mumu.patch#L6004"
+      }
+    ]
+  },
+  "async-init": {
+    "title": "Deferred post-module_init arming and command staging",
+    "verdict": "unsuitable/regressive",
+    "decision": "Do not introduce asynchronous arming/stashed success replies. MuMu uses synchronous pre-Zygote installation and explicit readiness/failure reporting. Reporting all features before their layers arm would weaken that contract; the cited issue 218 is unavailable in the fetched public issue corpus.",
+    "regression": "Cold-boot ordering; no Zygote-ready before daemon/core/SUSFS; explicit failure reporting.",
+    "local_files": [
+      "scripts/boot.sh.in",
+      "scripts/ksu-emulator.rc",
+      "kernel/susfs_main.c"
+    ],
+    "local_evidence": [
+      {
+        "path": "scripts/boot.sh.in",
+        "sha256": "9092eb1b5885ba8170c0e389ae20e9450540fc5bb0e6cd8a1ce7cbf7fc33dbe0",
+        "url": "../scripts/boot.sh.in"
+      },
+      {
+        "path": "scripts/ksu-emulator.rc",
+        "sha256": "317385d3df2f34d3006da405ed63cb57e74cbcfd971b000218e565cf05eddea0",
+        "url": "../scripts/ksu-emulator.rc"
+      },
+      {
+        "path": "kernel/susfs_main.c",
+        "sha256": "24262ae27f89e3fac998298dc7af5406714b130ce317916d678ff597b87a39a0",
+        "url": "../patches/susfs-main-mumu.patch#L5613"
+      }
+    ]
+  },
+  "conflicts": {
+    "title": "AVC inline/kprobe ownership conflict handling",
+    "verdict": "not applicable",
+    "decision": "MuMu does not request inline slow_avc_audit: its unpopulated inline map selects the measured kprobe backend. Never stack a local inline detour onto that live kprobe. New 6.x offset/conflict-handler paths are not used. Repeated local kprobe rearm is fixed and behavior-tested separately.",
+    "regression": "AVC Off/On/Off/On/Off; real denials/enforcement remain; no inline AVC detour in measured boot.",
+    "local_files": [
+      "kernel/susfs_hooks.c",
+      "kernel/susfs_hook_engine.c"
+    ],
+    "local_evidence": [
+      {
+        "path": "kernel/susfs_hooks.c",
+        "sha256": "55801de5648199cd434ccd9d0e2ae9e41af2247564599ac70bf3db672e7a91f1",
+        "url": "../patches/susfs-main-mumu.patch#L5004"
+      },
+      {
+        "path": "kernel/susfs_hook_engine.c",
+        "sha256": "65e7852aaa9202ed6897600d110c00c57707f721b434d3debd805547dcce6d5b",
+        "url": "../patches/susfs-main-mumu.patch#L4980"
+      }
+    ]
+  },
+  "pending": {
+    "title": "Pending-only pre-read and linkat failure normalization",
+    "verdict": "requires adaptation",
+    "decision": "Backport the pending-rule fast path and linkat old-path lookup on any failure. Preserve stronger local validation and no relaxed inode permissions.",
+    "regression": "Hidden/missing linkat errors; loaded/resolved versus pending rules; unchanged root and below-app behavior.",
+    "local_files": [
+      "kernel/susfs_create_policy.c",
+      "kernel/susfs_create_gate.c"
+    ],
+    "local_evidence": [
+      {
+        "path": "kernel/susfs_create_policy.c",
+        "sha256": "99cb36e702971e3fffcedc60fe9ec86cda9a753c8ed2216d026333a200989290",
+        "url": "../patches/susfs-main-mumu.patch#L4182"
+      },
+      {
+        "path": "kernel/susfs_create_gate.c",
+        "sha256": "e259940070202933bcfe771727f476494479191a1feeb6dcc2e4aa2ae135115d",
+        "url": "../patches/susfs-main-mumu.patch#L3767"
+      }
+    ]
+  },
+  "bounds": {
+    "title": "Kstat table bounds and unsigned hot counters",
+    "verdict": "directly reusable",
+    "decision": "Adopt the maintained-main unlisted-slot bounds and unsigned counters; retain local inode/device matching.",
+    "regression": "Kstat capacity and replacement tests; host value tests.",
+    "local_files": [
+      "kernel/susfs_kstat.c",
+      "kernel/sus_mount_identity.c"
+    ],
+    "local_evidence": [
+      {
+        "path": "kernel/susfs_kstat.c",
+        "sha256": "841e7dfee56105d8d5b0d0505da443d300ee0ff5f0ffa9f7641f0ad7fde77452",
+        "url": "../patches/susfs-main-mumu.patch#L5222"
+      },
+      {
+        "path": "kernel/sus_mount_identity.c",
+        "sha256": "5a5a628b2f74ee066da0e4506a2d1d1e3ba424a6796138e16670c83586000daf",
+        "url": "https://github.com/inforcqb/susfs4ksu-for-lkm/blob/be2580f29a1cefe9b15f2e53e964a6bd9bc0491e/kernel/sus_mount_identity.c"
+      }
+    ]
+  }
+}

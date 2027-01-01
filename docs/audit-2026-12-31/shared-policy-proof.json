@@ -1,0 +1,15 @@
+{
+  "policy_sha256": "af60b3c3a185791a25477da5f1b223f9a4c91c65fed6cc1227b115154cec4e3a",
+  "security_server_type": "kernel",
+  "system_app_forbidden_security_rules": [],
+  "ordinary_transition_rules": {
+    "untrusted_app": [],
+    "untrusted_app_25": [],
+    "untrusted_app_27": [],
+    "untrusted_app_29": [],
+    "app_zygote": [],
+    "isolated_app": []
+  },
+  "shared_setup_permissive": false,
+  "passed": true
+}

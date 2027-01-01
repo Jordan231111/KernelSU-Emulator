@@ -1,0 +1,107 @@
+--- a/lib/agent/agent.vala
++++ b/lib/agent/agent.vala
+@@ -1055,7 +1055,10 @@
+ 		private void on_session_closed (BaseAgentSession base_session) {
+ 			LiveAgentSession session = (LiveAgentSession) base_session;
+ 
+-			closed (session.id);
++			// Inherited sessions belong to the parent provider. Their asynchronous
++			// close may finish after the child has exported its new provider.
++			if (!session.orphaned)
++				closed (session.id);
+ 
+ 			unregister_session (session);
+ 
+@@ -1395,10 +1398,13 @@
+ 		}
+ 
+ 		private void discard_connections () {
++			foreach (var session in sessions.values)
++				session.orphaned = true;
++
+ 			foreach (var dc in direct_connections.values.to_array ()) {
+ 				detach_and_steal_direct_dbus_connection (dc.connection);
+ 
+-				dc.connection.dispose ();
++				close_discarded_connection (dc.connection);
+ 			}
+ 
+ 			if (connection == null)
+@@ -1408,8 +1414,21 @@
+ 
+ 			unregister_connection ();
+ 
+-			connection.dispose ();
++			close_discarded_connection (connection);
+ 			connection = null;
++		}
++
++		private static void close_discarded_connection (DBusConnection connection) {
++			// Forced GObject disposal clears the worker without setting CLOSED.
++			// Queued method replies then dereference a NULL worker when the child
++			// re-enters its inherited main context. Close the transport first and
++			// let outstanding invocation/proxy references control object lifetime.
++			try {
++				connection.close_sync (null);
++			} catch (GLib.Error e) {
++				// Already-closed/failed transports still retain their worker until
++				// normal reference-counted disposal; never force premature disposal.
++			}
+ 		}
+ 
+ 		private void unregister_connection () {
+@@ -2022,6 +2041,8 @@
+ #endif
+ 
+ 	private sealed class LiveAgentSession : BaseAgentSession {
++		public bool orphaned { get; set; default = false; }
++
+ 		public uint registration_id {
+ 			get;
+ 			set;
+--- a/src/host-session-service.vala
++++ b/src/host-session-service.vala
+@@ -874,29 +874,24 @@
+ 			destroy.begin (entry_to_remove, entry_to_remove.disconnect_reason, io_cancellable);
+ 		}
+ 
+-		private void on_agent_session_provider_closed (AgentSessionId id) {
+-			var closed_after_opening = agent_sessions.unset (id);
+-			if (!closed_after_opening)
+-				return;
+-			var reason = SessionDetachReason.APPLICATION_REQUESTED;
+-			agent_session_detached (id, reason, CrashInfo.empty ());
+-
++		private void on_agent_session_provider_closed (AgentSessionProvider provider, AgentSessionId id) {
++			// Session IDs are copied by fork. Only their exporting provider may
++			// close them; a late inherited-child notification must not unload
++			// the parent's agent while it is recovering from the same fork.
+ 			foreach (var future in agent_entries.values) {
+ 				if (!future.ready)
+ 					continue;
+-
+ 				var entry = future.value;
+-
+-				var sessions = entry.sessions;
+-				if (sessions.remove (id)) {
+-					if (sessions.is_empty) {
+-						bool is_system_session = entry.pid == 0;
+-						if (!is_system_session && !entry.eternalized)
+-							unload_and_destroy.begin (entry, reason);
+-					}
+-
+-					break;
+-				}
++				if (entry.provider != provider || !entry.sessions.contains (id))
++					continue;
++				if (!agent_sessions.unset (id))
++					return;
++				entry.sessions.remove (id);
++				var reason = SessionDetachReason.APPLICATION_REQUESTED;
++				agent_session_detached (id, reason, CrashInfo.empty ());
++				if (entry.sessions.is_empty && entry.pid != 0 && !entry.eternalized)
++					unload_and_destroy.begin (entry, reason);
++				return;
+ 			}
+ 		}
+ 

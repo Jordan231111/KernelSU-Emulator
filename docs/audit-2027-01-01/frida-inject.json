@@ -1,0 +1,38 @@
+{
+  "context": {
+    "serial": "127.0.0.1:26689",
+    "boot_id": "75f5ec04-20bf-4893-b1f1-1d05c9e4cbf4",
+    "artifact_hashes": "ab0a2fa737a2183dc8b073105f6ed3b68bc374b79c81b68abeb2a9fc1ecefd22  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\n188a442156320f984fd569f3c9acab80a736fcab00dec874cd207582cb9340d3  /data/local/tmp/uf-server",
+    "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+    "actual_selinux_enforcing": "1",
+    "client": "17.32.3",
+    "tools": "14.13.2",
+    "bridge_sha256": "0d63427b4281cacbf14b79824038bf150dc93478042c05f8f7637c073c60a127"
+  },
+  "inject_sha256": "6e04daa54a3b4ac074534601cd5c554a7de04870a68c82a2b0c69ef82f818193",
+  "cases": {
+    "1": {
+      "observed": {
+        "pid": 7338,
+        "arch": "arm64",
+        "nativeCalls": 100,
+        "javaValue": 37,
+        "status": "Name:\tuemulator.probe\nUmask:\t0077\nState:\tS (sleeping)\nTgid:\t7338\nNgid:\t0\nPid:\t7338\nPPid:\t2253\nTracerPid:\t0\nUid:\t10054\t10054\t10054\t10054\nGid:\t10054\t10054\t10054\t10054\nFDSize:\t128\nGroups:\t3003 9997 20054 50054 \nNStgid:\t7338\nNSpid:\t7338\nNSpgid:\t2253\nNSsid:\t1\nVmPeak:\t13786352 kB\nVmSize:\t13710488 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  258896 kB\nVmRSS:\t  238708 kB\nRssAnon:\t  122924 kB\nRssFile:\t  106788 kB\nRssShmem:\t    8996 kB\nVmData:\t 1187648 kB\nVmStk:\t    8192 kB\nVmExe:\t      12 kB\nVmLib:\t  167860 kB\nVmPTE:\t    1240 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nThreads:\t36\nSigQ:\t0/15632\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000080001204\nSigIgn:\t0000000000000001\nSigCgt:\t0000006e400084f8\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t2\nSpeculation_Store_Bypass:\tunknown\nCpus_allowed:\tf\nCpus_allowed_list:\t0-3\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t417\nnonvoluntary_ctxt_switches:\t70\n"
+      },
+      "script_sha256": "bf4233a7934ce64224b0d1bd32eda2f62231b99174c3e84263de08faac41228a",
+      "enforcing": "1"
+    },
+    "0": {
+      "observed": {
+        "pid": 7430,
+        "arch": "arm64",
+        "nativeCalls": 100,
+        "javaValue": 37,
+        "status": "Name:\tuemulator.probe\nUmask:\t0077\nState:\tS (sleeping)\nTgid:\t7430\nNgid:\t0\nPid:\t7430\nPPid:\t2253\nTracerPid:\t0\nUid:\t10054\t10054\t10054\t10054\nGid:\t10054\t10054\t10054\t10054\nFDSize:\t128\nGroups:\t3003 9997 20054 50054 \nNStgid:\t7430\nNSpid:\t7430\nNSpgid:\t2253\nNSsid:\t1\nVmPeak:\t13786352 kB\nVmSize:\t13681816 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  268464 kB\nVmRSS:\t  244292 kB\nRssAnon:\t  123224 kB\nRssFile:\t  112068 kB\nRssShmem:\t    9000 kB\nVmData:\t 1187904 kB\nVmStk:\t    8192 kB\nVmExe:\t      12 kB\nVmLib:\t  167860 kB\nVmPTE:\t    1248 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nThreads:\t36\nSigQ:\t0/15632\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000080001204\nSigIgn:\t0000000000000001\nSigCgt:\t0000006e400084f8\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t2\nSpeculation_Store_Bypass:\tunknown\nCpus_allowed:\tf\nCpus_allowed_list:\t0-3\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t259\nnonvoluntary_ctxt_switches:\t73\n"
+      },
+      "script_sha256": "18ab6576f848e031dd0c32c061c544282e512fceede7ed70941fefd12905fdf5",
+      "enforcing": "1"
+    }
+  },
+  "passed": true
+}

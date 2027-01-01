@@ -1,0 +1,8 @@
+{
+  "fresh_package_patch": "passed, zero fuzz",
+  "source_hashes": {
+    "rms.js": "d39273f8707d4970d39ec51574fe1f903b382bf86b23911a9d42e07d2e3bf203",
+    "agent/RMS_core.js": "b37ed68658843997cb9df012598604acb066a47d761047596cd4bd85e053f180"
+  },
+  "existing_revision_upgrade": "verified separately on maintained installation; see rms-build and frontend records"
+}

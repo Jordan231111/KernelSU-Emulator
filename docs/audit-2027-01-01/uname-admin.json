@@ -1,0 +1,15 @@
+{
+  "artifacts": "ab0a2fa737a2183dc8b073105f6ed3b68bc374b79c81b68abeb2a9fc1ecefd22  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko",
+  "probe_sha256": "542cc8213a7b97eb356be7a871d33f521f8ceb95432a6418b66b8a16701a9bf9",
+  "parent_before": "Linux localhost 4.19.195-android-arm64-gedae1315d023 #1 SMP PREEMPT Thu Sep 10 15:06:08 CST 2026 aarch64",
+  "root": {
+    "exit": 0,
+    "output": "uid=0 syscall_rc=-1 errno=22 changed=1 readable_views_agree=1 proc_views=111\nuname=4.19.195-ksu-admin-qa | #1 owned UTS test\nproc=Linux version 4.19.195-ksu-admin-qa (build-user@build-host) (gcc version 5.5.0 (Linaro GCC 5.5-2017.10), GNU ld (Linaro_Binutils-2017.10) 2.25.2 Linaro 2016_02) #1 owned UTS test\n"
+  },
+  "app": {
+    "exit": 0,
+    "output": "uid=19999 syscall_rc=-1 errno=1 changed=0 readable_views_agree=1 proc_views=000\nuname=4.19.195-android-arm64-gedae1315d023 | #1 SMP PREEMPT Thu Sep 10 15:06:08 CST 2026\nproc=not readable\n"
+  },
+  "parent_after": "Linux localhost 4.19.195-android-arm64-gedae1315d023 #1 SMP PREEMPT Thu Sep 10 15:06:08 CST 2026 aarch64",
+  "passed": true
+}

@@ -1,0 +1,18 @@
+--- a/agent/RMS_core.js
++++ b/agent/RMS_core.js
+@@ -110,6 +110,7 @@
+   var loaded_classes = []
+   Java.perform(function () {
+     Java.enumerateLoadedClasses({
++      onComplete: function () {},
+       onMatch: function (className) 
+       {
+         //Remove too generics
+@@ -131,6 +132,7 @@
+   var loaded_classes = []
+   Java.perform(function () {
+     Java.enumerateLoadedClasses({
++      onComplete: function () {},
+       onMatch: function (className) {
+ 
+         //lowercase if not case sensitive

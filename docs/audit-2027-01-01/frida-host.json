@@ -1,0 +1,165 @@
+{
+  "python": "/opt/homebrew/opt/python@3.11/bin/python3.11",
+  "packages": {
+    "frida": "17.32.3",
+    "frida-tools": "14.13.2",
+    "objection": "1.12.5",
+    "frida-dexdump": "not in this interpreter"
+  },
+  "commands": {
+    "frida": {
+      "path": "/opt/homebrew/bin/frida",
+      "resolved": "/opt/homebrew/bin/frida",
+      "sha256": "c898f814149bfd1b7f61e61eca81b07241d80ff8428bf287c5f2e8eb0418a52c",
+      "launcher": "#!/opt/homebrew/opt/python@3.11/bin/python3.11",
+      "help_exit": 0
+    },
+    "frida-ps": {
+      "path": "/opt/homebrew/bin/frida-ps",
+      "resolved": "/opt/homebrew/bin/frida-ps",
+      "sha256": "3f16ef93ba6648244d4e3cf53b68c1965020872f93465b8da9bf7e7caa136a7e",
+      "launcher": "#!/opt/homebrew/opt/python@3.11/bin/python3.11",
+      "help_exit": 0
+    },
+    "frida-trace": {
+      "path": "/opt/homebrew/bin/frida-trace",
+      "resolved": "/opt/homebrew/bin/frida-trace",
+      "sha256": "69858866c5d2d487387bbd05d41555f744287d7dcb490016557d53c02cc3f32e",
+      "launcher": "#!/opt/homebrew/opt/python@3.11/bin/python3.11",
+      "help_exit": 0
+    },
+    "frida-discover": {
+      "path": "/opt/homebrew/bin/frida-discover",
+      "resolved": "/opt/homebrew/bin/frida-discover",
+      "sha256": "a7723a85b4cff916e4653da5091bf969d448f2388c3ae666a84be166a5f7df7b",
+      "launcher": "#!/opt/homebrew/opt/python@3.11/bin/python3.11",
+      "help_exit": 0
+    },
+    "frida-ls-devices": {
+      "path": "/opt/homebrew/bin/frida-ls-devices",
+      "resolved": "/opt/homebrew/bin/frida-ls-devices",
+      "sha256": "56a574725b4b65bef40690163e9b5743fe663e6a873bd9942b371afaaee7942f",
+      "launcher": "#!/opt/homebrew/opt/python@3.11/bin/python3.11",
+      "help_exit": 0
+    },
+    "frida-apk": {
+      "path": "/opt/homebrew/bin/frida-apk",
+      "resolved": "/opt/homebrew/bin/frida-apk",
+      "sha256": "90a9de1daf2c6d74c5989a1553b75dc9e7af1fbfb216d7621ad2278716d83a13",
+      "launcher": "#!/opt/homebrew/opt/python@3.11/bin/python3.11",
+      "help_exit": 0
+    },
+    "frida-compile": {
+      "path": "/opt/homebrew/bin/frida-compile",
+      "resolved": "/opt/homebrew/bin/frida-compile",
+      "sha256": "6e841750846bd0befa41f69522294dd2ed6e902b23b8462585edc8830aa4ee89",
+      "launcher": "#!/opt/homebrew/opt/python@3.11/bin/python3.11",
+      "help_exit": 0
+    },
+    "frida-create": {
+      "path": "/opt/homebrew/bin/frida-create",
+      "resolved": "/opt/homebrew/bin/frida-create",
+      "sha256": "9ca61162768425292a9513bc0ad17ced766d97db1428ce10cf910353ed78d674",
+      "launcher": "#!/opt/homebrew/opt/python@3.11/bin/python3.11",
+      "help_exit": 0
+    },
+    "frida-itrace": {
+      "path": "/opt/homebrew/bin/frida-itrace",
+      "resolved": "/opt/homebrew/bin/frida-itrace",
+      "sha256": "7da6ea5c8780ad2333f3c7594935ac728fd22a022a3c0ea3306e8ae48d459ee2",
+      "launcher": "#!/opt/homebrew/opt/python@3.11/bin/python3.11",
+      "help_exit": 0
+    },
+    "frida-join": {
+      "path": "/opt/homebrew/bin/frida-join",
+      "resolved": "/opt/homebrew/bin/frida-join",
+      "sha256": "306f15b5a0dec94ffcf08390c07eb6898be97ff05e7ee2194b8320fe2b30b496",
+      "launcher": "#!/opt/homebrew/opt/python@3.11/bin/python3.11",
+      "help_exit": 0
+    },
+    "frida-kill": {
+      "path": "/opt/homebrew/bin/frida-kill",
+      "resolved": "/opt/homebrew/bin/frida-kill",
+      "sha256": "cf073cabff15573f59f3e506f0e2f4ba4bd781c3966ad1a9f702289c26cecd72",
+      "launcher": "#!/opt/homebrew/opt/python@3.11/bin/python3.11",
+      "help_exit": 0
+    },
+    "frida-ls": {
+      "path": "/opt/homebrew/bin/frida-ls",
+      "resolved": "/opt/homebrew/bin/frida-ls",
+      "sha256": "5129e538751f1edd5c075dbd1a41f6f174f5feaf2d6d0aa8d83f25bcddc4daa9",
+      "launcher": "#!/opt/homebrew/opt/python@3.11/bin/python3.11",
+      "help_exit": 0
+    },
+    "frida-pm": {
+      "path": "/opt/homebrew/bin/frida-pm",
+      "resolved": "/opt/homebrew/bin/frida-pm",
+      "sha256": "ad7e1f1fff1e62422543f30c23824afa22afe769c92fa6c5486bbffd10905e13",
+      "launcher": "#!/opt/homebrew/opt/python@3.11/bin/python3.11",
+      "help_exit": 0
+    },
+    "frida-pull": {
+      "path": "/opt/homebrew/bin/frida-pull",
+      "resolved": "/opt/homebrew/bin/frida-pull",
+      "sha256": "5b214d7748d2e5cb93a8744f5c4d45db9387ef24657eec4147a2ee531c98f0b7",
+      "launcher": "#!/opt/homebrew/opt/python@3.11/bin/python3.11",
+      "help_exit": 0
+    },
+    "frida-push": {
+      "path": "/opt/homebrew/bin/frida-push",
+      "resolved": "/opt/homebrew/bin/frida-push",
+      "sha256": "e93598928470813ca719caf13092e1b4c334394bb61c40376666bca78165309a",
+      "launcher": "#!/opt/homebrew/opt/python@3.11/bin/python3.11",
+      "help_exit": 0
+    },
+    "frida-rm": {
+      "path": "/opt/homebrew/bin/frida-rm",
+      "resolved": "/opt/homebrew/bin/frida-rm",
+      "sha256": "8827916586816da6c91b4532f6768a770b65bc6f09a823682250af53db59f483",
+      "launcher": "#!/opt/homebrew/opt/python@3.11/bin/python3.11",
+      "help_exit": 0
+    },
+    "frida-strace": {
+      "path": "/opt/homebrew/bin/frida-strace",
+      "resolved": "/opt/homebrew/bin/frida-strace",
+      "sha256": "3b58113cfdf12875aea3629d2582481145b83073873464a7781b00d0371455bf",
+      "launcher": "#!/opt/homebrew/opt/python@3.11/bin/python3.11",
+      "help_exit": 0
+    },
+    "frida-il2cpp-bridge": {
+      "path": "/opt/homebrew/bin/frida-il2cpp-bridge",
+      "resolved": "~/Tools/RE/bin/frida-il2cpp-bridge",
+      "sha256": "34679ddeaaec571ff98fdfe708656bb976afa669b0ef4b3f8900706c0c296aba",
+      "launcher": "#!/bin/sh",
+      "help_exit": 0
+    },
+    "frida-dexdump": {
+      "path": "/opt/homebrew/bin/frida-dexdump",
+      "resolved": "~/Tools/RE/venvs/frida-dexdump/bin/frida-dexdump",
+      "sha256": "89a44984e93f8552c9c10fbe97610156e4a22c3bab3b255ac8ce03bfc76aa6c2",
+      "launcher": "#!~/Tools/RE/venvs/frida-dexdump/bin/python",
+      "help_exit": 0
+    },
+    "objection": {
+      "path": "/opt/homebrew/bin/objection",
+      "resolved": "/opt/homebrew/bin/objection",
+      "sha256": "52126ea626a05c5e468a56ed914d8091ac7948df6ad19a900cda1b9c101fc200",
+      "launcher": "#!/opt/homebrew/opt/python@3.11/bin/python3.11",
+      "help_exit": 0
+    },
+    "r2": {
+      "path": "/opt/homebrew/bin/r2",
+      "resolved": "/opt/homebrew/Cellar/radare2/6.2.6/bin/radare2",
+      "sha256": "fe9d58365d3db211f5b18bf8b4f5706c139ec0747661b600e9502bd00c47b5d0",
+      "launcher": "native binary",
+      "help_exit": 0
+    },
+    "r2frida-compile": {
+      "path": "/opt/homebrew/bin/r2frida-compile",
+      "resolved": "~/.local/share/radare2/prefix/bin/r2frida-compile",
+      "sha256": "c12b715a676fe054979065544c463578c4d9e75f1a12c5df1a1d2bf2ca149370",
+      "launcher": "native binary",
+      "help_exit": 1
+    }
+  }
+}

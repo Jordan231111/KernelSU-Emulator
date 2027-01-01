@@ -61,7 +61,9 @@ def main():
              and "getpriority=0 errno=0" in root and "getpriority=0 errno=0" in own)
         adb.su(f"{cli} add_sus_path {base}/hidden")
         broad = adb.su(f"{base}/path_probe {base}/hidden app")
-        configured = adb.su(f"{base}/state_probe root uid_filter 0x55554 {package}")
+        # The current universal client now exposes this v2.4 command directly.
+        # Keep the raw helper below for malformed-input ABI regression coverage.
+        configured = adb.su(f"{cli} set_sus_path_uid_filter {package}")
         unselected = adb.su(f"{base}/path_probe {base}/hidden app")
         selected = adb.su(f"{base}/path_probe {base}/hidden app {uid}")
         case("path_selection", "Default covers all apps; a configured list hides from the selected UID and preserves unselected access",

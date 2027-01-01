@@ -11,6 +11,9 @@ service mumu_disk_cleanup /system/etc/ksu-emulator/mumu-disk-cleanupd server
 on property:sys.ksu_emulator.ready=1
     start mumu_disk_cleanup
 
+on property:sys.ksu_mumu_policy.labels_ready=1 && property:sys.ksu_emulator.ready=1
+    exec u:r:ksu:s0 root -- /system/bin/sh /system/etc/ksu-emulator/mumu-shared-mounts.sh
+
 on nonencrypted && property:sys.ksu_emulator.ready=1
     exec u:r:ksu:s0 root -- /data/adb/ksud services
 
@@ -20,6 +23,11 @@ on property:vold.decrypt=trigger_restart_framework && property:sys.ksu_emulator.
 on property:sys.boot_completed=1 && property:sys.ksu_emulator.ready=1
     exec u:r:ksu:s0 root -- /data/adb/ksud boot-completed
     exec u:r:ksu:s0 root -- /system/bin/sh /system/etc/ksu-emulator/boot.sh --trim-logs
+
+# Vold removes stale 9p mounts when the framework restarts. Recreate them in
+# init's mount namespace after the new framework has completed startup.
+on property:sys.boot_completed=1 && property:sys.ksu_mumu_policy.labels_ready=1 && property:sys.ksu_emulator.ready=1
+    exec u:r:ksu:s0 root -- /system/bin/sh /system/etc/ksu-emulator/mumu-shared-mounts.sh
 
 # Trim after enforcement startup has stopped and Android reports boot complete.
 on property:init.svc.ksu_mumu_policy_guard=stopped && property:sys.boot_completed=1 && property:sys.ksu_emulator.ready=1

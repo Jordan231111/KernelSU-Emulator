@@ -1,0 +1,122 @@
+{
+  "context": {
+    "serial": "127.0.0.1:26720",
+    "boot_id": "0e3546d1-9b9d-4597-b286-37e618178d8a",
+    "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+    "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+    "actual_selinux_enforcing": "1",
+    "client": "17.32.3",
+    "tools": "14.13.2",
+    "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+  },
+  "cases": {
+    "medusa-1": {
+      "passed": true,
+      "observed": {
+        "command": [
+          "~/Tools/RE/android/medusa/.venv/bin/python",
+          "/var/folders/q3/90v4kfq97wsbtvpnsr02k23c0000gn/T/ksu-frida-frontends-71g3v8uj/medusa/medusa.py",
+          "--not-interactive",
+          "-r",
+          "/var/folders/q3/90v4kfq97wsbtvpnsr02k23c0000gn/T/ksu-frida-frontends-71g3v8uj/medusa/owned.recipe",
+          "-t",
+          "3",
+          "-p",
+          "io.github.kernelsuemulator.probe",
+          "-d",
+          "127.0.0.1:26720",
+          "-s",
+          "<workspace>/out/audit/frida-frontends-a38afc28396d/medusa-1-app.log"
+        ],
+        "exit": 0,
+        "owned_marker": true
+      }
+    },
+    "rms-1-Attach": {
+      "passed": true,
+      "observed": {
+        "launch": "Attach",
+        "class_query_attempts": 1,
+        "class_and_methods": true,
+        "java_native_hooks": true,
+        "object_message": true,
+        "background_resume": true
+      }
+    },
+    "rms-1-Spawn": {
+      "passed": true,
+      "observed": {
+        "launch": "Spawn",
+        "class_query_attempts": 2,
+        "class_and_methods": true,
+        "java_native_hooks": true,
+        "object_message": true,
+        "background_resume": true
+      }
+    },
+    "medusa-0": {
+      "passed": true,
+      "observed": {
+        "command": [
+          "~/Tools/RE/android/medusa/.venv/bin/python",
+          "/var/folders/q3/90v4kfq97wsbtvpnsr02k23c0000gn/T/ksu-frida-frontends-71g3v8uj/medusa/medusa.py",
+          "--not-interactive",
+          "-r",
+          "/var/folders/q3/90v4kfq97wsbtvpnsr02k23c0000gn/T/ksu-frida-frontends-71g3v8uj/medusa/owned.recipe",
+          "-t",
+          "3",
+          "-p",
+          "io.github.kernelsuemulator.probe",
+          "-d",
+          "127.0.0.1:26720",
+          "-s",
+          "<workspace>/out/audit/frida-frontends-a38afc28396d/medusa-0-app.log"
+        ],
+        "exit": 0,
+        "owned_marker": true
+      }
+    },
+    "rms-0-Attach": {
+      "passed": true,
+      "observed": {
+        "launch": "Attach",
+        "class_query_attempts": 1,
+        "class_and_methods": true,
+        "java_native_hooks": true,
+        "object_message": true,
+        "background_resume": true
+      }
+    },
+    "rms-0-Spawn": {
+      "passed": true,
+      "observed": {
+        "launch": "Spawn",
+        "class_query_attempts": 2,
+        "class_and_methods": true,
+        "java_native_hooks": true,
+        "object_message": true,
+        "background_resume": true
+      }
+    }
+  },
+  "sources": {
+    "medusa": {
+      "path": "~/Tools/RE/android/medusa",
+      "source_sha256": "6d9a4fe9016827ab7aeafd9c8049e2a53432d1f8f0e1e07906ec27a9c1a49bef",
+      "python": "~/Tools/RE/android/medusa/.venv/bin/python",
+      "environment": "~/Tools/RE/android/medusa/.venv/bin/python\n17.32.3\n14.13.2\n"
+    },
+    "rms": {
+      "path": "~/.nvm/versions/node/v26.15.1/lib/node_modules/rms-runtime-mobile-security",
+      "hashes": {
+        "rms.js": "d39273f8707d4970d39ec51574fe1f903b382bf86b23911a9d42e07d2e3bf203",
+        "agent/RMS_core.js": "b37ed68658843997cb9df012598604acb066a47d761047596cd4bd85e053f180",
+        "agent/compiled_RMS_core.js": "42ae0b6dd45310e67d8cf228f68bf6b2dba5418f092aa05380cc1ece6f08b86e",
+        "node_modules/frida/build/frida_binding.node": "7329e28f7a7b5c202393650a12d7f94e3bcd43787e17c1b384c6f6057831445d"
+      },
+      "lab_adapter": "Loopback listener only; owned absent baseline package avoids attaching system apps"
+    }
+  },
+  "passed": true,
+  "setting_restored": true
+}

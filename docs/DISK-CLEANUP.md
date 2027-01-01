@@ -1,5 +1,10 @@
 # MuMu Disk Cleanup
 
+The installed-instance narrative below is historical. The [December 31 audit](AUDIT-2026-12-31.md)
+records current artifact hashes and repeat qualification; its native helper build
+also enables stack protection and Fortify. The fixed-purpose protocol and service
+confinement remain the same.
+
 The core bundle includes the Disk Cleanup compatibility fix. Both `install` and
 `upgrade` install its client, service, policy, init entry, and checksums. No
 separate script, root grant to the vendor app, SDK download, or manual setup is

@@ -1,0 +1,670 @@
+{
+  "instance": 2,
+  "package": "io.github.kernelsuemulator.probe",
+  "client": "17.32.3",
+  "tools": "14.13.2",
+  "bridge_sha256": "0d63427b4281cacbf14b79824038bf150dc93478042c05f8f7637c073c60a127",
+  "agent_sha256": "bf1e2b706f9a592d00c5c9030e33638ef72c47a7ebfa245402a36241822a2e06",
+  "build_hashes": "ab0a2fa737a2183dc8b073105f6ed3b68bc374b79c81b68abeb2a9fc1ecefd22  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\n188a442156320f984fd569f3c9acab80a736fcab00dec874cd207582cb9340d3  /data/local/tmp/uf-server",
+  "boot_id": "75f5ec04-20bf-4893-b1f1-1d05c9e4cbf4",
+  "cases": {
+    "discovery_attach": {
+      "expected": "Matching server/client, app UID, ARM64 Linux, live Java",
+      "observed": {
+        "version": "17.32.3",
+        "runtime": "QJS",
+        "pid": 6430,
+        "arch": "arm64",
+        "platform": "linux",
+        "heap": 4013104,
+        "modules": 284,
+        "threads": 25,
+        "uid": 10054,
+        "java": true,
+        "kernelApi": false,
+        "objc": false
+      },
+      "passed": true,
+      "seconds": 0.013
+    },
+    "rpc": {
+      "expected": "Structured, asynchronous, binary results and intentional error propagation",
+      "observed": {
+        "sync": true,
+        "promise": true,
+        "binary": true,
+        "error": true
+      },
+      "passed": true,
+      "seconds": 0.015
+    },
+    "messaging": {
+      "expected": "Host message and binary payload return unchanged",
+      "observed": {
+        "message": {
+          "type": "send",
+          "payload": {
+            "kind": "message-reply",
+            "value": "qualified",
+            "bytes": 3
+          }
+        },
+        "data_hex": "007fff"
+      },
+      "passed": true,
+      "seconds": 0.102
+    },
+    "native": {
+      "expected": "CModule, hooks, replacement/revert, callbacks, errno, resolver, symbols, instruction parsing",
+      "observed": {
+        "calls": 100000,
+        "hooks": 100000,
+        "replacedAndReverted": true,
+        "callback": 42,
+        "errno": 2,
+        "instruction": "mov x5, x0",
+        "backtrace": 16,
+        "symbol": "0x77eb6730c4 libc.so!getpid"
+      },
+      "passed": true,
+      "seconds": 0.405
+    },
+    "memory": {
+      "expected": "Owned memory scan/read/write/protect, generated ARM64 code, relocation, access monitor, Cloak",
+      "observed": {
+        "scanSync": 1,
+        "scanAsync": 1,
+        "accesses": 1,
+        "generatedReturn": 42,
+        "rangeProtection": "rwx"
+      },
+      "passed": true,
+      "seconds": 0.018
+    },
+    "java": {
+      "expected": "Java hooks and originals, fields, arrays, class registration/enumeration, casts and backtrace",
+      "observed": {
+        "hooks": 10000,
+        "original": "0",
+        "registered": "io.github.kernelsuemulator.frida.Q1798786630948",
+        "field": 21,
+        "classes": 20099,
+        "loaders": 4,
+        "backtrace": 0,
+        "androidVersion": "12",
+        "androidSdk": 32,
+        "cache": "/data/user/0/io.github.kernelsuemulator.probe/cache"
+      },
+      "passed": true,
+      "seconds": 0.55
+    },
+    "java_main_thread": {
+      "expected": "Scheduled callback runs on Android main thread",
+      "observed": true,
+      "passed": true,
+      "seconds": 0.007
+    },
+    "java_heap": {
+      "expected": "Java.choose locates retained diagnostic instance",
+      "observed": true,
+      "passed": true,
+      "seconds": 0.003
+    },
+    "files_sqlite_streams": {
+      "expected": "Own cache file, SQLite and Unix pipe roundtrips",
+      "observed": {
+        "file": true,
+        "sqlite": true,
+        "streams": true
+      },
+      "passed": true,
+      "seconds": 0.006
+    },
+    "socket": {
+      "expected": "Loopback listener/connect and byte roundtrip",
+      "observed": true,
+      "passed": true,
+      "seconds": 0.002
+    },
+    "stalker": {
+      "expected": "Owned native worker produces call/block events, completes, detaches and joins",
+      "observed": {
+        "calls": 1164,
+        "blocks": 4741,
+        "tid": 6522,
+        "done": 1,
+        "total": 1499500
+      },
+      "passed": true,
+      "seconds": 0.637
+    },
+    "runtimes_bytecode": {
+      "expected": "QJS bytecode and V8 source agents load, call and unload",
+      "observed": {
+        "qjs": {
+          "answer": 42,
+          "runtime": "QJS"
+        },
+        "v8": {
+          "answer": 42,
+          "runtime": "V8"
+        }
+      },
+      "passed": true,
+      "seconds": 0.03
+    },
+    "library_injection": {
+      "expected": "File and blob injection execute only the diagnostic entrypoint and unload",
+      "observed": {
+        "file": {
+          "id": 49,
+          "unloaded": true,
+          "marker": "frida-injection-qualified"
+        },
+        "blob": {
+          "id": 50,
+          "unloaded": true,
+          "marker": "frida-injection-qualified"
+        }
+      },
+      "passed": true,
+      "seconds": 0.561
+    },
+    "session_stress": {
+      "expected": "Repeated attach/load/RPC/unload/detach on the same live app",
+      "observed": {
+        "completed": 100,
+        "heap_before": 228242256,
+        "heap_after": 228248272,
+        "heap_delta": 6016,
+        "pss_kb": "247475"
+      },
+      "passed": true,
+      "seconds": 0.905
+    },
+    "java_global_deoptimization": {
+      "expected": "ART global deoptimization completes",
+      "observed": {
+        "enabled": 1
+      },
+      "passed": true,
+      "seconds": 0.006
+    },
+    "detach_reconnect": {
+      "expected": "Fresh session works after the full agent and hooks are removed",
+      "observed": {
+        "pid": 6430,
+        "detached_events": 102
+      },
+      "passed": true,
+      "seconds": 0.149
+    },
+    "spawn_resume": {
+      "expected": "Spawn, attach before resume, resume and detach leave the app alive",
+      "observed": {
+        "pid": 6563,
+        "resumed": true
+      },
+      "passed": true,
+      "seconds": 5.196
+    }
+  },
+  "context": {
+    "serial": "127.0.0.1:26689",
+    "boot_id": "75f5ec04-20bf-4893-b1f1-1d05c9e4cbf4",
+    "artifact_hashes": "ab0a2fa737a2183dc8b073105f6ed3b68bc374b79c81b68abeb2a9fc1ecefd22  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\n188a442156320f984fd569f3c9acab80a736fcab00dec874cd207582cb9340d3  /data/local/tmp/uf-server",
+    "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 0\nStatus: disabled",
+    "actual_selinux_enforcing": "1",
+    "client": "17.32.3",
+    "tools": "14.13.2",
+    "bridge_sha256": "0d63427b4281cacbf14b79824038bf150dc93478042c05f8f7637c073c60a127"
+  },
+  "package_version": [
+    "userId=10054",
+    "primaryCpuAbi=arm64-v8a",
+    "versionCode=3 minSdk=26 targetSdk=32",
+    "versionName=1.2"
+  ],
+  "initial_pid": 6430,
+  "initial_pss_kb": "86637",
+  "completed": true,
+  "messages": [
+    {
+      "message": {
+        "type": "send",
+        "payload": {
+          "kind": "message-ready"
+        }
+      },
+      "data_hex": null
+    },
+    {
+      "message": {
+        "type": "send",
+        "payload": {
+          "kind": "message-reply",
+          "value": "qualified",
+          "bytes": 3
+        }
+      },
+      "data_hex": "007fff"
+    }
+  ],
+  "detach_events": [
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    },
+    {
+      "reason": "application-requested",
+      "crashed": false
+    }
+  ],
+  "final_pid": "6635",
+  "enforcing": "1",
+  "passed": true
+}

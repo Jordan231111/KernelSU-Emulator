@@ -103,6 +103,23 @@ def select_manager(release: dict, asset_name: str | None = None) -> dict:
     return assets[0]
 
 
+def source_uapi_version(archive: Path) -> int:
+    """Read the wire contract, including upstream's typed-constant headers."""
+    with tarfile.open(archive, "r:gz") as source:
+        headers = [entry for entry in source.getmembers() if entry.isfile() and entry.name.endswith("/uapi/supercall.h")]
+        if len(headers) != 1:
+            raise Error("Expected one KernelSU uapi/supercall.h; review this fork's contract")
+        content = source.extractfile(headers[0]).read().decode()
+    patterns = (
+        r"^\s*#define\s+KERNEL_SU_UAPI_VERSION\s+(\d+)\s*(?://[^\n]*)?$",
+        r"^\s*static\s+const\s+__u32\s+KERNEL_SU_UAPI_VERSION\s*=\s*(\d+)\s*;\s*(?://[^\n]*)?$",
+    )
+    versions = [int(match) for pattern in patterns for match in re.findall(pattern, content, re.M)]
+    if len(versions) != 1 or versions[0] < 1:
+        raise Error("No unambiguous literal KernelSU UAPI version in the selected source")
+    return versions[0]
+
+
 def prepare_framework(base_id: str, new_id: str, kernel_ref: str, manager_tag: str, asset_name: str | None = None) -> dict:
     if not ID_PATTERN.fullmatch(new_id) or (ROOT / "profiles" / new_id).exists():
         raise Error("Choose a new valid profile ID")
@@ -138,15 +155,11 @@ def prepare_framework(base_id: str, new_id: str, kernel_ref: str, manager_tag: s
         daemon = apk.read("lib/arm64-v8a/libksud.so")
     candidate["ksud_sha256"] = hashlib.sha256(daemon).hexdigest()
     archive = download(candidate["sources"]["kernelsu"], ROOT / ".work/cache")
-    with tarfile.open(archive, "r:gz") as source:
-        headers = [entry for entry in source.getmembers() if entry.isfile() and entry.name.endswith("/uapi/supercall.h")]
-        if len(headers) != 1:
-            raise Error("Cannot derive the control API version; review this fork's userspace contract manually")
-        content = source.extractfile(headers[0]).read().decode()
-        match = re.search(r"#define\s+KERNEL_SU_UAPI_VERSION\s+(\d+)", content)
-        if not match:
-            raise Error("No recognized KernelSU UAPI version in the selected source")
-        candidate["build"]["uapi_version"] = int(match.group(1))
+    candidate["build"]["uapi_version"] = source_uapi_version(archive)
+    userspace = download(candidate["sources"]["userspace"], ROOT / ".work/cache")
+    candidate["validation"]["userspace_uapi_version"] = source_uapi_version(userspace)
+    if candidate["build"]["uapi_version"] != candidate["validation"]["userspace_uapi_version"]:
+        raise Error("Kernel and released userspace UAPI differ; select a compatible pair before preparing a profile")
     destination = ROOT / "profiles" / new_id
     destination.mkdir()
     try:

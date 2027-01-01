@@ -1,0 +1,248 @@
+{
+  "instance": 3,
+  "passed": true,
+  "cases": {
+    "binary_transport": {
+      "preserved_bytes": true,
+      "stderr_separate": true,
+      "remote_failure_rejected": true
+    },
+    "initial_export": {
+      "sha256": "c1d239484ac6debe2cae485189e45febe3f4735b2c5a1dab16a92cd055389e28",
+      "bytes": 746998,
+      "config": 2147483649
+    },
+    "initial_reload": "policy_bytes=746998 written=746998 errno=0",
+    "canonical_export": {
+      "sha256": "a8f19dc0f90a38984ded61f8de2dc1f73bc65bdacebd0039c706746ce169fe4e",
+      "bytes": 746986,
+      "config": 2147483649
+    },
+    "ordinary_before": {
+      "pid": 4264,
+      "control": {
+        "uid": 10055,
+        "freshFd": false,
+        "retainedFd": false,
+        "infoRc": -1,
+        "infoErrno": 9,
+        "version": 0,
+        "uapi": 0,
+        "seccomp": 2,
+        "noNewPrivs": 0,
+        "freshAttempted": false,
+        "seccompProbeSignal": 31,
+        "netlinkErrnos": [
+          13,
+          0,
+          0
+        ]
+      },
+      "protectedRead": "java.io.FileNotFoundException: /data/local/tmp/ksu-selinux-canary: open failed: EACCES (Permission denied)",
+      "policy": {
+        "sha256": "a8f19dc0f90a38984ded61f8de2dc1f73bc65bdacebd0039c706746ce169fe4e",
+        "bytes": 746986,
+        "config": 2147483649
+      }
+    },
+    "shell_1": {
+      "reload_missing_flag": "policy_bytes=746998 written=746998 errno=0",
+      "same_process_after_reload": {
+        "pid": 4264,
+        "control": {
+          "uid": 10055,
+          "freshFd": false,
+          "retainedFd": false,
+          "infoRc": -1,
+          "infoErrno": 9,
+          "version": 0,
+          "uapi": 0,
+          "seccomp": 2,
+          "noNewPrivs": 0,
+          "freshAttempted": false,
+          "seccompProbeSignal": 31,
+          "netlinkErrnos": [
+            13,
+            0,
+            0
+          ]
+        },
+        "protectedRead": "java.io.FileNotFoundException: /data/local/tmp/ksu-selinux-canary: open failed: EACCES (Permission denied)",
+        "policy": {
+          "sha256": "a8f19dc0f90a38984ded61f8de2dc1f73bc65bdacebd0039c706746ce169fe4e",
+          "bytes": 746986,
+          "config": 2147483649
+        }
+      },
+      "concurrent_exports": {
+        "count": 24,
+        "workers": 8,
+        "successful": 17,
+        "kernel_ebusy": 7,
+        "result": {
+          "sha256": "a8f19dc0f90a38984ded61f8de2dc1f73bc65bdacebd0039c706746ce169fe4e",
+          "bytes": 746986,
+          "config": 2147483649
+        }
+      },
+      "server_started": true,
+      "with_server": {
+        "pid": 4264,
+        "control": {
+          "uid": 10055,
+          "freshFd": false,
+          "retainedFd": false,
+          "infoRc": -1,
+          "infoErrno": 9,
+          "version": 0,
+          "uapi": 0,
+          "seccomp": 2,
+          "noNewPrivs": 0,
+          "freshAttempted": false,
+          "seccompProbeSignal": 31,
+          "netlinkErrnos": [
+            13,
+            0,
+            0
+          ]
+        },
+        "protectedRead": "java.io.FileNotFoundException: /data/local/tmp/ksu-selinux-canary: open failed: EACCES (Permission denied)",
+        "policy": {
+          "sha256": "1aa56899d96a401591884d8f638e411ddf0e688268d37ba949e5b872ead708be",
+          "bytes": 747207,
+          "config": 2147483649
+        }
+      },
+      "after_server_stop": {
+        "pid": 4264,
+        "control": {
+          "uid": 10055,
+          "freshFd": false,
+          "retainedFd": false,
+          "infoRc": -1,
+          "infoErrno": 9,
+          "version": 0,
+          "uapi": 0,
+          "seccomp": 2,
+          "noNewPrivs": 0,
+          "freshAttempted": false,
+          "seccompProbeSignal": 31,
+          "netlinkErrnos": [
+            13,
+            0,
+            0
+          ]
+        },
+        "protectedRead": "java.io.FileNotFoundException: /data/local/tmp/ksu-selinux-canary: open failed: EACCES (Permission denied)",
+        "policy": {
+          "sha256": "1aa56899d96a401591884d8f638e411ddf0e688268d37ba949e5b872ead708be",
+          "bytes": 747207,
+          "config": 2147483649
+        }
+      },
+      "original_reload": "policy_bytes=746998 written=746998 errno=0"
+    },
+    "shell_0": {
+      "reload_missing_flag": "policy_bytes=746998 written=746998 errno=0",
+      "same_process_after_reload": {
+        "pid": 4264,
+        "control": {
+          "uid": 10055,
+          "freshFd": false,
+          "retainedFd": false,
+          "infoRc": -1,
+          "infoErrno": 9,
+          "version": 0,
+          "uapi": 0,
+          "seccomp": 2,
+          "noNewPrivs": 0,
+          "freshAttempted": false,
+          "seccompProbeSignal": 31,
+          "netlinkErrnos": [
+            13,
+            0,
+            0
+          ]
+        },
+        "protectedRead": "java.io.FileNotFoundException: /data/local/tmp/ksu-selinux-canary: open failed: EACCES (Permission denied)",
+        "policy": {
+          "sha256": "a8f19dc0f90a38984ded61f8de2dc1f73bc65bdacebd0039c706746ce169fe4e",
+          "bytes": 746986,
+          "config": 2147483649
+        }
+      },
+      "concurrent_exports": {
+        "count": 24,
+        "workers": 8,
+        "successful": 13,
+        "kernel_ebusy": 11,
+        "result": {
+          "sha256": "a8f19dc0f90a38984ded61f8de2dc1f73bc65bdacebd0039c706746ce169fe4e",
+          "bytes": 746986,
+          "config": 2147483649
+        }
+      },
+      "server_started": true,
+      "with_server": {
+        "pid": 4264,
+        "control": {
+          "uid": 10055,
+          "freshFd": false,
+          "retainedFd": false,
+          "infoRc": -1,
+          "infoErrno": 9,
+          "version": 0,
+          "uapi": 0,
+          "seccomp": 2,
+          "noNewPrivs": 0,
+          "freshAttempted": false,
+          "seccompProbeSignal": 31,
+          "netlinkErrnos": [
+            13,
+            0,
+            0
+          ]
+        },
+        "protectedRead": "java.io.FileNotFoundException: /data/local/tmp/ksu-selinux-canary: open failed: EACCES (Permission denied)",
+        "policy": {
+          "sha256": "1aa56899d96a401591884d8f638e411ddf0e688268d37ba949e5b872ead708be",
+          "bytes": 747207,
+          "config": 2147483649
+        }
+      },
+      "after_server_stop": {
+        "pid": 4264,
+        "control": {
+          "uid": 10055,
+          "freshFd": false,
+          "retainedFd": false,
+          "infoRc": -1,
+          "infoErrno": 9,
+          "version": 0,
+          "uapi": 0,
+          "seccomp": 2,
+          "noNewPrivs": 0,
+          "freshAttempted": false,
+          "seccompProbeSignal": 31,
+          "netlinkErrnos": [
+            13,
+            0,
+            0
+          ]
+        },
+        "protectedRead": "java.io.FileNotFoundException: /data/local/tmp/ksu-selinux-canary: open failed: EACCES (Permission denied)",
+        "policy": {
+          "sha256": "1aa56899d96a401591884d8f638e411ddf0e688268d37ba949e5b872ead708be",
+          "bytes": 747207,
+          "config": 2147483649
+        }
+      },
+      "original_reload": "policy_bytes=746998 written=746998 errno=0"
+    }
+  },
+  "boot_id": "0e3546d1-9b9d-4597-b286-37e618178d8a",
+  "artifacts": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+  "probe_sha256": "1b3a4539cfac8be54217819b5362f14361a4112d1c84e299d7aff21baf9e4064",
+  "apk_sha256": "26950207930fde191ade022ac6a6c7978d42060ab11277f421d803fa2e6ddf0d",
+  "original_policy_restored": true
+}

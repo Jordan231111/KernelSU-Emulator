@@ -1,0 +1,41 @@
+{
+  "context": {
+    "serial": "127.0.0.1:26689",
+    "boot_id": "d68db2b2-1493-4927-b799-853559bc784a",
+    "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+    "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+    "actual_selinux_enforcing": "1",
+    "client": "17.32.3",
+    "tools": "14.13.2",
+    "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+  },
+  "gadget_sha256": "6992833a9b30a6832146ac49e74b7e7229d7e28524f7bcc05df3d677274b0592",
+  "cases": {
+    "1": {
+      "status": "passed",
+      "observed": {
+        "pid": 16854,
+        "uid": 10054,
+        "arch": "arm64",
+        "value": 37,
+        "status": "Name:\tuemulator.probe\nUmask:\t0077\nState:\tS (sleeping)\nTgid:\t16854\nNgid:\t0\nPid:\t16854\nPPid:\t2254\nTracerPid:\t0\nUid:\t10054\t10054\t10054\t10054\nGid:\t10054\t10054\t10054\t10054\nFDSize:\t128\nGroups:\t3003 9997 20054 50054 \nNStgid:\t16854\nNSpid:\t16854\nNSpgid:\t2254\nNSsid:\t1\nVmPeak:\t14000208 kB\nVmSize:\t13961328 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  234416 kB\nVmRSS:\t  210956 kB\nRssAnon:\t   92084 kB\nRssFile:\t  116936 kB\nRssShmem:\t    1936 kB\nVmData:\t 1196920 kB\nVmStk:\t    8192 kB\nVmExe:\t      12 kB\nVmLib:\t  168328 kB\nVmPTE:\t    1312 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nThreads:\t40\nSigQ:\t0/15632\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000080001204\nSigIgn:\t0000000000000001\nSigCgt:\t0000006e400084f8\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t2\nSpeculation_Store_Bypass:\tunknown\nCpus_allowed:\tf\nCpus_allowed_list:\t0-3\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t415\nnonvoluntary_ctxt_switches:\t82\n"
+      }
+    },
+    "0": {
+      "status": "passed",
+      "observed": {
+        "pid": 16949,
+        "uid": 10054,
+        "arch": "arm64",
+        "value": 37,
+        "status": "Name:\tuemulator.probe\nUmask:\t0077\nState:\tS (sleeping)\nTgid:\t16949\nNgid:\t0\nPid:\t16949\nPPid:\t2254\nTracerPid:\t0\nUid:\t10054\t10054\t10054\t10054\nGid:\t10054\t10054\t10054\t10054\nFDSize:\t128\nGroups:\t3003 9997 20054 50054 \nNStgid:\t16949\nNSpid:\t16949\nNSpgid:\t2254\nNSsid:\t1\nVmPeak:\t13984884 kB\nVmSize:\t13946004 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  235436 kB\nVmRSS:\t  211984 kB\nRssAnon:\t   91964 kB\nRssFile:\t  118112 kB\nRssShmem:\t    1908 kB\nVmData:\t 1197972 kB\nVmStk:\t    8192 kB\nVmExe:\t      12 kB\nVmLib:\t  168328 kB\nVmPTE:\t    1308 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nThreads:\t41\nSigQ:\t0/15632\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000080001204\nSigIgn:\t0000000000000001\nSigCgt:\t0000006e400084f8\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t2\nSpeculation_Store_Bypass:\tunknown\nCpus_allowed:\tf\nCpus_allowed_list:\t0-3\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t311\nnonvoluntary_ctxt_switches:\t151\n"
+      }
+    }
+  },
+  "server_running": false,
+  "enforcing": "1",
+  "apk_sha256": "5583b23c862fc36ba93951bf83a0ced8cf482f7412de80ea112f481b0ca92ce6",
+  "original_apk_sha256": "26950207930fde191ade022ac6a6c7978d42060ab11277f421d803fa2e6ddf0d",
+  "debuggable": true,
+  "runner_exit": 0
+}

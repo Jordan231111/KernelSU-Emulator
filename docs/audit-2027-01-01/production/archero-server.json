@@ -1,0 +1,113 @@
+{
+  "context": {
+    "serial": "127.0.0.1:26752",
+    "boot_id": "056c861e-ac64-4960-873d-50b7d660329b",
+    "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+    "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+    "actual_selinux_enforcing": "1",
+    "client": "17.32.3",
+    "tools": "14.13.2",
+    "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+  },
+  "bridge_sha256": "2f22205e47ab2992dd484cdc40991a76c2530e9243f8f0c73443b07a2544aa1c",
+  "apks": {
+    "com.habby.archero": {
+      "version": "versionCode=14891 minSdk=24 targetSdk=36\n    versionName=8.5.1",
+      "files": [
+        "e18d475e9723c97359e5f7c6ebda13c497a9c9f51adbc5172b8da4bbc720151d  /data/app/~~ETNkKY6jdV2S46h2Qio0YA==/com.habby.archero-beqCpw3UlxDGenYYH7YazA==/base.apk",
+        "a31776151b0a71a80d3aab11d5a91743c2f249067707b535f32b2c66171a5963  /data/app/~~ETNkKY6jdV2S46h2Qio0YA==/com.habby.archero-beqCpw3UlxDGenYYH7YazA==/split_UnityDataAssetPack.apk",
+        "414b0d0cb70228e809e09129fc842bd37a1c353fd3c93279f849ccd855de1ed1  /data/app/~~ETNkKY6jdV2S46h2Qio0YA==/com.habby.archero-beqCpw3UlxDGenYYH7YazA==/split_UnityStreamingAssetsPack.apk",
+        "9c0af6d131e9f8c6f0094b5f7ce6d4551cd8080fe1d135f8efc4552db25a49cc  /data/app/~~ETNkKY6jdV2S46h2Qio0YA==/com.habby.archero-beqCpw3UlxDGenYYH7YazA==/split_config.arm64_v8a.apk"
+      ]
+    },
+    "com.jordan.archero": {
+      "version": "versionCode=2 minSdk=28 targetSdk=37\n    versionName=0.2.0",
+      "files": [
+        "514af730a5142a006a52ad6fb1ad80448cb8e5c27e5f8254a2a01ad05051db53  /data/app/~~w9ZAagyhkxq5i60Zm3EmTw==/com.jordan.archero-kmJ41yW2DcqpbKzh-Ahcrw==/base.apk"
+      ]
+    }
+  },
+  "cases": {
+    "traceManaged-1": {
+      "armed": [
+        {
+          "name": "get_unityVersion",
+          "rva": "0x845cfa0"
+        }
+      ],
+      "version": "2022.3.62f2",
+      "messages": [
+        {
+          "level": "info",
+          "text": "\u001b[38;5;12mil2cpp\u001b[0m: \n\u001b[2m0x0845cfa0\u001b[0m \u250c\u2500\u001b[35mUnityEngine.Application::\u001b[1mget_unityVersion\u001b[0m\u001b[0m()\n\u001b[2m0x0845cfa0\u001b[0m \u2514\u2500\u001b[33mUnityEngine.Application::\u001b[1mget_unityVersion\u001b[0m\u001b[0m = \u001b[36m\"2022.3.62f2\"\u001b[0m\n"
+        }
+      ],
+      "passed": true
+    },
+    "CLI-dump-1": {
+      "command": [
+        "frida-il2cpp-bridge",
+        "-D",
+        "127.0.0.1:26752",
+        "-N",
+        "com.habby.archero",
+        "dump",
+        "--out-dir",
+        "<workspace>/.work/production/archero/delivery-server-dump-1"
+      ],
+      "exit": 0,
+      "assembly_sha256": "c39145f0d62ecc34978f44ce1b51b60947660ca75d3cbab94b1513db5d4a2773",
+      "assembly_bytes": 18905345,
+      "expected_material": true,
+      "passed": true
+    },
+    "traceManaged-0": {
+      "armed": [
+        {
+          "name": "get_unityVersion",
+          "rva": "0x845cfa0"
+        }
+      ],
+      "version": "2022.3.62f2",
+      "messages": [
+        {
+          "level": "info",
+          "text": "\u001b[38;5;12mil2cpp\u001b[0m: \n\u001b[2m0x0845cfa0\u001b[0m \u250c\u2500\u001b[35mUnityEngine.Application::\u001b[1mget_unityVersion\u001b[0m\u001b[0m()\n\u001b[2m0x0845cfa0\u001b[0m \u2514\u2500\u001b[33mUnityEngine.Application::\u001b[1mget_unityVersion\u001b[0m\u001b[0m = \u001b[36m\"2022.3.62f2\"\u001b[0m\n"
+        }
+      ],
+      "passed": true
+    },
+    "CLI-dump-0": {
+      "command": [
+        "frida-il2cpp-bridge",
+        "-D",
+        "127.0.0.1:26752",
+        "-N",
+        "com.habby.archero",
+        "dump",
+        "--out-dir",
+        "<workspace>/.work/production/archero/delivery-server-dump-0"
+      ],
+      "exit": 0,
+      "assembly_sha256": "c39145f0d62ecc34978f44ce1b51b60947660ca75d3cbab94b1513db5d4a2773",
+      "assembly_bytes": 18905345,
+      "expected_material": true,
+      "passed": true
+    }
+  },
+  "vector": "{\n  \"data\": {\n    \"Framework Version\": \"2.2\",\n    \"Version Code\": 3120,\n    \"API Version\": 102,\n    \"Enabled Modules\": 1,\n    \"Status Notification\": true\n  },\n  \"isFdAttached\": false,\n  \"success\": true\n}",
+  "modules": "{\n  \"data\": [\n    {\n      \"PACKAGE\": \"com.jordan.archero\",\n      \"UID\": 10056,\n      \"STATUS\": \"enabled\"\n    }\n  ],\n  \"isFdAttached\": false,\n  \"success\": true\n}",
+  "game_root_profile": "{\n  \"key\": \"com.habby.archero\",\n  \"uid\": 10054,\n  \"stored\": false,\n  \"allow_su\": false,\n  \"non_root\": {\n    \"use_default\": true,\n    \"umount_modules\": true\n  }\n}",
+  "unity_exit": 0,
+  "passed": true,
+  "context_after": {
+    "serial": "127.0.0.1:26752",
+    "boot_id": "056c861e-ac64-4960-873d-50b7d660329b",
+    "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+    "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+    "actual_selinux_enforcing": "1",
+    "client": "17.32.3",
+    "tools": "14.13.2",
+    "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+  }
+}

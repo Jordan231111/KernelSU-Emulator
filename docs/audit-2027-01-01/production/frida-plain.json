@@ -1,0 +1,274 @@
+{
+  "cases": [
+    {
+      "case": "shell-1-main",
+      "exit": 0,
+      "command": [
+        "/opt/homebrew/opt/python@3.11/bin/python3.11",
+        "tests/guest/qualify_frida.py",
+        "--instance",
+        "3",
+        "--package",
+        "io.github.kernelsuemulator.probe",
+        "--cycles",
+        "100"
+      ]
+    },
+    {
+      "case": "shell-1-helpers",
+      "exit": 0,
+      "command": [
+        "/opt/homebrew/opt/python@3.11/bin/python3.11",
+        "tests/guest/qualify_frida_helpers.py",
+        "--instance",
+        "3"
+      ]
+    },
+    {
+      "case": "shell-1-cli",
+      "exit": 0,
+      "command": [
+        "/opt/homebrew/opt/python@3.11/bin/python3.11",
+        "tests/guest/qualify_frida_cli.py",
+        "--instance",
+        "3",
+        "--package",
+        "io.github.kernelsuemulator.probe",
+        "--seconds",
+        "20",
+        "--filesystem",
+        "--output",
+        "<workspace>/.work/production/frida-java-final/cli-shell-1"
+      ]
+    },
+    {
+      "case": "shell-1-lifecycle",
+      "exit": 0,
+      "command": [
+        "/opt/homebrew/opt/python@3.11/bin/python3.11",
+        "tests/guest/qualify_frida_lifecycle.py",
+        "--instance",
+        "3",
+        "--package",
+        "io.github.kernelsuemulator.probe",
+        "--cycles",
+        "30"
+      ]
+    },
+    {
+      "case": "shell-1-extra-javascript_worker",
+      "exit": 0,
+      "command": [
+        "/opt/homebrew/opt/python@3.11/bin/python3.11",
+        "tests/guest/qualify_frida_extra.py",
+        "--instance",
+        "3",
+        "--package",
+        "io.github.kernelsuemulator.probe",
+        "--case",
+        "javascript_worker",
+        "--output",
+        "<workspace>/.work/production/frida-java-final/extra-shell-1-javascript_worker.json"
+      ]
+    },
+    {
+      "case": "shell-1-extra-java_backtrace",
+      "exit": 0,
+      "command": [
+        "/opt/homebrew/opt/python@3.11/bin/python3.11",
+        "tests/guest/qualify_frida_extra.py",
+        "--instance",
+        "3",
+        "--package",
+        "io.github.kernelsuemulator.probe",
+        "--case",
+        "java_backtrace",
+        "--output",
+        "<workspace>/.work/production/frida-java-final/extra-shell-1-java_backtrace.json"
+      ]
+    },
+    {
+      "case": "shell-1-extra-native_child_gating",
+      "exit": 0,
+      "command": [
+        "/opt/homebrew/opt/python@3.11/bin/python3.11",
+        "tests/guest/qualify_frida_extra.py",
+        "--instance",
+        "3",
+        "--package",
+        "io.github.kernelsuemulator.probe",
+        "--case",
+        "native_child_gating",
+        "--output",
+        "<workspace>/.work/production/frida-java-final/extra-shell-1-native_child_gating.json"
+      ]
+    },
+    {
+      "case": "shell-1-extra-persistent_session_resume",
+      "exit": 0,
+      "command": [
+        "/opt/homebrew/opt/python@3.11/bin/python3.11",
+        "tests/guest/qualify_frida_extra.py",
+        "--instance",
+        "3",
+        "--package",
+        "io.github.kernelsuemulator.probe",
+        "--case",
+        "persistent_session_resume",
+        "--output",
+        "<workspace>/.work/production/frida-java-final/extra-shell-1-persistent_session_resume.json"
+      ]
+    },
+    {
+      "case": "shell-1-extra-child_gating",
+      "exit": 0,
+      "command": [
+        "/opt/homebrew/opt/python@3.11/bin/python3.11",
+        "tests/guest/qualify_frida_extra.py",
+        "--instance",
+        "3",
+        "--package",
+        "io.github.kernelsuemulator.probe",
+        "--case",
+        "child_gating",
+        "--output",
+        "<workspace>/.work/production/frida-java-final/extra-shell-1-child_gating.json"
+      ]
+    },
+    {
+      "case": "shell-0-main",
+      "exit": 0,
+      "command": [
+        "/opt/homebrew/opt/python@3.11/bin/python3.11",
+        "tests/guest/qualify_frida.py",
+        "--instance",
+        "3",
+        "--package",
+        "io.github.kernelsuemulator.probe",
+        "--cycles",
+        "100"
+      ]
+    },
+    {
+      "case": "shell-0-helpers",
+      "exit": 0,
+      "command": [
+        "/opt/homebrew/opt/python@3.11/bin/python3.11",
+        "tests/guest/qualify_frida_helpers.py",
+        "--instance",
+        "3"
+      ]
+    },
+    {
+      "case": "shell-0-cli",
+      "exit": 0,
+      "command": [
+        "/opt/homebrew/opt/python@3.11/bin/python3.11",
+        "tests/guest/qualify_frida_cli.py",
+        "--instance",
+        "3",
+        "--package",
+        "io.github.kernelsuemulator.probe",
+        "--seconds",
+        "20",
+        "--filesystem",
+        "--output",
+        "<workspace>/.work/production/frida-java-final/cli-shell-0"
+      ]
+    },
+    {
+      "case": "shell-0-lifecycle",
+      "exit": 0,
+      "command": [
+        "/opt/homebrew/opt/python@3.11/bin/python3.11",
+        "tests/guest/qualify_frida_lifecycle.py",
+        "--instance",
+        "3",
+        "--package",
+        "io.github.kernelsuemulator.probe",
+        "--cycles",
+        "30"
+      ]
+    },
+    {
+      "case": "shell-0-extra-javascript_worker",
+      "exit": 0,
+      "command": [
+        "/opt/homebrew/opt/python@3.11/bin/python3.11",
+        "tests/guest/qualify_frida_extra.py",
+        "--instance",
+        "3",
+        "--package",
+        "io.github.kernelsuemulator.probe",
+        "--case",
+        "javascript_worker",
+        "--output",
+        "<workspace>/.work/production/frida-java-final/extra-shell-0-javascript_worker.json"
+      ]
+    },
+    {
+      "case": "shell-0-extra-java_backtrace",
+      "exit": 0,
+      "command": [
+        "/opt/homebrew/opt/python@3.11/bin/python3.11",
+        "tests/guest/qualify_frida_extra.py",
+        "--instance",
+        "3",
+        "--package",
+        "io.github.kernelsuemulator.probe",
+        "--case",
+        "java_backtrace",
+        "--output",
+        "<workspace>/.work/production/frida-java-final/extra-shell-0-java_backtrace.json"
+      ]
+    },
+    {
+      "case": "shell-0-extra-native_child_gating",
+      "exit": 0,
+      "command": [
+        "/opt/homebrew/opt/python@3.11/bin/python3.11",
+        "tests/guest/qualify_frida_extra.py",
+        "--instance",
+        "3",
+        "--package",
+        "io.github.kernelsuemulator.probe",
+        "--case",
+        "native_child_gating",
+        "--output",
+        "<workspace>/.work/production/frida-java-final/extra-shell-0-native_child_gating.json"
+      ]
+    },
+    {
+      "case": "shell-0-extra-persistent_session_resume",
+      "exit": 0,
+      "command": [
+        "/opt/homebrew/opt/python@3.11/bin/python3.11",
+        "tests/guest/qualify_frida_extra.py",
+        "--instance",
+        "3",
+        "--package",
+        "io.github.kernelsuemulator.probe",
+        "--case",
+        "persistent_session_resume",
+        "--output",
+        "<workspace>/.work/production/frida-java-final/extra-shell-0-persistent_session_resume.json"
+      ]
+    },
+    {
+      "case": "shell-0-extra-child_gating",
+      "exit": 0,
+      "command": [
+        "/opt/homebrew/opt/python@3.11/bin/python3.11",
+        "tests/guest/qualify_frida_extra.py",
+        "--instance",
+        "3",
+        "--package",
+        "io.github.kernelsuemulator.probe",
+        "--case",
+        "child_gating",
+        "--output",
+        "<workspace>/.work/production/frida-java-final/extra-shell-0-child_gating.json"
+      ]
+    }
+  ]
+}

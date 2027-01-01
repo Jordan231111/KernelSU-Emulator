@@ -1,0 +1,41 @@
+{
+  "boot_id": "485f93dc-4bda-4087-83b2-3e0eabe12a49",
+  "cases": {
+    "priority": {
+      "expected": "All four explicit other-UID priority APIs return ESRCH; root and who=0 retain access",
+      "observed": {
+        "before": "uid=19999\ngetpriority=0 errno=0\nsetpriority=-1 errno=1\nioprio_get=-1 errno=3\nioprio_set=-1 errno=1",
+        "after": "uid=19999\ngetpriority=-1 errno=3\nsetpriority=-1 errno=3\nioprio_get=-1 errno=3\nioprio_set=-1 errno=3",
+        "root": "uid=0\ngetpriority=0 errno=0\nsetpriority=0 errno=0\nioprio_get=0 errno=0\nioprio_set=0 errno=0",
+        "own": "uid=19999\ngetpriority=0 errno=0\nsetpriority=0 errno=0\nioprio_get=4 errno=0\nioprio_set=-1 errno=1"
+      },
+      "passed": true
+    },
+    "path_selection": {
+      "expected": "Default covers all apps; a configured list hides from the selected UID and preserves unselected access",
+      "observed": {
+        "default": "uid=19999\nstat=-1 errno=2\nopen=-1 errno=2\nopath=-1 errno=2\ndirent=0",
+        "command": "",
+        "unselected": "uid=19999\nstat=0 errno=0\nino=262159 size=7 mode=644\nopen=3 errno=0\nopath=3 errno=0\ndirent=1",
+        "selected": "uid=10054\nstat=-1 errno=2\nopen=-1 errno=2\nopath=-1 errno=2\ndirent=0"
+      },
+      "passed": true
+    },
+    "invalid_configuration": {
+      "expected": "EINVAL without replacing the working filter",
+      "observed": {
+        "command": "uid=0\nreboot_result=0 errno=0 command_error=-22",
+        "selected": "uid=10054\nstat=-1 errno=2\nopen=-1 errno=2\nopath=-1 errno=2\ndirent=0"
+      },
+      "passed": true
+    },
+    "package_removal": {
+      "expected": "The stale UID is removed while our holder process still exists",
+      "observed": "uid=19999\ngetpriority=0 errno=0\nsetpriority=-1 errno=1\nioprio_get=-1 errno=3\nioprio_set=-1 errno=1",
+      "passed": true
+    }
+  },
+  "build_hashes": "732b1c8a115336050dcd09217873f7a9d30686de13376762e84b9fe341edbc11  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko",
+  "diagnostic_uid": 10054,
+  "passed": true
+}

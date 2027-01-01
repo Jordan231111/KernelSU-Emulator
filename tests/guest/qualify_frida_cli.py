@@ -17,6 +17,7 @@ import uuid
 from pathlib import Path
 
 import frida
+from frida_context import context
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 from ksu_emulator.common import ROOT, save_json
@@ -107,15 +108,21 @@ def main():
     parser.add_argument("--package", required=True)
     parser.add_argument("--seconds", type=int, default=10)
     parser.add_argument("--filesystem", action="store_true")
+    parser.add_argument("--remote", help="Explicit Gadget/server host:port; ADB still selects the lab")
+    parser.add_argument("--output", type=Path, help="Isolate reports and generated handlers for concurrent labs")
     args = parser.parse_args()
     assert re.fullmatch(r"[A-Za-z][A-Za-z0-9_.]+", args.package)
     adb = MuMu().connect(args.instance)
-    device = frida.get_device(adb.serial, timeout=5)
+    device = (frida.get_device_manager().add_remote_device(args.remote) if args.remote
+              else frida.get_device(adb.serial, timeout=5))
     pid = int(adb.shell("pidof " + args.package).split()[0])
-    folder = ROOT / "out/audit" / ("frida-live-" + args.package)
+    folder = args.output.resolve() if args.output else ROOT / "out/audit" / ("frida-live-" + args.package)
     folder.mkdir(parents=True, exist_ok=True)
     output = folder / "results.json"
     report = {"package": args.package, "pid": pid, "client": frida.__version__, "cases": {}}
+
+    report["context"] = context(adb)
+    report["transport"] = {"remote": args.remote, "adb": adb.serial}
 
     def case(name, expected, function):
         print("START", name, flush=True)
@@ -129,7 +136,7 @@ def main():
 
     # Homebrew's Python executable and CLI launchers need not be in the same dir.
     def command(program, *options):
-        return [shutil.which(program), "-D", adb.serial, *options]
+        return [shutil.which(program), *( ["-H", args.remote] if args.remote else ["-D", adb.serial]), *options]
 
     def live_trace():
         cmd = command("frida-trace", "-p", str(pid), "-i", "libEGL.so!eglSwapBuffers",

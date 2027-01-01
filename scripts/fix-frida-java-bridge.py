@@ -9,6 +9,10 @@ is added. ART requires its exclusive mutator lock while installing deoptimizatio
 stubs; use the bridge's existing suspend/resume helper around that operation.
 Use the same exclusion while reverting method and quick-code hooks; release JNI
 references after resuming the threads.
+In a raw fork child, inherited ART thread lists and JNI ownership are invalid.
+Do not invoke parent-runtime or handle destructors there during agent disposal;
+the child must exec before using Java. Process.id is cached by GumJS, so the
+check calls libc getpid. Parent-process cleanup is unchanged.
 The existing compatibility changes in other Frida files are retained.
 """
 import hashlib
@@ -22,6 +26,16 @@ BEFORE = "b3e38898cfb44f0ceab6d6b6e03ac94620bcff3c7dfef73b0953bbc95ac0e4ee"
 OLD = '"8-31":336}'
 NEW = '"8-31":336,"8-32":336}'
 CALLS = [
+    ('var bridge=function(){const{pageSize:',
+     'var bridge=function(){const ksuGetPid=Process.platform==="windows"?()=>Process.id:new NativeFunction(Module.getGlobalExportByName("getpid"),"int",[]);const{pageSize:'),
+    ('constructor(){this.classFactory=null,this.ClassFactory=xo,',
+     'constructor(){this._processId=ksuGetPid(),this.classFactory=null,this.ClassFactory=xo,'),
+    ('_dispose(){if(null===this.api)return;',
+     '_dispose(){if(ksuGetPid()!==this._processId||null===this.api)return;'),
+    ('this.makeHandleDestructor=function(e){return()=>{this.perform(t=>{t.deleteGlobalRef(e)})}}',
+     'this.makeHandleDestructor=function(e){const p=ksuGetPid();return()=>{if(ksuGetPid()===p)this.perform(t=>{t.deleteGlobalRef(e)})}}'),
+    ('Script.bindWeak(o,function(e,t){return function(){e.perform(e=>{e.deleteGlobalRef(t)})}}(this.vm,t))',
+     'Script.bindWeak(o,function(e,t){const p=ksuGetPid();return function(){if(ksuGetPid()===p)e.perform(e=>{e.deleteGlobalRef(t)})}}(this.vm,t))'),
     ('case 3:o["art::Instrumentation::DeoptimizeEverything"](e,Memory.allocUtf8String("frida"));',
      'case 3:it(()=>o["art::Instrumentation::DeoptimizeEverything"](e,Memory.allocUtf8String("frida")));'),
     ('case 5:o["art::Instrumentation::Deoptimize"](e,r);',

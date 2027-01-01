@@ -1,0 +1,5 @@
+{
+  "susfs-lkm-mumu.patch": "871791887e41231dd0e200c266d15849791208ab4ed84bb8be4d5bb84b395281",
+  "susfs-mumu-identity.patch": "c9515a7df05481f703845a83f58e53804f8f4f8e45e5b318414004d85cb1354a",
+  "susfs-mumu-stack-protector.patch": "799e56de977509c3e74b4833bf6ba8577da0dfa80f7fd70749ea9d2b46b96229"
+}

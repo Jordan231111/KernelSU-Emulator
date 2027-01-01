@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "profile": "mumu-pro-1.9.2-arm64",
+  "stock_system_sha256": "16558b422be4857ffc6edf3225eec38cfd2f5378140d40eb333db685186865b6",
+  "stock_system_bytes": 1879244800,
+  "source": "MuMu Pro 1.9.2 application Resources/system.qcow2, read on 2027-01-01 UTC",
+  "userdata_label_trees": [
+    "/data/system/etc/mumu-configs",
+    "/data/tombstones/app"
+  ]
+}

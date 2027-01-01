@@ -1,0 +1,6 @@
+{
+  "action": "Starting: Intent { act=android.intent.action.MAIN cat=[org.matrix.vector.manager.LAUNCH_MANAGER] cmp=com.android.shell/.BugreportWarningActivity }",
+  "before_enforce": "1",
+  "resumed": "topResumedActivity=ActivityRecord{18449ce u0 com.android.shell/.BugreportWarningActivity t18}\n  ResumedActivity: ActivityRecord{18449ce u0 com.android.shell/.BugreportWarningActivity t18}",
+  "artifact_hashes": "ab0a2fa737a2183dc8b073105f6ed3b68bc374b79c81b68abeb2a9fc1ecefd22  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\n31bfdc9c7ace5818ebb15ab29a983d6c3e096600e137407016967526bb11f871  /data/adb/modules/zygisk_vector/manager.apk"
+}

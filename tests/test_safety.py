@@ -5,7 +5,7 @@ import tarfile
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from src.ksu_emulator.build import extract_source
 from src.ksu_emulator.bundle import validate_bundle, verify_recipe
@@ -131,6 +131,21 @@ class GuardTests(unittest.TestCase):
                 verify_recipe(path, {name: "0" * 64}, (name,))
             with self.assertRaises(Error):
                 verify_recipe(path, {"missing": "0" * 64}, ("missing",))
+
+    def test_valid_archive_cannot_hide_a_stale_checkout_patch(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            recipe = root / "fix.patch"
+            recipe.write_bytes(b"old patch")
+            digest = hashlib.sha256(recipe.read_bytes()).hexdigest()
+            archive = root / "recipe.tar.gz"
+            with tarfile.open(archive, "w:gz") as tar:
+                tar.add(recipe, arcname="fix.patch")
+            with patch("src.ksu_emulator.bundle.repository_file", return_value=recipe):
+                verify_recipe(archive, {"fix.patch": digest}, ("fix.patch",), match_checkout=True)
+                recipe.write_bytes(b"new authorization fix")
+                with self.assertRaisesRegex(Error, "differs from this checkout"):
+                    verify_recipe(archive, {"fix.patch": digest}, ("fix.patch",), match_checkout=True)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,18 @@
+{
+  "source_report_sha256": "2b733454d1dfb3f7628c38c03caf7ee86e40ba805c7902300554775c53f826b9",
+  "scope": "Read-only installed APK files, not distinct app counts or all future runtime downloads",
+  "instances": {
+    "0": {
+      "read_only": true,
+      "apk_files": 139,
+      "native_apk_files": 73,
+      "native_without_arm64": 0
+    },
+    "1": {
+      "read_only": true,
+      "apk_files": 24,
+      "native_apk_files": 9,
+      "native_without_arm64": 0
+    }
+  }
+}

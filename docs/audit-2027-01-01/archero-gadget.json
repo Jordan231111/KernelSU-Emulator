@@ -1,0 +1,49 @@
+{
+  "context": {
+    "serial": "127.0.0.1:26752",
+    "boot_id": "602966c0-fcaa-4014-9925-78465dcfd9fd",
+    "artifact_hashes": "ab0a2fa737a2183dc8b073105f6ed3b68bc374b79c81b68abeb2a9fc1ecefd22  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\n188a442156320f984fd569f3c9acab80a736fcab00dec874cd207582cb9340d3  /data/local/tmp/uf-server",
+    "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+    "actual_selinux_enforcing": "1",
+    "client": "17.32.3",
+    "tools": "14.13.2",
+    "bridge_sha256": "0d63427b4281cacbf14b79824038bf150dc93478042c05f8f7637c073c60a127"
+  },
+  "cases": {
+    "1": {
+      "exit": 0,
+      "context": {
+        "serial": "127.0.0.1:26752",
+        "boot_id": "602966c0-fcaa-4014-9925-78465dcfd9fd",
+        "artifact_hashes": "ab0a2fa737a2183dc8b073105f6ed3b68bc374b79c81b68abeb2a9fc1ecefd22  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\n188a442156320f984fd569f3c9acab80a736fcab00dec874cd207582cb9340d3  /data/local/tmp/uf-server",
+        "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+        "actual_selinux_enforcing": "1",
+        "client": "17.32.3",
+        "tools": "14.13.2",
+        "bridge_sha256": "0d63427b4281cacbf14b79824038bf150dc93478042c05f8f7637c073c60a127"
+      },
+      "assembly_sha256": "c39145f0d62ecc34978f44ce1b51b60947660ca75d3cbab94b1513db5d4a2773",
+      "assembly_bytes": 18905345,
+      "expected_classes": true
+    },
+    "0": {
+      "exit": 0,
+      "context": {
+        "serial": "127.0.0.1:26752",
+        "boot_id": "602966c0-fcaa-4014-9925-78465dcfd9fd",
+        "artifact_hashes": "ab0a2fa737a2183dc8b073105f6ed3b68bc374b79c81b68abeb2a9fc1ecefd22  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\n188a442156320f984fd569f3c9acab80a736fcab00dec874cd207582cb9340d3  /data/local/tmp/uf-server",
+        "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 0\nStatus: disabled",
+        "actual_selinux_enforcing": "1",
+        "client": "17.32.3",
+        "tools": "14.13.2",
+        "bridge_sha256": "0d63427b4281cacbf14b79824038bf150dc93478042c05f8f7637c073c60a127"
+      },
+      "assembly_sha256": "c39145f0d62ecc34978f44ce1b51b60947660ca75d3cbab94b1513db5d4a2773",
+      "assembly_bytes": 18905345,
+      "expected_classes": true
+    }
+  },
+  "server_running": "",
+  "unity_exit": 0,
+  "restored_config": true
+}

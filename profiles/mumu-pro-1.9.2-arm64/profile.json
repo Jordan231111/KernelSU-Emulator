@@ -9,31 +9,31 @@
   "kernel_image_sha256": "a19bc7d813b6ad627faa6683bfb928e45e36b53e25afb2ef3c257817f7bd73fc",
   "config_gz_sha256": "27fd6094b7f096ed9b08934f2962ea819b3e179c3035f60b05a00b5c44cee3d7",
   "vendor_module_sha256": "b72640447fe408b65fe63e5bca4058a927ff828aa68ce1c42f537077748ad0cd",
-  "ksu_version": 33355,
-  "ksu_tag": "v3.4.2",
+  "ksu_version": 33808,
+  "ksu_tag": "v3.5.0",
   "ksu_package": "com.rifsxd.ksunext",
   "kernel_source_commit": "f931d3c324845b1be4337d27b565351fb581f206",
-  "ksu_source_commit": "e5f5ec998de88b9fc43c62cff8f7ae12d3f4800a",
-  "userspace_source_commit": "4c706b5938665866ebe16944a481a7b91e3396af",
+  "ksu_source_commit": "aff55cb161b41be6668079b32db9b8609c7640fa",
+  "userspace_source_commit": "11c5ff88ed5da6dde1ffef055335352a37c36ae6",
   "sources": {
     "kernel": {
       "url": "https://codeload.github.com/aosp-mirror/kernel_common/tar.gz/f931d3c324845b1be4337d27b565351fb581f206",
       "sha256": "2f3ef34a8dc5192dbc3c3e62080245967e3e5a958206e417592375122b0f95ef"
     },
     "kernelsu": {
-      "url": "https://codeload.github.com/KernelSU-Next/KernelSU-Next/tar.gz/e5f5ec998de88b9fc43c62cff8f7ae12d3f4800a",
-      "sha256": "7eca77d2aaffc81d477bce84fcee412cd86e18146d8d8fb9b5998447f9675084"
+      "url": "https://codeload.github.com/KernelSU-Next/KernelSU-Next/tar.gz/aff55cb161b41be6668079b32db9b8609c7640fa",
+      "sha256": "fa3b9335eadb552f5ab37a2f920db0da6b808eeccecd8f512a79c5d8331d9f1f"
     },
     "userspace": {
-      "url": "https://codeload.github.com/KernelSU-Next/KernelSU-Next/tar.gz/4c706b5938665866ebe16944a481a7b91e3396af",
-      "sha256": "f693c13d195ca1cd99865a3990393aae76ea4e577d17ca4bb8c81b14c5b10784"
+      "url": "https://codeload.github.com/KernelSU-Next/KernelSU-Next/tar.gz/11c5ff88ed5da6dde1ffef055335352a37c36ae6",
+      "sha256": "f8c9af19332c8a8eccce14dee8f364cefcea7c0165d96424026a1d8bdc1f07fe"
     },
     "manager": {
-      "url": "https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.4.2/KernelSU_Next_v3.4.2_33355-release.apk",
-      "sha256": "774a5511f7034a4930e881114e202319cbdc34c5aaaa5c7c6b6d2902364e4c58"
+      "url": "https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.5.0/KernelSU_Next_v3.5.0_33808-release.apk",
+      "sha256": "ae396d421dc4c27dfa4d3947cf78c4f3e38587fc65f52d2a7d0179c618354b50"
     }
   },
-  "ksud_sha256": "7794fb0546955e10b3b61a2771b325d52e47ac1d4702970c9a46e3b1667db042",
+  "ksud_sha256": "6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1",
   "build": {
     "arch": "arm64",
     "cross_compile": "aarch64-linux-gnu-",
@@ -43,7 +43,9 @@
       "patches/mumu-task-layout.patch"
     ],
     "module_patches": [
-      "patches/kernelsu-next-mumu.patch"
+      "patches/kernelsu-next-mumu.patch",
+      "patches/kernelsu-mumu-seccomp.patch",
+      "patches/kernelsu-mumu-policy-roundtrip.patch"
     ],
     "module_directory": "kernel",
     "config": {
@@ -51,6 +53,18 @@
       "CONFIG_KSU_DEBUG": "n",
       "CONFIG_KSU_SYSCALL_TABLE_HOOK": "y"
     },
-    "uapi_version": 5
+    "uapi_version": 7
+  },
+  "framework": {
+    "name": "KernelSU Next",
+    "repository": "KernelSU-Next/KernelSU-Next",
+    "kernel_ref": "legacy"
+  },
+  "validation": {
+    "status": "verified",
+    "research_date": "2027-01-01",
+    "kernel_implementation": "legacy MuMu port; version code matches paired userspace, not dev-kernel implementation parity",
+    "evidence": "docs/audit-2027-01-01/production/evidence.json",
+    "scope": "Measured MuMu Pro 1.9.2 ARM64 Android 12/API32 only; explicit limitations are recorded in AUDIT-2027-01-01.md"
   }
 }

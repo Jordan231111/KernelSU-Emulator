@@ -7,6 +7,7 @@ import time
 from pathlib import Path
 
 import frida
+from frida_context import context
 import frida_tools
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'src'))
@@ -56,6 +57,8 @@ def main():
                 payloads.append(bytes(data))
     script.on('message', message)
     result = {'package': package, 'pid': pid, 'client': frida.__version__}
+    result["context"] = context(adb)
+
     try:
         bounded(script.load)
         result['helpers'] = bounded(script.exports_sync.run, timeout=40)

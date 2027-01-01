@@ -1,0 +1,106 @@
+{
+  "instance": 2,
+  "boot_id": "27def19d-e2cc-44c7-b414-d3bbb4c09ede",
+  "build_hashes": "bbc10546213dc81ab33c579a4e8badda7769d01aa87e5a7706b950b304e34dfc  /system/etc/ksu-emulator/kernelsu.ko\n732b1c8a115336050dcd09217873f7a9d30686de13376762e84b9fe341edbc11  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko",
+  "cases": {
+    "canonical_client": {
+      "expected": "Current universal client detects v2.4.0 / NON-GKI",
+      "observed": {
+        "version": "v2.4.0",
+        "variant": "NON-GKI",
+        "features": "SUSFS_LKM_MODULES\nCONFIG_KSU_SUSFS_SUS_PATH\nCONFIG_KSU_SUSFS_SUS_MOUNT\nCONFIG_KSU_SUSFS_SUS_KSTAT\nCONFIG_KSU_SUSFS_SPOOF_UNAME\nCONFIG_KSU_SUSFS_ENABLE_LOG\nCONFIG_KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS\nCONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG\nCONFIG_KSU_SUSFS_OPEN_REDIRECT\nCONFIG_KSU_SUSFS_SUS_MAP\nCONFIG_KSU_SUSFS_PRIORITY_UID_FILTER\nCONFIG_KSU_SUSFS_SUS_OVERLAYFS"
+      },
+      "passed": true
+    },
+    "create_root": {
+      "expected": "100 successful mkdir/rmdir pairs and 100 ENOENT missing-parent results",
+      "observed": "uid=0\ncreate_cycles=100 failures=0",
+      "passed": true
+    },
+    "create_app": {
+      "expected": "100 successful mkdir/rmdir pairs and 100 ENOENT missing-parent results",
+      "observed": "uid=19999\ncreate_cycles=100 failures=0",
+      "passed": true
+    },
+    "module_symbols": {
+      "expected": "Both modules omitted, vendor vaddress retained",
+      "observed": {
+        "modules": "vaddress 24576 20 - Live 0x0000000000000000 (O)",
+        "matching_symbol_lines": "0"
+      },
+      "passed": true
+    },
+    "control_access": {
+      "expected": "Non-root app receives ENOENT and no directory entry",
+      "observed": "uid=19999\nstat=-1 errno=2\nopen=-1 errno=2\nopath=-1 errno=2\ndirent=0",
+      "passed": true
+    },
+    "path_loop": {
+      "expected": "An initially absent registered file becomes hidden within 20 seconds",
+      "observed": "uid=19999\nstat=-1 errno=2\nopen=-1 errno=2\nopath=-1 errno=2\ndirent=0",
+      "passed": true
+    },
+    "filesystem_identity": {
+      "expected": "A hidden ext4 inode does not hide the same inode number/name on another ext4",
+      "observed": "12 1792\n12 1793\nHIDDEN\nuid=19999\nstat=-1 errno=2\nopen=-1 errno=2\nopath=-1 errno=2\ndirent=0\nVISIBLE\nuid=19999\nstat=0 errno=0\nino=12 size=2 mode=644\nopen=3 errno=0\nopath=3 errno=0\ndirent=1",
+      "passed": true
+    },
+    "redirect_inotify": {
+      "expected": "The redirected file emits IN_OPEN (0x20)",
+      "observed": "uid=19999\nnotify_bytes=16 mask=20",
+      "passed": true
+    },
+    "mount_reenable": {
+      "expected": "Two off/on cycles finish with all three proc mount views armed",
+      "observed": {
+        "commands": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "status": "idmap=0/0  ident=0/0  hide=1 su_domain=1\nshow_probes=3/3 (show_vfsstat/show_mountinfo/show_vfsmnt)\nident: hits=4 learned_ids=6 full=0 dropped_dev=0\nidmap: recycled_dropped=48 dropped_dev=0 full=0\nsb: down=2 (probe=1)\nclone: walks=25 learned=0 (probe=25)\nclone_defer: queued=0 dropped=1\nnewmount: seen=234 recorded=0 pathfail=0 (probe=1)\nkeep: prefixes=1 rescans=0\nfdinfo: probes=4 entry=0 hits=0 rewrites=0 nolabel=0\nstatx: entry=0 ret=0 hits=0 rewrites=0 nobuf=0 err=0 copyfail=0 nomap=0 (sys=0 do=0)"
+      },
+      "passed": true
+    },
+    "uname": {
+      "expected": "Both callers see the requested release/version",
+      "observed": {
+        "root": "uid=0\nrelease=4.19.195-ksu-qa\nversion=ksu-qa-version",
+        "app": "uid=19999\nrelease=4.19.195-ksu-qa\nversion=ksu-qa-version"
+      },
+      "passed": true
+    },
+    "cmdline": {
+      "expected": "The controlled command line replaces the proc view",
+      "observed": {
+        "before_sha256": "7f2d853aae522cb5a7490dea19b4bce3da413b3b7b4868801a4d0a3c34b042f9",
+        "after": "ksu.qa=controlled"
+      },
+      "passed": true
+    },
+    "logging": {
+      "expected": "The log switch follows on/off/on/off",
+      "observed": [
+        "1",
+        "0",
+        "1",
+        "0"
+      ],
+      "passed": true
+    }
+  },
+  "compat32": {
+    "stdout": "",
+    "stderr": "/system/bin/sh: /data/local/tmp/ksu-api-16f0cc259614/path_probe32: not executable: 32-bit ELF file\n",
+    "exit_code": 1,
+    "executed": false
+  },
+  "unsupported_commands": {
+    "canonical_try_umount": {
+      "expected": "Unsupported sentinel 126 remains unchanged",
+      "observed": "susfs_sc: cmd 0x0000000000055580\nsusfs_sc: reboot() returned 0xffffffffffffffea\nsusfs_sc: err=126 (0x000000000000007e\n)\nsusfs_sc: err is still the 126 sentinel: this kernel did not answer that command"
+    }
+  },
+  "passed": true
+}

@@ -1,0 +1,28 @@
+{
+  "policy_sha256": "d3982a95ccb8200f08a9d80da544b20e7ea11620ba5726bd2c2a12d61f1e778b",
+  "security_server_type": "kernel",
+  "system_app_forbidden_security_rules": [],
+  "ordinary_transition_rules": {
+    "untrusted_app": [],
+    "untrusted_app_25": [],
+    "untrusted_app_27": [],
+    "untrusted_app_29": [],
+    "app_zygote": [],
+    "isolated_app": []
+  },
+  "shared_setup_permissive": false,
+  "system_app_public_share_mutations": [],
+  "system_app_private_share_mutations": [
+    "allow system_app mumu_private_shared_file:dir { add_name create getattr open read remove_name rmdir search write };",
+    "allow system_app mumu_private_shared_file:file { append create getattr map open read rename setattr unlink write };"
+  ],
+  "ordinary_private_share_mutations": {
+    "untrusted_app": [],
+    "untrusted_app_25": [],
+    "untrusted_app_27": [],
+    "untrusted_app_29": [],
+    "app_zygote": [],
+    "isolated_app": []
+  },
+  "passed": true
+}

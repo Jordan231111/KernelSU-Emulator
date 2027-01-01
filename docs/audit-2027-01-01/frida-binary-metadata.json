@@ -1,0 +1,23 @@
+{
+  "undetected-frida-server-17.32.3-android-arm64": {
+    "name": "frida-server",
+    "version": "17.32.3",
+    "architectures": [
+      "arm64"
+    ]
+  },
+  "undetected-frida-inject-17.32.3-android-arm64": {
+    "name": "frida-inject",
+    "version": "17.32.3",
+    "architectures": [
+      "arm64"
+    ]
+  },
+  "undetected-frida-gadget-17.32.3-android-arm64.so": {
+    "name": "frida-gadget",
+    "version": "17.32.3",
+    "architectures": [
+      "arm64"
+    ]
+  }
+}

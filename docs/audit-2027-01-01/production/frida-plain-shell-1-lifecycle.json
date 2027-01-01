@@ -1,0 +1,139 @@
+{
+  "package": "io.github.kernelsuemulator.probe",
+  "pid": 8412,
+  "deoptimization": "all",
+  "cycles": [
+    {
+      "cycle": 1,
+      "natural_frame_callbacks": 13
+    },
+    {
+      "cycle": 2,
+      "natural_frame_callbacks": 14
+    },
+    {
+      "cycle": 3,
+      "natural_frame_callbacks": 14
+    },
+    {
+      "cycle": 4,
+      "natural_frame_callbacks": 13
+    },
+    {
+      "cycle": 5,
+      "natural_frame_callbacks": 14
+    },
+    {
+      "cycle": 6,
+      "natural_frame_callbacks": 14
+    },
+    {
+      "cycle": 7,
+      "natural_frame_callbacks": 14
+    },
+    {
+      "cycle": 8,
+      "natural_frame_callbacks": 13
+    },
+    {
+      "cycle": 9,
+      "natural_frame_callbacks": 14
+    },
+    {
+      "cycle": 10,
+      "natural_frame_callbacks": 14
+    },
+    {
+      "cycle": 11,
+      "natural_frame_callbacks": 14
+    },
+    {
+      "cycle": 12,
+      "natural_frame_callbacks": 14
+    },
+    {
+      "cycle": 13,
+      "natural_frame_callbacks": 14
+    },
+    {
+      "cycle": 14,
+      "natural_frame_callbacks": 14
+    },
+    {
+      "cycle": 15,
+      "natural_frame_callbacks": 14
+    },
+    {
+      "cycle": 16,
+      "natural_frame_callbacks": 14
+    },
+    {
+      "cycle": 17,
+      "natural_frame_callbacks": 14
+    },
+    {
+      "cycle": 18,
+      "natural_frame_callbacks": 14
+    },
+    {
+      "cycle": 19,
+      "natural_frame_callbacks": 14
+    },
+    {
+      "cycle": 20,
+      "natural_frame_callbacks": 14
+    },
+    {
+      "cycle": 21,
+      "natural_frame_callbacks": 14
+    },
+    {
+      "cycle": 22,
+      "natural_frame_callbacks": 14
+    },
+    {
+      "cycle": 23,
+      "natural_frame_callbacks": 14
+    },
+    {
+      "cycle": 24,
+      "natural_frame_callbacks": 14
+    },
+    {
+      "cycle": 25,
+      "natural_frame_callbacks": 13
+    },
+    {
+      "cycle": 26,
+      "natural_frame_callbacks": 14
+    },
+    {
+      "cycle": 27,
+      "natural_frame_callbacks": 14
+    },
+    {
+      "cycle": 28,
+      "natural_frame_callbacks": 14
+    },
+    {
+      "cycle": 29,
+      "natural_frame_callbacks": 14
+    },
+    {
+      "cycle": 30,
+      "natural_frame_callbacks": 15
+    }
+  ],
+  "errors": [],
+  "context": {
+    "serial": "127.0.0.1:26720",
+    "boot_id": "0e3546d1-9b9d-4597-b286-37e618178d8a",
+    "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+    "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+    "actual_selinux_enforcing": "1",
+    "client": "17.32.3",
+    "tools": "14.13.2",
+    "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+  },
+  "passed": true
+}

@@ -1,0 +1,1096 @@
+{
+  "context": {
+    "serial": "127.0.0.1:26689",
+    "boot_id": "d68db2b2-1493-4927-b799-853559bc784a",
+    "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+    "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+    "actual_selinux_enforcing": "1",
+    "client": "17.32.3",
+    "tools": "14.13.2",
+    "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+  },
+  "cases": [
+    {
+      "key": "shell-1-v8-0",
+      "exit": 0,
+      "passed": true,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 3696,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": {
+              "child_exit": 23,
+              "events": [
+                {
+                  "pid": 4281,
+                  "parent_pid": 3696,
+                  "origin": "fork"
+                }
+              ],
+              "dex_load": true,
+              "child_wait_seconds": 0.17437199992127717,
+              "trigger": "external after RPC quiescence",
+              "java_agent_retained_in_parent": true
+            },
+            "passed": true
+          }
+        },
+        "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26689",
+          "boot_id": "d68db2b2-1493-4927-b799-853559bc784a",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": true
+      }
+    },
+    {
+      "key": "shell-1-v8-1",
+      "exit": 0,
+      "passed": true,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 4360,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": {
+              "child_exit": 23,
+              "events": [
+                {
+                  "pid": 4487,
+                  "parent_pid": 4360,
+                  "origin": "fork"
+                }
+              ],
+              "dex_load": true,
+              "child_wait_seconds": 0.16769812488928437,
+              "trigger": "external after RPC quiescence",
+              "java_agent_retained_in_parent": true
+            },
+            "passed": true
+          }
+        },
+        "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26689",
+          "boot_id": "d68db2b2-1493-4927-b799-853559bc784a",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": true
+      }
+    },
+    {
+      "key": "shell-1-v8-2",
+      "exit": 0,
+      "passed": true,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 4529,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": {
+              "child_exit": 23,
+              "events": [
+                {
+                  "pid": 4658,
+                  "parent_pid": 4529,
+                  "origin": "fork"
+                }
+              ],
+              "dex_load": true,
+              "child_wait_seconds": 0.1669964580796659,
+              "trigger": "external after RPC quiescence",
+              "java_agent_retained_in_parent": true
+            },
+            "passed": true
+          }
+        },
+        "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26689",
+          "boot_id": "d68db2b2-1493-4927-b799-853559bc784a",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": true
+      }
+    },
+    {
+      "key": "shell-1-v8-3",
+      "exit": 0,
+      "passed": true,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 4699,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": {
+              "child_exit": 23,
+              "events": [
+                {
+                  "pid": 4786,
+                  "parent_pid": 4699,
+                  "origin": "fork"
+                }
+              ],
+              "dex_load": true,
+              "child_wait_seconds": 0.17855783295817673,
+              "trigger": "external after RPC quiescence",
+              "java_agent_retained_in_parent": true
+            },
+            "passed": true
+          }
+        },
+        "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26689",
+          "boot_id": "d68db2b2-1493-4927-b799-853559bc784a",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": true
+      }
+    },
+    {
+      "key": "shell-1-v8-4",
+      "exit": 0,
+      "passed": true,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 4826,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": {
+              "child_exit": 23,
+              "events": [
+                {
+                  "pid": 4913,
+                  "parent_pid": 4826,
+                  "origin": "fork"
+                }
+              ],
+              "dex_load": true,
+              "child_wait_seconds": 0.1737562909256667,
+              "trigger": "external after RPC quiescence",
+              "java_agent_retained_in_parent": true
+            },
+            "passed": true
+          }
+        },
+        "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26689",
+          "boot_id": "d68db2b2-1493-4927-b799-853559bc784a",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": true
+      }
+    },
+    {
+      "key": "shell-1-v8-5",
+      "exit": 0,
+      "passed": true,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 4957,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": {
+              "child_exit": 23,
+              "events": [
+                {
+                  "pid": 5036,
+                  "parent_pid": 4957,
+                  "origin": "fork"
+                }
+              ],
+              "dex_load": true,
+              "child_wait_seconds": 0.18249783292412758,
+              "trigger": "external after RPC quiescence",
+              "java_agent_retained_in_parent": true
+            },
+            "passed": true
+          }
+        },
+        "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26689",
+          "boot_id": "d68db2b2-1493-4927-b799-853559bc784a",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": true
+      }
+    },
+    {
+      "key": "shell-1-v8-6",
+      "exit": 0,
+      "passed": true,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 5077,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": {
+              "child_exit": 23,
+              "events": [
+                {
+                  "pid": 5167,
+                  "parent_pid": 5077,
+                  "origin": "fork"
+                }
+              ],
+              "dex_load": true,
+              "child_wait_seconds": 0.17279904196038842,
+              "trigger": "external after RPC quiescence",
+              "java_agent_retained_in_parent": true
+            },
+            "passed": true
+          }
+        },
+        "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26689",
+          "boot_id": "d68db2b2-1493-4927-b799-853559bc784a",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": true
+      }
+    },
+    {
+      "key": "shell-1-v8-7",
+      "exit": 0,
+      "passed": true,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 5215,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": {
+              "child_exit": 23,
+              "events": [
+                {
+                  "pid": 5296,
+                  "parent_pid": 5215,
+                  "origin": "fork"
+                }
+              ],
+              "dex_load": true,
+              "child_wait_seconds": 0.18060912494547665,
+              "trigger": "external after RPC quiescence",
+              "java_agent_retained_in_parent": true
+            },
+            "passed": true
+          }
+        },
+        "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26689",
+          "boot_id": "d68db2b2-1493-4927-b799-853559bc784a",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": true
+      }
+    },
+    {
+      "key": "shell-1-v8-8",
+      "exit": 0,
+      "passed": true,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 5338,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": {
+              "child_exit": 23,
+              "events": [
+                {
+                  "pid": 5427,
+                  "parent_pid": 5338,
+                  "origin": "fork"
+                }
+              ],
+              "dex_load": true,
+              "child_wait_seconds": 0.15941837499849498,
+              "trigger": "external after RPC quiescence",
+              "java_agent_retained_in_parent": true
+            },
+            "passed": true
+          }
+        },
+        "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26689",
+          "boot_id": "d68db2b2-1493-4927-b799-853559bc784a",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": true
+      }
+    },
+    {
+      "key": "shell-1-v8-9",
+      "exit": 0,
+      "passed": true,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 5468,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": {
+              "child_exit": 23,
+              "events": [
+                {
+                  "pid": 5549,
+                  "parent_pid": 5468,
+                  "origin": "fork"
+                }
+              ],
+              "dex_load": true,
+              "child_wait_seconds": 0.17474974994547665,
+              "trigger": "external after RPC quiescence",
+              "java_agent_retained_in_parent": true
+            },
+            "passed": true
+          }
+        },
+        "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26689",
+          "boot_id": "d68db2b2-1493-4927-b799-853559bc784a",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": true
+      }
+    },
+    {
+      "key": "shell-1-v8-10",
+      "exit": 0,
+      "passed": true,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 5589,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": {
+              "child_exit": 23,
+              "events": [
+                {
+                  "pid": 5670,
+                  "parent_pid": 5589,
+                  "origin": "fork"
+                }
+              ],
+              "dex_load": true,
+              "child_wait_seconds": 0.17921879119239748,
+              "trigger": "external after RPC quiescence",
+              "java_agent_retained_in_parent": true
+            },
+            "passed": true
+          }
+        },
+        "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26689",
+          "boot_id": "d68db2b2-1493-4927-b799-853559bc784a",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": true
+      }
+    },
+    {
+      "key": "shell-1-v8-11",
+      "exit": 0,
+      "passed": true,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 5711,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": {
+              "child_exit": 23,
+              "events": [
+                {
+                  "pid": 5792,
+                  "parent_pid": 5711,
+                  "origin": "fork"
+                }
+              ],
+              "dex_load": true,
+              "child_wait_seconds": 0.16611183295026422,
+              "trigger": "external after RPC quiescence",
+              "java_agent_retained_in_parent": true
+            },
+            "passed": true
+          }
+        },
+        "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26689",
+          "boot_id": "d68db2b2-1493-4927-b799-853559bc784a",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": true
+      }
+    },
+    {
+      "key": "shell-1-v8-12",
+      "exit": 0,
+      "passed": true,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 5833,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": {
+              "child_exit": 23,
+              "events": [
+                {
+                  "pid": 5914,
+                  "parent_pid": 5833,
+                  "origin": "fork"
+                }
+              ],
+              "dex_load": true,
+              "child_wait_seconds": 0.16705370810814202,
+              "trigger": "external after RPC quiescence",
+              "java_agent_retained_in_parent": true
+            },
+            "passed": true
+          }
+        },
+        "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26689",
+          "boot_id": "d68db2b2-1493-4927-b799-853559bc784a",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": true
+      }
+    },
+    {
+      "key": "shell-1-v8-13",
+      "exit": 0,
+      "passed": true,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 5954,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": {
+              "child_exit": 23,
+              "events": [
+                {
+                  "pid": 6042,
+                  "parent_pid": 5954,
+                  "origin": "fork"
+                }
+              ],
+              "dex_load": true,
+              "child_wait_seconds": 0.16895241709426045,
+              "trigger": "external after RPC quiescence",
+              "java_agent_retained_in_parent": true
+            },
+            "passed": true
+          }
+        },
+        "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26689",
+          "boot_id": "d68db2b2-1493-4927-b799-853559bc784a",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": true
+      }
+    },
+    {
+      "key": "shell-1-v8-14",
+      "exit": 0,
+      "passed": true,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 6084,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": {
+              "child_exit": 23,
+              "events": [
+                {
+                  "pid": 6167,
+                  "parent_pid": 6084,
+                  "origin": "fork"
+                }
+              ],
+              "dex_load": true,
+              "child_wait_seconds": 0.17082641692832112,
+              "trigger": "external after RPC quiescence",
+              "java_agent_retained_in_parent": true
+            },
+            "passed": true
+          }
+        },
+        "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26689",
+          "boot_id": "d68db2b2-1493-4927-b799-853559bc784a",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": true
+      }
+    },
+    {
+      "key": "shell-1-v8-15",
+      "exit": 0,
+      "passed": true,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 6207,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": {
+              "child_exit": 23,
+              "events": [
+                {
+                  "pid": 6288,
+                  "parent_pid": 6207,
+                  "origin": "fork"
+                }
+              ],
+              "dex_load": true,
+              "child_wait_seconds": 0.1658902089111507,
+              "trigger": "external after RPC quiescence",
+              "java_agent_retained_in_parent": true
+            },
+            "passed": true
+          }
+        },
+        "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26689",
+          "boot_id": "d68db2b2-1493-4927-b799-853559bc784a",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": true
+      }
+    },
+    {
+      "key": "shell-1-v8-16",
+      "exit": 0,
+      "passed": true,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 6330,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": {
+              "child_exit": 23,
+              "events": [
+                {
+                  "pid": 6411,
+                  "parent_pid": 6330,
+                  "origin": "fork"
+                }
+              ],
+              "dex_load": true,
+              "child_wait_seconds": 0.16624383395537734,
+              "trigger": "external after RPC quiescence",
+              "java_agent_retained_in_parent": true
+            },
+            "passed": true
+          }
+        },
+        "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26689",
+          "boot_id": "d68db2b2-1493-4927-b799-853559bc784a",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": true
+      }
+    },
+    {
+      "key": "shell-1-v8-17",
+      "exit": 0,
+      "passed": true,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 6450,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": {
+              "child_exit": 23,
+              "events": [
+                {
+                  "pid": 6531,
+                  "parent_pid": 6450,
+                  "origin": "fork"
+                }
+              ],
+              "dex_load": true,
+              "child_wait_seconds": 0.1695122909732163,
+              "trigger": "external after RPC quiescence",
+              "java_agent_retained_in_parent": true
+            },
+            "passed": true
+          }
+        },
+        "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26689",
+          "boot_id": "d68db2b2-1493-4927-b799-853559bc784a",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": true
+      }
+    },
+    {
+      "key": "shell-1-v8-18",
+      "exit": 0,
+      "passed": true,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 6572,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": {
+              "child_exit": 23,
+              "events": [
+                {
+                  "pid": 6654,
+                  "parent_pid": 6572,
+                  "origin": "fork"
+                }
+              ],
+              "dex_load": true,
+              "child_wait_seconds": 0.17388770799152553,
+              "trigger": "external after RPC quiescence",
+              "java_agent_retained_in_parent": true
+            },
+            "passed": true
+          }
+        },
+        "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26689",
+          "boot_id": "d68db2b2-1493-4927-b799-853559bc784a",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": true
+      }
+    },
+    {
+      "key": "shell-1-v8-19",
+      "exit": 0,
+      "passed": true,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 6694,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": {
+              "child_exit": 23,
+              "events": [
+                {
+                  "pid": 6776,
+                  "parent_pid": 6694,
+                  "origin": "fork"
+                }
+              ],
+              "dex_load": true,
+              "child_wait_seconds": 0.17262637498788536,
+              "trigger": "external after RPC quiescence",
+              "java_agent_retained_in_parent": true
+            },
+            "passed": true
+          }
+        },
+        "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26689",
+          "boot_id": "d68db2b2-1493-4927-b799-853559bc784a",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": true
+      }
+    }
+  ],
+  "passed": true,
+  "overlapping_rpc": false
+}

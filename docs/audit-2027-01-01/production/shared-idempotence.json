@@ -1,0 +1,13 @@
+{
+  "before": "/mnt/shared/MuMu12Shared 32 199976316 501 20 777\n/mnt/shared/global_shared 33 199976323 501 20 777\n/mnt/shared/private_shared 34 248554045 501 20 777",
+  "helper_sha256": "32b1aa0ab2306fa883ef3eeacec0a666baa42de351d0f1b9a031c70820add9d2  /system/etc/ksu-emulator/mumu-shared-mounts",
+  "runs": [
+    "",
+    "",
+    ""
+  ],
+  "after": "/mnt/shared/MuMu12Shared 32 199976316 501 20 777\n/mnt/shared/global_shared 33 199976323 501 20 777\n/mnt/shared/private_shared 34 248554045 501 20 777",
+  "ready": "1",
+  "enforcing": "1",
+  "passed": true
+}

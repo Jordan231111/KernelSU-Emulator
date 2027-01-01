@@ -1,0 +1,16 @@
+{
+  "before_config": {
+    "/data/local/tmp/re.zyg.fri/config.json": "a758f0791313b284d4e230a4d5f162fb002bbb9c0e814277ddc24b07ace36cb2",
+    "/data/local/tmp/re.zyg.fri/libgadget.config.so": "3682d70b05ac872a3bff55a31ee297cafb79e32d1de21ef07c695e80317e9faf"
+  },
+  "before_loader": "eb4fd26f0de9956a315e1f4820720a4a51449bdcd997df66130f2c2adce2f10b  /data/adb/modules/zygiskfrida/zygisk/arm64-v8a.so\n675083ef67fab4ccf023f2ccba1603c2d1452e08f2c7e9aa83812afe71829551  /data/adb/modules/zygisksu/lib64/libzygisk.so",
+  "archive_sha256": "d3980083e6b60be2f6f974e676a7230d048b4814dd19c2b1bc4c1296f63de45d",
+  "install": "- Module size: 40.23 MB\n- Installing to /data/adb/modules_update/zygiskfrida\n- Extracting module files\n- Running module installer\n- Device is system-as-root\n*************\n ZygiskFrida \n by lico-n \n*************\n**************************\n Powered by KernelSU-Next \n**************************\n- ZygiskFrida flavor: zygisk\n- Device platform: arm64\n- Extracting verify.sh\n- Extracting module files\n- Verified module.prop\n- Verified uninstall.sh\n- Using busybox: /data/adb/ksu/bin/busybox\n- Extracting 32-bit libraries\n- Verified lib/armeabi-v7a.so\n- Extracting 64-bit libraries\n- Verified lib/arm64-v8a.so\n- Extracting bundled frida gadget\n- Verified gadget/libgadget-arm64.so.xz\n- Verified gadget/libgadget-arm.so.xz\n- Verified config.json.example\n- Done\n- Module installed successfully!",
+  "after_config": {
+    "/data/local/tmp/re.zyg.fri/config.json": "a758f0791313b284d4e230a4d5f162fb002bbb9c0e814277ddc24b07ace36cb2",
+    "/data/local/tmp/re.zyg.fri/libgadget.config.so": "3682d70b05ac872a3bff55a31ee297cafb79e32d1de21ef07c695e80317e9faf"
+  },
+  "gadget_sha256": "6992833a9b30a6832146ac49e74b7e7229d7e28524f7bcc05df3d677274b0592",
+  "labels": "-rw-r--r-- 1 root root u:object_r:system_file:s0  40130680 2027-01-01 07:44 /data/local/tmp/re.zyg.fri/libgadget.so",
+  "passed": true
+}

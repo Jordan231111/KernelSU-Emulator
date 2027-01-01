@@ -1,0 +1,7 @@
+{
+  "boot_id": "14b38ae4-4eca-4355-a6f1-622b6a9734c0",
+  "hashes": "52a519155d1c3f4480f2c344421e8cd9e1227cad63ed7757274e9a1863ca7c27  /system/etc/ksu-emulator/kernelsu.ko\nc52e4f7c1bbe9ca573db347a2081929a9e5a560d3f7b7ad3b367a3534834269b  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko",
+  "root_control": "get_info rc=0 errno=0 uid=0\nget_info_legacy rc=0 errno=0 uid=0\ncheck_safemode rc=0 errno=0 uid=0",
+  "inherited_control": "get_info rc=0 errno=0 uid=19999\nget_info_legacy rc=0 errno=0 uid=19999\ncheck_safemode rc=0 errno=0 uid=19999\ngrant_root rc=-1 errno=1 uid=19999\nnew_fd=denied",
+  "overlay": "uid=19999 before=123:262164 inherited=2067:262164 reopened=2067:262164 consistent=0\nuid=19999 before=123:262165 inherited=2067:262165 reopened=2067:262165 consistent=0"
+}

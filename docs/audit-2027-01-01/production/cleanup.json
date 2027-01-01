@@ -1,0 +1,247 @@
+{
+  "scope": "Delete only the three audit labs; preserve original instances 0 and 1",
+  "deleted_instances": [
+    {
+      "index": 4,
+      "name": "KernelSU Frida Archero 2027-01-01",
+      "bundle": "mumu_4_20261231_220903.gmad",
+      "removed": true
+    },
+    {
+      "index": 3,
+      "name": "KernelSU Stock Comparison 2026-12-31",
+      "bundle": "mumu_3_20261231_124206.gmad",
+      "removed": true
+    },
+    {
+      "index": 2,
+      "name": "KernelSU Audit 2026-12-31",
+      "bundle": "mumu_2_20261231_121050.gmad",
+      "removed": true
+    }
+  ],
+  "originals_before": {
+    "0": {
+      "settings": {
+        "setting/vm.json": "23f8019b1aa56cc9057001595e1f825da78a2ca8e5930af2caace4ed4b73556a"
+      },
+      "disks": {
+        "system.qcow2": {
+          "size": 1893466112,
+          "mtime_ns": 1798720973542054702
+        },
+        "data.qcow2": {
+          "size": 134496649216,
+          "mtime_ns": 1798720973547779165
+        }
+      },
+      "unchanged": true
+    },
+    "1": {
+      "settings": {
+        "setting/vm.json": "bb0c91188a9e0eae3bde82fc6822336c324e86b55cefd7fcfe373dbf716c926e"
+      },
+      "disks": {
+        "system.qcow2": {
+          "size": 1882849280,
+          "mtime_ns": 1798720758364876526
+        },
+        "data.qcow2": {
+          "size": 33488371712,
+          "mtime_ns": 1798720758373394198
+        }
+      },
+      "unchanged": true
+    }
+  },
+  "remaining_instances": [
+    {
+      "index": 0,
+      "state": "stopped"
+    },
+    {
+      "index": 1,
+      "state": "stopped"
+    }
+  ],
+  "quit_request_exit": 1,
+  "terminated_remaining_helpers": [],
+  "mumu_processes_remaining": [],
+  "originals_after": {
+    "0": {
+      "settings": {
+        "setting/vm.json": "23f8019b1aa56cc9057001595e1f825da78a2ca8e5930af2caace4ed4b73556a"
+      },
+      "disks": {
+        "system.qcow2": {
+          "size": 1893466112,
+          "mtime_ns": 1798720973542054702
+        },
+        "data.qcow2": {
+          "size": 134496649216,
+          "mtime_ns": 1798720973547779165
+        }
+      },
+      "unchanged": true
+    },
+    "1": {
+      "settings": {
+        "setting/vm.json": "bb0c91188a9e0eae3bde82fc6822336c324e86b55cefd7fcfe373dbf716c926e"
+      },
+      "disks": {
+        "system.qcow2": {
+          "size": 1882849280,
+          "mtime_ns": 1798720758364876526
+        },
+        "data.qcow2": {
+          "size": 33488371712,
+          "mtime_ns": 1798720758373394198
+        }
+      },
+      "unchanged": true
+    }
+  },
+  "completed_utc": "2027-01-01T13:36:51Z",
+  "filesystem_cleanup": "completed",
+  "filesystem_removed": [
+    {
+      "path": "/opt/homebrew/lib/python3.11/site-packages/frida_tools/join.py.before-mumu-845af8f1cd3e",
+      "kind": "file",
+      "sha256": "845af8f1cd3ea6a4d5106e306ec2f443bafbcf4cb2bb751f9020d44e682b8493",
+      "bytes": 2908
+    },
+    {
+      "path": "~/Tools/RE/android/medusa/.venv/lib/python3.11/site-packages/frida_tools/join.py.before-mumu-845af8f1cd3e",
+      "kind": "file",
+      "sha256": "845af8f1cd3ea6a4d5106e306ec2f443bafbcf4cb2bb751f9020d44e682b8493",
+      "bytes": 2908
+    },
+    {
+      "path": "~/Tools/RE/venvs/frida-il2cpp-bridge-0.14.0/lib/python3.14/site-packages/frida_tools/join.py.before-mumu-845af8f1cd3e",
+      "kind": "file",
+      "sha256": "845af8f1cd3ea6a4d5106e306ec2f443bafbcf4cb2bb751f9020d44e682b8493",
+      "bytes": 2908
+    },
+    {
+      "path": "~/.nvm/versions/node/v26.15.1/lib/node_modules/rms-runtime-mobile-security/rms.js.before-mumu",
+      "kind": "file",
+      "sha256": "441504519427a8d51fad12db35f598c48a3e03eebaf47e10f37dfe8621608918",
+      "bytes": 47240
+    },
+    {
+      "path": "~/.nvm/versions/node/v26.15.1/lib/node_modules/rms-runtime-mobile-security/agent/RMS_core.js.before-mumu",
+      "kind": "file",
+      "sha256": "abfa06824748b3c0e825a2dfe30f54c4d87b73b3fb5f34204f63dff546926ce9",
+      "bytes": 27319
+    },
+    {
+      "path": "~/.nvm/versions/node/v26.15.1/lib/node_modules/rms-runtime-mobile-security/agent/compiled_RMS_core.js.before-mumu",
+      "kind": "file",
+      "sha256": "d6f033990e19f8c8114da064227057f011e51b264629c456fde98eb5157a5403",
+      "bytes": 649389
+    },
+    {
+      "path": "~/Library/Application Support/com.netease.mumu.nemux-global/shared/install_apk/probe.apk",
+      "kind": "file",
+      "sha256": "26950207930fde191ade022ac6a6c7978d42060ab11277f421d803fa2e6ddf0d",
+      "bytes": 20940
+    },
+    {
+      "path": "/var/folders/q3/90v4kfq97wsbtvpnsr02k23c0000gn/T/uf-build.ehQbCH",
+      "kind": "directory"
+    },
+    {
+      "path": "<workspace>/out/installations",
+      "kind": "directory"
+    },
+    {
+      "path": "<workspace>/out/enhancements",
+      "kind": "directory"
+    },
+    {
+      "path": "<workspace>/out/vendor-cleanup",
+      "kind": "directory"
+    },
+    {
+      "path": "<workspace>/out/audit",
+      "kind": "directory"
+    },
+    {
+      "path": "<workspace>/out/guest-tests",
+      "kind": "directory"
+    },
+    {
+      "path": "<workspace>/out/selinux-hiding-qualification.json",
+      "kind": "file",
+      "sha256": "ff86708b1dddf2e9ae2d3f1274c819777e94d97e336072c7f3d3a96ae12f19f7",
+      "bytes": 10833
+    },
+    {
+      "path": "<workspace>/out/susfs/module",
+      "kind": "directory"
+    },
+    {
+      "path": "<workspace>/out/releases/KernelSU-Emulator-2026-12-31-mumu-pro-1.9.2-arm64.zip",
+      "kind": "file",
+      "sha256": "e817748faf3cfc88a4132c5a137f72d9091f785fd8d523cdfc7b7af003235ad4",
+      "bytes": 358050591
+    },
+    {
+      "path": "<workspace>/out/releases/KernelSU-Emulator-2026-12-31-mumu-pro-1.9.2-arm64.zip.sha256",
+      "kind": "file",
+      "sha256": "db0e1bca7eb90e8e9434c6c5c27e7e17e09144693eb99752b958081056ec8262",
+      "bytes": 120
+    },
+    {
+      "path": "<workspace>/out/releases/KernelSU-Emulator-2027-01-01-mumu-pro-1.9.2-arm64.zip",
+      "kind": "file",
+      "sha256": "1eaa97e4813cdf81978b62446b23fbee3b107563bce7a7884a1bbab77f08dd19",
+      "bytes": 358818748
+    },
+    {
+      "path": "<workspace>/out/releases/KernelSU-Emulator-2027-01-01-mumu-pro-1.9.2-arm64.zip.sha256",
+      "kind": "file",
+      "sha256": "4540a047d98342e2bdeb8361d26e9e2a9a9615c26ae0f44dd11ed200ca22f446",
+      "bytes": 120
+    },
+    {
+      "path": "<workspace>/src/ksu_emulator/__pycache__",
+      "kind": "directory"
+    },
+    {
+      "path": "<workspace>/scripts/__pycache__",
+      "kind": "directory"
+    },
+    {
+      "path": "<workspace>/tests/guest/__pycache__",
+      "kind": "directory"
+    },
+    {
+      "path": "<workspace>/tests/__pycache__",
+      "kind": "directory"
+    },
+    {
+      "path": "<workspace>/__pycache__",
+      "kind": "directory"
+    },
+    {
+      "path": "<workspace>/.ruff_cache",
+      "kind": "directory"
+    },
+    {
+      "path": "<workspace>/.work",
+      "kind": "directory"
+    }
+  ],
+  "empty_task_visualization_directory_removed": true,
+  "docker_audit_policy_image_removed": "sha256:be0f0469baaf8de57a53b401a864af75390a77abe364f32a901d0292ba76229b",
+  "retained": [
+    "original instances 0 and 1",
+    "current core and SUSFS bundles, sources and final release",
+    "maintained regression source and required production health helpers",
+    "dated audit evidence",
+    "installed working tools and current build toolchain",
+    "original Archero project, supplied bundles and unrelated user work"
+  ],
+  "originals_rechecked_after_cleanup": true
+}

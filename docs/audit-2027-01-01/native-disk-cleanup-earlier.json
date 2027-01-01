@@ -1,0 +1,13 @@
+{
+  "instance": 2,
+  "base": "/data/local/tmp/ksu-native-trim-196d0c1c24",
+  "allocated_before": 1080033280,
+  "retained_sha256": "87f0cf37b9b5d4113832c89a3af2248fcb771ec2508a290a492a6b95faa134b2",
+  "artifacts": "ab0a2fa737a2183dc8b073105f6ed3b68bc374b79c81b68abeb2a9fc1ecefd22  /system/etc/ksu-emulator/kernelsu.ko\n466a28a4ce7ef543727443b6c2363f28ac52924819a42f564f2cd0dfecb7ad7b  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko",
+  "boot_id": "0764dd96-b3f7-4c3e-9283-85cc4115d9ca",
+  "allocated_after": 681050112,
+  "retained_after": "87f0cf37b9b5d4113832c89a3af2248fcb771ec2508a290a492a6b95faa134b2",
+  "native_ui_result": "Cleanup Successful: Space cleaned 0.37 GB; current occupied 0.63 GB",
+  "kernel_enforcing": "1",
+  "passed": true
+}

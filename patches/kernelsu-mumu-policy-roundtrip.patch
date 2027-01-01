@@ -1,0 +1,205 @@
+--- a/kernel/Kbuild
++++ b/kernel/Kbuild
+@@ -36,6 +36,7 @@
+ kernelsu-objs += selinux/selinux.o
+ kernelsu-objs += selinux/rules.o
+ kernelsu-objs += selinux/sepolicy.o
++kernelsu-objs += selinux/mumu_policy.o
+ 
+ kernelsu-objs += sulog/event.o
+ kernelsu-objs += sulog/fd.o
+--- a/kernel/core/init.c
++++ b/kernel/core/init.c
+@@ -103,9 +103,15 @@
+ module_param_named(bundled, ksu_bundled, bool, 0);
+ #endif
+ 
++#ifdef KSU_MUMU_VENDOR_GUARD
++extern int ksu_mumu_policy_init(void);
++extern void ksu_mumu_policy_exit(void);
++#endif
++
+ int __init kernelsu_init(void)
+ {
+ #ifdef KSU_MUMU_VENDOR_GUARD
++	int policy_rc;
+ 	/* Rechecked against vaddress.ko DWARF on 2026-12-31. A matching
+ 	 * vermagic cannot detect a moved task/credential/namespace field. */
+ 	BUILD_BUG_ON(offsetof(struct task_struct, real_cred) != 0x678);
+@@ -147,6 +153,15 @@
+         return -ENOSYS;
+     }
+ 
++#ifdef KSU_MUMU_VENDOR_GUARD
++	policy_rc = ksu_mumu_policy_init();
++	if (policy_rc) {
++		put_cred(ksu_cred);
++		ksu_cred = NULL;
++		return policy_rc;
++	}
++#endif
++
+ 	ksu_init_symbol_resolver();
+ 	ksu_module_blacklist_init();
+ 	ksu_feature_init();
+@@ -222,6 +237,9 @@
+ 
+ void __exit kernelsu_exit(void)
+ {
++#ifdef KSU_MUMU_VENDOR_GUARD
++	ksu_mumu_policy_exit();
++#endif
+ 	// Phase 1: Stop all hooks first to prevent new callbacks
+ 	ksu_syscall_hook_manager_exit();
+ 
+--- /dev/null
++++ b/kernel/selinux/mumu_policy.c
+@@ -0,0 +1,148 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* Preserve Android's real netlink-route restriction across policy round trips.
++ * MuMu Image a19bc7d8...: security_load_policycaps reads policydb+4 and writes
++ * selinux_state+0xa. The vendor policydb_write omits that field from the binary
++ * header. Generic libsepol clients may also discard the Android-specific bit.
++ *
++ * This adapter preserves an already-active restriction in newly parsed policy
++ * objects and faithfully serializes the object's flag. It changes no allow
++ * rule, SID, enforcement status, syscall result or caller authorization.
++ */
++#include <linux/atomic.h>
++#include <linux/build_bug.h>
++#include <linux/errno.h>
++#include <linux/kprobes.h>
++#include <linux/printk.h>
++#include <linux/string.h>
++#include <linux/uaccess.h>
++#include <linux/version.h>
++#include "security.h"
++#include "ss/policydb.h"
++
++#ifdef KSU_MUMU_VENDOR_GUARD
++#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 19, 0) || LINUX_VERSION_CODE >= KERNEL_VERSION(4, 20, 0)
++#error "Re-measure policy parser/export ABI before porting this MuMu adapter"
++#endif
++
++struct mumu_policy_header {
++    __le32 magic, identifier_length;
++    char identifier[8];
++    __le32 version, config;
++};
++struct mumu_policy_read_call { struct policydb *database; };
++struct mumu_policy_write_call { void *buffer; };
++static atomic_t parsed_flags_restored = ATOMIC_INIT(0);
++static atomic_t exported_flags_restored = ATOMIC_INIT(0);
++
++static int mumu_policy_read_entry(struct kretprobe_instance *instance, struct pt_regs *regs)
++{
++    struct mumu_policy_read_call *call = (void *)instance->data;
++    /* Preserve the current platform setting, rather than treating seccomp or
++     * an application identity as evidence about this security control. */
++    if (!READ_ONCE(selinux_state.initialized) ||
++        !READ_ONCE(selinux_state.android_netlink_route) || !regs->regs[0])
++        return 1;
++    call->database = (void *)regs->regs[0];
++    return 0;
++}
++
++static int mumu_policy_read_return(struct kretprobe_instance *instance, struct pt_regs *regs)
++{
++    struct mumu_policy_read_call *call = (void *)instance->data;
++    if ((int)regs_return_value(regs) == 0 &&
++        !READ_ONCE(call->database->android_netlink_route)) {
++        /* policydb_read's successful output is a caller-owned, writable
++         * database; its first two integer fields are measured and asserted. */
++        WRITE_ONCE(call->database->android_netlink_route, 1);
++        atomic_inc(&parsed_flags_restored);
++    }
++    return 0;
++}
++
++static int mumu_policy_write_entry(struct kretprobe_instance *instance, struct pt_regs *regs)
++{
++    struct mumu_policy_write_call *call = (void *)instance->data;
++    struct policy_file file;
++    struct policydb *database = (void *)regs->regs[0];
++    int enabled;
++    if (!database || !regs->regs[1] ||
++        probe_kernel_read(&enabled, &database->android_netlink_route, sizeof(enabled)) ||
++        enabled != 1 ||
++        probe_kernel_read(&file, (void *)regs->regs[1], sizeof(file)) ||
++        !file.data || file.len < sizeof(struct mumu_policy_header))
++        return 1;
++    /* policydb_write advances file.data, so retain its original start. */
++    call->buffer = file.data;
++    return 0;
++}
++
++static int mumu_policy_write_return(struct kretprobe_instance *instance, struct pt_regs *regs)
++{
++    struct mumu_policy_write_call *call = (void *)instance->data;
++    struct mumu_policy_header header;
++    __le32 config;
++    if ((int)regs_return_value(regs) != 0)
++        return 0;
++    if (probe_kernel_read(&header, call->buffer, sizeof(header)) ||
++        le32_to_cpu(header.magic) != POLICYDB_MAGIC ||
++        le32_to_cpu(header.identifier_length) != sizeof(header.identifier) ||
++        memcmp(header.identifier, "SE Linux", sizeof(header.identifier)) ||
++        le32_to_cpu(header.version) < POLICYDB_VERSION_MIN ||
++        le32_to_cpu(header.version) > POLICYDB_VERSION_MAX) {
++        pr_err_ratelimited("KernelSU: MuMu policy export header mismatch; refusing export\n");
++        regs->regs[0] = (unsigned long)-EIO;
++        return 0;
++    }
++    if (le32_to_cpu(header.config) & POLICYDB_CONFIG_ANDROID_NETLINK_ROUTE)
++        return 0;
++    config = cpu_to_le32(le32_to_cpu(header.config) | POLICYDB_CONFIG_ANDROID_NETLINK_ROUTE);
++    if (probe_kernel_write((char *)call->buffer + offsetof(struct mumu_policy_header, config),
++                           &config, sizeof(config))) {
++        pr_err_ratelimited("KernelSU: MuMu policy export flag write failed; refusing export\n");
++        regs->regs[0] = (unsigned long)-EIO;
++    } else {
++        atomic_inc(&exported_flags_restored);
++    }
++    return 0;
++}
++
++static struct kretprobe policy_read = {
++    .kp.symbol_name = "policydb_read", .entry_handler = mumu_policy_read_entry,
++    .handler = mumu_policy_read_return, .data_size = sizeof(struct mumu_policy_read_call),
++    .maxactive = 64,
++};
++static struct kretprobe policy_write = {
++    .kp.symbol_name = "policydb_write", .entry_handler = mumu_policy_write_entry,
++    .handler = mumu_policy_write_return, .data_size = sizeof(struct mumu_policy_write_call),
++    .maxactive = 64,
++};
++
++int ksu_mumu_policy_init(void)
++{
++    int rc;
++    BUILD_BUG_ON(offsetof(struct policydb, android_netlink_route) != 4);
++    BUILD_BUG_ON(sizeof(((struct policydb *)0)->android_netlink_route) != 4);
++    BUILD_BUG_ON(offsetof(struct selinux_state, android_netlink_route) != 0xa);
++    BUILD_BUG_ON(offsetof(struct selinux_state, initialized) != 3);
++    BUILD_BUG_ON(sizeof(struct policy_file) != 16);
++    BUILD_BUG_ON(offsetof(struct policy_file, data) != 0);
++    BUILD_BUG_ON(offsetof(struct policy_file, len) != 8);
++    BUILD_BUG_ON(sizeof(struct mumu_policy_header) != 24);
++    BUILD_BUG_ON(offsetof(struct mumu_policy_header, config) != 20);
++    rc = register_kretprobe(&policy_read);
++    if (rc) return rc;
++    rc = register_kretprobe(&policy_write);
++    if (rc) { unregister_kretprobe(&policy_read); return rc; }
++    pr_info("KernelSU: MuMu policy round-trip protection installed\n");
++    return 0;
++}
++
++void ksu_mumu_policy_exit(void)
++{
++    unregister_kretprobe(&policy_write);
++    unregister_kretprobe(&policy_read);
++    pr_info("KernelSU: MuMu policy fixes parsed=%d exported=%d missed=%d/%d\n",
++            atomic_read(&parsed_flags_restored), atomic_read(&exported_flags_restored),
++            policy_read.nmissed, policy_write.nmissed);
++}
++#endif

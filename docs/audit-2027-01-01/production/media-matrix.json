@@ -1,0 +1,82 @@
+[
+  {
+    "codec": "c2.qti.avc.decoder",
+    "exit": 0,
+    "command": [
+      "/opt/homebrew/opt/python@3.11/bin/python3.11",
+      "tests/guest/qualify_media.py",
+      "--instance",
+      "3",
+      "--codec",
+      "c2.qti.avc.decoder",
+      "--encoder",
+      "libx264",
+      "--repeats",
+      "2"
+    ]
+  },
+  {
+    "codec": "OMX.qcom.video.decoder.avc",
+    "exit": 0,
+    "command": [
+      "/opt/homebrew/opt/python@3.11/bin/python3.11",
+      "tests/guest/qualify_media.py",
+      "--instance",
+      "3",
+      "--codec",
+      "OMX.qcom.video.decoder.avc",
+      "--encoder",
+      "libx264",
+      "--repeats",
+      "2"
+    ]
+  },
+  {
+    "codec": "c2.qti.hevc.decoder",
+    "exit": 0,
+    "command": [
+      "/opt/homebrew/opt/python@3.11/bin/python3.11",
+      "tests/guest/qualify_media.py",
+      "--instance",
+      "3",
+      "--codec",
+      "c2.qti.hevc.decoder",
+      "--encoder",
+      "libx265",
+      "--repeats",
+      "2"
+    ]
+  },
+  {
+    "codec": "OMX.qcom.video.decoder.hevc",
+    "exit": 0,
+    "command": [
+      "/opt/homebrew/opt/python@3.11/bin/python3.11",
+      "tests/guest/qualify_media.py",
+      "--instance",
+      "3",
+      "--codec",
+      "OMX.qcom.video.decoder.hevc",
+      "--encoder",
+      "libx265",
+      "--repeats",
+      "2"
+    ]
+  },
+  {
+    "codec": "c2.android.hevc.decoder",
+    "exit": 0,
+    "command": [
+      "/opt/homebrew/opt/python@3.11/bin/python3.11",
+      "tests/guest/qualify_media.py",
+      "--instance",
+      "3",
+      "--codec",
+      "c2.android.hevc.decoder",
+      "--encoder",
+      "libx265",
+      "--repeats",
+      "2"
+    ]
+  }
+]

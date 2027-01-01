@@ -4,30 +4,46 @@
   "base_profile": "mumu-pro-1.9.2-arm64",
   "status": "verified",
   "module_id": "mumu_susfs",
-  "module_version": "1.2.3",
-  "module_version_code": 10203,
+  "module_version": "1.4.0",
+  "module_version_code": 10400,
   "susfs_version": "v2.4.0",
-  "source_commit": "761b93083afd846858257221453bf306465042a3",
+  "source_commit": "be2580f29a1cefe9b15f2e53e964a6bd9bc0491e",
   "source": {
-    "url": "https://codeload.github.com/inforcqb/susfs4ksu-for-lkm/tar.gz/761b93083afd846858257221453bf306465042a3",
-    "sha256": "c96e0407a3b91d2e74c031d96ffbd3f23e75c8df50f5c7d5075bb2fe2ae4fe98"
+    "url": "https://codeload.github.com/inforcqb/susfs4ksu-for-lkm/tar.gz/be2580f29a1cefe9b15f2e53e964a6bd9bc0491e",
+    "sha256": "a53e50babacc1e3bf1bc5d9ff15a0973be06912bb9558eaeb98675b4f18f5f3e"
   },
   "patches": [
-    "patches/susfs-lkm-mumu.patch"
+    "patches/susfs-main-mumu.patch"
   ],
   "normalize_line_endings": [
     "kernel/sus_path.c",
-    "kernel/susfs_create_vfs.c"
+    "kernel/susfs_create_data.c",
+    "kernel/susfs_create_data.h",
+    "kernel/susfs_create_gate.c",
+    "kernel/susfs_create_policy.c",
+    "kernel/susfs_create_policy.h",
+    "kernel/susfs_create_vfs.c",
+    "kernel/susfs_create_vfs.h"
   ],
   "kernel_symbols": "profiles/mumu-pro-1.9.2-arm64/kernel-symbols.txt",
   "repository": "inforcqb/susfs4ksu-for-lkm",
   "source_ref": "main",
-  "userspace_source_commit": "14b577368caf43c84577918f5d8ba6cae56c8d63",
+  "userspace_source_commit": "78ad42654cbae06a12a7b2991def2a29108388cd",
   "userspace_source": {
-    "url": "https://codeload.github.com/sidex15/susfs4ksu-binaries/tar.gz/14b577368caf43c84577918f5d8ba6cae56c8d63",
-    "sha256": "6cf2747da49efca2160f7876e9169fbf50231c3edfbedb52e184e25309b63d54"
+    "url": "https://codeload.github.com/sidex15/susfs4ksu-binaries/tar.gz/78ad42654cbae06a12a7b2991def2a29108388cd",
+    "sha256": "507caa816359a4cfc0648f0f72007762a5c4db267cceeb90b683082e6246a9ee"
   },
-  "userspace_sha256": "d587ea8f6669800f99c412ebded1f6a4308fb3708d3963de96169017b394502e",
+  "userspace_sha256": "ce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd",
   "canonical_port_commit": "784ac9e6fd49bb02499b5b60c57ccc9d0c680204",
-  "canonical_port_branch": "gki-android12-5.10"
+  "canonical_port_branch": "gki-android12-5.10",
+  "validation": {
+    "date": "2027-01-01",
+    "evidence": "docs/audit-2027-01-01/evidence.json",
+    "scope": "Maintained main plus measured 4.19 backports; isolated-lab behavior qualification; limitations recorded in AUDIT-2027-01-01.md",
+    "tested_module_sha256": "8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8"
+  },
+  "engine_version": "2.3.0-mumu4.19",
+  "engine_basis": "Maintained main (2.3 behavior) with selected v2.4 correctness backports; susfs_version is the control protocol, not implementation parity.",
+  "canonical_observed_commit": "f04b9e96ff82dad507406146abe8435c5fc9d11b",
+  "canonical_reference_note": "canonical_port_commit records the semantic port reference, not the latest canonical kernel; observed canonical head is separately assessed and is not a replacement LKM"
 }

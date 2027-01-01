@@ -51,10 +51,14 @@ def main():
     ])
     shutil.copyfile(module / "kernelsu.ko", "/out/kernelsu.ko")
     run(["aarch64-linux-gnu-strip", "--strip-debug", "/out/kernelsu.ko"])
-    run(["aarch64-linux-gnu-gcc-9", "-static", "-O2", "-Wall", "-Wextra", "-Werror",
+    host_c = ["aarch64-linux-gnu-gcc-9", "-static", "-O2", "-fstack-protector-strong",
+              "-D_FORTIFY_SOURCE=2", "-Wall", "-Wextra", "-Werror"]
+    run(host_c + [
          "/src/native/ksu_probe.c", "-o", "/out/ksu-probe"])
-    run(["aarch64-linux-gnu-gcc-9", "-static", "-O2", "-Wall", "-Wextra", "-Werror",
+    run(host_c + [
          "/src/native/mumu_disk_cleanup.c", "-o", "/out/mumu-disk-cleanupd"])
+    run(host_c + [
+         "/src/native/mumu_shared_mounts.c", "-o", "/out/mumu-shared-mounts"])
     run(["clang", "--target=aarch64-linux-gnu", "-O2", "-Wall", "-Wextra", "-Werror",
          "-nostdlib", "-static-pie", "-ffreestanding", "-fno-stack-protector", "-fuse-ld=lld", "-Wl,-e,_start",
          "/src/native/mumu_cleanup_client.c", "-o", "/out/mumu-disk-cleanup"])

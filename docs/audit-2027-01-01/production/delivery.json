@@ -1,0 +1,28 @@
+{
+  "core_clean_build": true,
+  "susfs_clean_build": true,
+  "core_runtime_files_match_tested_bundle": true,
+  "susfs_archive_payload_files_match_tested_bundle": true,
+  "core_manifest_sha256": "b5e2894fc22598e9a28218d5a844faf2adb07061c73b44735480b5026d67ba88",
+  "susfs_manifest_sha256": "ff36db575f62cdbef363e8ac52b6ec13a4abae76b1dfd0f39a3c2072477ff4a6",
+  "kernel_module_sha256": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5",
+  "susfs_module_sha256": "8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8",
+  "host_tests": 99,
+  "host_result": "passed",
+  "host_log_sha256": "2c4751bcc0733e64a190b52dfb7c4b1ded178b60bd0ef842f2b02a37e01cb3f3",
+  "abi": {
+    "core": {
+      "architecture": "aarch64",
+      "undefined_symbols": 215,
+      "record": "core-abi.json"
+    },
+    "susfs": {
+      "architecture": "aarch64",
+      "undefined_symbols": 160,
+      "record": "susfs-abi.json"
+    }
+  },
+  "release_archive": "KernelSU-Emulator-2027-01-01-mumu-pro-1.9.2-arm64.zip",
+  "archive_checksum": "Adjacent .zip.sha256 and internal SHA256SUMS.txt; archive verification is recorded in out/releases/release-verification.json",
+  "scope": "Artifact identity is checked here; runtime behavior is separately recorded in the indexed guest reports."
+}

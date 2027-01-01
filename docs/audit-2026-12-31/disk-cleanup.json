@@ -1,0 +1,101 @@
+{
+  "instance": 2,
+  "expected": {
+    "api": "system UID with no capabilities may submit the exact trim request",
+    "ordinary_app": "legacy helper and maintenance socket both return ENOENT",
+    "other_system": "legacy path remains absent outside the MuMu API process",
+    "invalid_command": "rejected without shell execution",
+    "disconnect": "service survives a caller closing its connection",
+    "data": "retained file checksum unchanged; discarded allocation reclaimed"
+  },
+  "cases": {
+    "api": {
+      "exit": 0,
+      "stdout": "uid=1000 capabilities=0 context=u:r:system_app:s0\nMuMu Disk Cleanup: trimmed bytes=133914046464\n",
+      "stderr": ""
+    },
+    "other-system": {
+      "exit": 9,
+      "stdout": "uid=1000 capabilities=0 context=u:r:system_app:s0\nexec_errno=2\n",
+      "stderr": ""
+    },
+    "app": {
+      "exit": 9,
+      "stdout": "",
+      "stderr": ""
+    },
+    "app-socket": {
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "invalid": {
+      "exit": 1,
+      "stdout": "uid=1000 capabilities=0 context=u:r:system_app:s0\n",
+      "stderr": "MuMu Disk Cleanup failed: errno=22\n"
+    },
+    "trailing": {
+      "exit": 0,
+      "stdout": "uid=1000 capabilities=0 context=u:r:system_app:s0\nMuMu Disk Cleanup: trimmed bytes=0\n",
+      "stderr": ""
+    },
+    "disconnect": {
+      "exit": 0,
+      "stdout": "uid=1000 capabilities=0 context=u:r:system_app:s0\nconnect=0 errno=0\n",
+      "stderr": ""
+    },
+    "after-disconnect": {
+      "exit": 0,
+      "stdout": "uid=1000 capabilities=0 context=u:r:system_app:s0\nMuMu Disk Cleanup: trimmed bytes=0\n",
+      "stderr": ""
+    }
+  },
+  "allocation": {
+    "before_trim": 913309696,
+    "after_trim": 591396864
+  },
+  "retained_checksum_matches": true,
+  "installation": {
+    "serial": "127.0.0.1:26690",
+    "adb_uid": "2000",
+    "privileged_reads": true,
+    "kernel_release": "4.19.195-android-arm64-gedae1315d023",
+    "kernel_version": "#1 SMP PREEMPT Thu Sep 10 15:06:08 CST 2026",
+    "architecture": "aarch64",
+    "android_version": "12",
+    "selinux": "Enforcing",
+    "boot_completed": "1",
+    "installer_ready": "1",
+    "reported_uname_release": "4.19.195-android-arm64-gedae1315d023",
+    "config_gz_sha256": "27fd6094b7f096ed9b08934f2962ea819b3e179c3035f60b05a00b5c44cee3d7",
+    "config": {
+      "CONFIG_MODULES": "y",
+      "CONFIG_MODVERSIONS": "n",
+      "CONFIG_MODULE_SIG_FORCE": "n",
+      "CONFIG_KPROBES": "y",
+      "CONFIG_KALLSYMS": "y",
+      "CONFIG_RANDOMIZE_BASE": "n",
+      "CONFIG_SECURITY_WRITABLE_HOOKS": "y"
+    },
+    "vendor_module_sha256": "b72640447fe408b65fe63e5bca4058a927ff828aa68ce1c42f537077748ad0cd",
+    "kernel_modules": "vaddress 24576 23 - Live 0x0000000000000000 (O)",
+    "kernel_module_listed": false,
+    "kernel_api": {
+      "version": 33808,
+      "flags": 5,
+      "uapi": 7,
+      "uid": 0
+    },
+    "profile": "mumu-pro-1.9.2-arm64",
+    "target_matches_profile": true,
+    "persistent_install_ready": true,
+    "privileged_verification_required": false,
+    "disk_cleanup_service": "running",
+    "disk_cleanup_ready": true,
+    "shared_folders_required": true,
+    "shared_folders_ready": true,
+    "root_test": "uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0\nKernel Version: 33808",
+    "disk_cleanup_process": "u:r:mumu_disk_cleanup:s0\nUid:\t1000\t1000\t1000\t1000\nCapPrm:\t0000000000200000\nCapEff:\t0000000000200000\nCapBnd:\t0000000000200000\nNoNewPrivs:\t1\nSeccomp:\t2"
+  },
+  "passed": true
+}

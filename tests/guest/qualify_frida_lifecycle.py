@@ -7,6 +7,7 @@ import time
 from pathlib import Path
 
 import frida
+from frida_context import context
 import frida_tools
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
@@ -54,6 +55,8 @@ def main():
     """
     output = ROOT / "out/audit" / ("frida-hot-unload-" + args.package + ".json")
     result = {"package": args.package, "pid": pid, "deoptimization": args.deopt, "cycles": [], "errors": []}
+    result["context"] = context(adb)
+
     try:
         for cycle in range(args.cycles):
             session = bounded(device.attach, pid)

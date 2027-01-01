@@ -1,0 +1,18 @@
+{
+  "without_frida": {
+    "magic": "0xf97cff8c",
+    "identifier": "SE Linux",
+    "version": 30,
+    "config": "0x1",
+    "config_offset": 20,
+    "header_hex": "8cff7cf9080000005345204c696e75781e00000001000000"
+  },
+  "with_frida_server": {
+    "magic": "0xf97cff8c",
+    "identifier": "SE Linux",
+    "version": 30,
+    "config": "0x1",
+    "config_offset": 20,
+    "header_hex": "8cff7cf9080000005345204c696e75781e00000001000000"
+  }
+}

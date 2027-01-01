@@ -1,0 +1,6 @@
+{
+  "labels": "-rwxrwxrwx 1 root root u:object_r:proc:s0  0 2027-01-01 03:47 /proc/susfs_kstat\n-rwxrwxrwx 1 root root u:object_r:proc:s0  0 2027-01-01 03:47 /proc/susfs_path",
+  "raw_shell": "",
+  "root_client": "v2.4.0",
+  "note": "Control-node relabeling safely declines when BTF is unavailable; supported client commands run through authorized root"
+}

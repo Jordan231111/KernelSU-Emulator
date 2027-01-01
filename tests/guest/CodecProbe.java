@@ -1,5 +1,7 @@
 import android.graphics.SurfaceTexture;
 import android.media.MediaCodec;
+import android.media.MediaCodecInfo;
+import android.media.MediaCodecList;
 import android.media.MediaExtractor;
 import android.media.MediaFormat;
 import android.opengl.EGL14;
@@ -17,10 +19,28 @@ import java.nio.ByteBuffer;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
 import org.json.JSONObject;
+import org.json.JSONArray;
 
 /** Exercises the real codec service, graphic-buffer import and texture delivery. */
 public final class CodecProbe {
     public static void main(String[] args) throws Exception {
+        if (args.length == 1 && args[0].equals("--list")) {
+            JSONArray records = new JSONArray();
+            for (MediaCodecInfo info : new MediaCodecList(MediaCodecList.ALL_CODECS).getCodecInfos()) {
+                JSONObject row = new JSONObject();
+                row.put("name", info.getName());
+                row.put("encoder", info.isEncoder());
+                row.put("types", new JSONArray(java.util.Arrays.asList(info.getSupportedTypes())));
+                if (android.os.Build.VERSION.SDK_INT >= 29) {
+                    row.put("vendor_declared", info.isVendor());
+                    row.put("hardware_accelerated_declared", info.isHardwareAccelerated());
+                    row.put("software_only_declared", info.isSoftwareOnly());
+                }
+                records.put(row);
+            }
+            System.out.println("CODEC_LIST=" + records.toString());
+            return;
+        }
         JSONObject result = new JSONObject();
         MediaExtractor extractor = new MediaExtractor();
         MediaCodec codec = null;

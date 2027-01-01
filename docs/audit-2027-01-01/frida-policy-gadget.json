@@ -1,0 +1,62 @@
+{
+  "server_running": "",
+  "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+  "policy_before": "9f99d5f1780fbbb9e94c247c794220a42157a211cc36aa4266650b90a424d489",
+  "gadget": {
+    "pid": 6848,
+    "arch": "arm64"
+  },
+  "policy_after": "9f99d5f1780fbbb9e94c247c794220a42157a211cc36aa4266650b90a424d489",
+  "app": {
+    "root": "not requested",
+    "uid": 10055,
+    "elapsedMs": 2283761,
+    "uiTicks": 7,
+    "sensorRegistered": true,
+    "sensorEvents": 17,
+    "sensorTimestampNs": 2283655776127,
+    "dns": "172.66.147.243",
+    "https": "HTTP 200",
+    "touches": 0,
+    "nativeKeyboardText": "",
+    "audio": "muted playback",
+    "audioFrames": 26453,
+    "control": {
+      "uid": 10055,
+      "freshFd": false,
+      "retainedFd": false,
+      "infoRc": -1,
+      "infoErrno": 9,
+      "version": 0,
+      "uapi": 0,
+      "seccomp": 2,
+      "noNewPrivs": 0,
+      "freshAttempted": false,
+      "seccompProbeSignal": 31,
+      "netlinkErrnos": [
+        13,
+        0,
+        0
+      ]
+    },
+    "glFrames": 385,
+    "glRenderer": "Adreno (TM) 640",
+    "glError": 0,
+    "vsyncFrames": 365,
+    "protectedRead": "java.io.FileNotFoundException: /data/local/tmp/ksu-selinux-canary: open failed: ENOENT (No such file or directory)",
+    "cleanupIsolation": {
+      "/system/bin/su": 2,
+      "/system/xbin/su": 2,
+      "/system/etc/ksu-emulator": 2,
+      "/system/etc/ksu-emulator/mumu-disk-cleanup": 2,
+      "/data/adb": 2,
+      "/dev/socket/mumu_disk_cleanup": 2,
+      "socket": "java.io.IOException: No such file or directory"
+    },
+    "selinuxStatusError": "java.io.FileNotFoundException: /sys/fs/selinux/status: open failed: EACCES (Permission denied)"
+  },
+  "enforcing": "1",
+  "passed": true,
+  "config_restored": true,
+  "artifacts": "ab0a2fa737a2183dc8b073105f6ed3b68bc374b79c81b68abeb2a9fc1ecefd22  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34801c2be6e2bafd96a0fbc821e394934af8089f40d71035c9e76cab99c5334  /data/local/tmp/re.zyg.fri/libgadget.so"
+}

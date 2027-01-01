@@ -1,0 +1,48 @@
+# Fixed-tag, one-shot 9p mounting; no root grant for the vendor app.
+type mumu_shared_setup domain
+type mumu_shared_fs fs_type
+type mumu_shared_file file_type
+type mumu_private_shared_file file_type
+allow init mumu_shared_setup process transition
+allow ksu mumu_shared_setup process transition
+allow mumu_shared_setup system_file file { entrypoint read open getattr execute map }
+allow mumu_shared_setup rootfs dir search
+allow mumu_shared_setup tmpfs dir { search read open getattr }
+allow mumu_shared_setup mumu_shared_mount_dir dir { search read open getattr create write add_name setattr mounton }
+type_transition mumu_shared_setup mumu_shared_mount_dir dir mumu_shared_mount_dir
+allow mumu_shared_setup proc dir { search read open getattr }
+allow mumu_shared_setup mumu_shared_setup file { read open getattr }
+allow mumu_shared_setup mumu_shared_setup dir search
+allow mumu_shared_setup mumu_shared_setup lnk_file read
+allow mumu_shared_setup mumu_shared_setup capability { sys_admin chown fowner dac_override setpcap setgid }
+allow mumu_shared_setup mumu_shared_setup process { getcap setcap }
+allow mumu_shared_setup unlabeled filesystem relabelfrom
+allow mumu_shared_setup mumu_shared_fs filesystem { mount relabelto relabelfrom getattr }
+# This filesystem type is created here, after loading the persisted policy.
+allow vold mumu_shared_fs filesystem unmount
+allow mumu_shared_setup mumu_shared_file dir { search read open getattr }
+allow mumu_shared_setup mumu_private_shared_file dir { search read open getattr }
+allow mumu_shared_file mumu_shared_fs filesystem associate
+allow mumu_private_shared_file mumu_shared_fs filesystem associate
+allow mumu_shared_setup init fd use
+allow mumu_shared_setup ksu fd use
+allow mumu_shared_setup system_data_file file { write append getattr }
+allow mumu_shared_setup ksu_file file { write append getattr }
+allow mumu_shared_setup adb_data_file file { write append getattr }
+allow mumu_shared_setup null_device chr_file { read write open getattr ioctl }
+allow { init system_app system_server platform_app installd vold media_rw shell } { mumu_shared_file mumu_private_shared_file } dir { search read open getattr }
+allow { system_app system_server platform_app installd vold media_rw shell } { mumu_shared_file mumu_private_shared_file } file { read open getattr map }
+allow { init toolbox } { mumu_shared_file mumu_private_shared_file } dir { search read open getattr write add_name remove_name }
+allow { init toolbox } { mumu_shared_file mumu_private_shared_file } file { create read open getattr write append setattr unlink rename }
+# Icon/shortcut export by MuMu's system-UID API, restricted to its private share.
+allow system_app mumu_private_shared_file dir { create write add_name remove_name rmdir }
+allow system_app mumu_private_shared_file file { create write append setattr unlink rename }
+allow toolbox mumu_shared_mount_dir dir { search read open getattr }
+allow toolbox init fifo_file { write getattr }
+# MuMu's UID-1000 PackageManager client uses libselinux to check the receiving
+# system_server's read permission. The access-query file is read/write, but the
+# security class permits only compute_av, never setenforce or load_policy.
+allow system_app selinuxfs dir { search read open getattr }
+allow system_app selinuxfs file { read write open getattr }
+allow system_app kernel security compute_av
+allow system_app system_app netlink_selinux_socket { create bind read getattr getopt setopt }

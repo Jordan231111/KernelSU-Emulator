@@ -1,4 +1,5 @@
 import os
+import json
 import shutil
 import subprocess
 import tempfile
@@ -36,6 +37,7 @@ class BootHealthTests(unittest.TestCase):
         mumu = Mock()
         adb = mumu.connect.return_value
         profile, spec = specification()
+        spec = {**spec, "status": "verified"}
         archive_hash = "a" * 64
         manifest = {"profile": profile, "specification": spec, "archive": "susfs.zip",
                     "archive_sha256": archive_hash, "files": {}}
@@ -49,8 +51,72 @@ class BootHealthTests(unittest.TestCase):
                 install_susfs(mumu, 0, ROOT)
         mumu.stop.assert_called_once_with(0)
         mumu.start.assert_called_once_with(0)
-        self.assertEqual(adb.su.call_count, 2)
-        self.assertTrue(adb.su.call_args.args[0].startswith("rm -f "))
+        self.assertTrue(any("module install " in call.args[0] for call in adb.su.call_args_list))
+        self.assertFalse(any("/disable" in call.args[0] and "rm " in call.args[0]
+                             for call in adb.su.call_args_list))
+
+    def test_susfs_update_preserves_disabled_marker_without_claiming_runtime_success(self):
+        mumu = Mock()
+        adb = mumu.connect.return_value
+        profile, spec = specification()
+        spec = {**spec, "status": "verified"}
+        digest = "a" * 64
+        manifest = {"profile": profile, "specification": spec, "archive": "susfs.zip",
+                    "archive_sha256": digest, "files": {}}
+        adb.shell.side_effect = ["0", "", "passed", digest, "", "0"]
+        adb.su.side_effect = lambda command, **kwargs: "disabled" if (
+            command.startswith("if [ -f ") or command.startswith("test -f ")) else ""
+        with patch("src.ksu_emulator.susfs.validate_susfs", return_value=manifest), \
+             patch("src.ksu_emulator.install.verify", return_value={"persistent_install_ready": True}), \
+             patch("src.ksu_emulator.susfs.verify_susfs") as verify_engine, patch("builtins.print"):
+            result = install_susfs(mumu, 0, ROOT)
+        self.assertTrue(result["installed"])
+        self.assertFalse(result["enabled"])
+        self.assertFalse(result["behavior_tested"])
+        self.assertTrue(any("touch /data/adb/modules_update/" in call.args[0] for call in adb.su.call_args_list))
+        self.assertFalse(any("rm -f /data/adb/modules/" in call.args[0] for call in adb.su.call_args_list))
+        verify_engine.assert_not_called()
+
+    def test_susfs_reinstall_consumes_disabled_preference_after_full_removal(self):
+        mumu = Mock()
+        adb = mumu.connect.return_value
+        profile, spec = specification()
+        spec = {**spec, "status": "verified"}
+        digest = "a" * 64
+        manifest = {"profile": profile, "specification": spec, "archive": "susfs.zip",
+                    "archive_sha256": digest, "files": {}}
+        adb.shell.side_effect = ["0", "", "passed", digest, "", "0"]
+        def read(command, **kwargs):
+            if command.startswith("cat /data/adb/ksu/.mumu-restoration"):
+                return json.dumps({"schema": 1, "profile": profile["id"], "susfs_disabled": True})
+            if command.startswith("test -f "):
+                return "disabled"
+            return ""
+        adb.su.side_effect = read
+        with patch("src.ksu_emulator.susfs.validate_susfs", return_value=manifest), \
+             patch("src.ksu_emulator.install.verify", return_value={"persistent_install_ready": True}), \
+             patch("src.ksu_emulator.susfs.verify_susfs") as verify_engine, patch("builtins.print"):
+            result = install_susfs(mumu, 3, ROOT)
+        self.assertFalse(result["enabled"])
+        self.assertFalse(result["behavior_tested"])
+        verify_engine.assert_not_called()
+        self.assertTrue(any(call.args[0] == "rm /data/adb/ksu/.mumu-restoration.json" for call in adb.su.call_args_list))
+
+    def test_present_module_enablement_takes_priority_over_old_removal_receipt(self):
+        mumu = Mock()
+        adb = mumu.connect.return_value
+        profile, spec = specification()
+        spec = {**spec, "status": "verified"}
+        digest = "b" * 64
+        manifest = {"profile": profile, "specification": spec, "archive": "susfs.zip",
+                    "archive_sha256": digest, "files": {}}
+        adb.shell.side_effect = ["0", "", "passed", digest, ""]
+        adb.su.side_effect = lambda command, **kwargs: "present" if command.startswith("if [ -d ") else ""
+        with patch("src.ksu_emulator.susfs.validate_susfs", return_value=manifest), \
+             patch("src.ksu_emulator.install.verify", return_value={"persistent_install_ready": True}), \
+             patch("src.ksu_emulator.susfs.verify_susfs", return_value={"verified": True}), patch("builtins.print"):
+            self.assertTrue(install_susfs(mumu, 3, ROOT)["verified"])
+        self.assertFalse(any(".mumu-restoration.json" in call.args[0] or "touch " in call.args[0] for call in adb.su.call_args_list))
 
     def test_boot_completed_does_not_bypass_service_stability(self):
         booting = {"verified": False, "fallback": None}

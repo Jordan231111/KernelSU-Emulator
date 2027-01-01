@@ -10,7 +10,7 @@ import zipfile
 from pathlib import Path
 
 from .bundle import finish_bundle, recipe_files, recipe_hashes
-from .common import PROFILE_ID, ROOT, Error, load_profile, save_json, sha256
+from .common import PROFILE_ID, ROOT, Error, load_profile, run, save_json, sha256
 from .profiles import build_settings, status
 
 
@@ -48,6 +48,19 @@ def extract_source(archive: Path, destination: Path) -> None:
             shutil.move(str(child), destination / child.name)
 
 
+def prepare_toolchain() -> dict:
+    """Build once, then run by immutable image ID and record installed packages."""
+    tag = "ksu-emulator-toolchain:22.04"
+    result = subprocess.run(["docker", "build", "-t", tag, "-f", str(ROOT / "scripts/Dockerfile"),
+                             str(ROOT / "scripts")], check=False)
+    if result.returncode:
+        raise Error("Toolchain container build failed")
+    image_id = run(["docker", "image", "inspect", tag, "--format", "{{.Id}}"]).stdout.decode().strip()
+    packages = run(["docker", "run", "--rm", image_id, "dpkg-query", "-W"], timeout=60).stdout.decode()
+    return {"image_id": image_id, "dockerfile_sha256": sha256(ROOT / "scripts/Dockerfile"),
+            "packages": dict(line.split("\t", 1) for line in packages.splitlines() if "\t" in line)}
+
+
 def build(output: Path | None = None, profile_id: str = PROFILE_ID) -> dict:
     profile = load_profile(profile_id)
     inputs = recipe_hashes(profile)
@@ -71,15 +84,13 @@ def build(output: Path | None = None, profile_id: str = PROFILE_ID) -> dict:
         save_json(work / "build-plan.json", {"build": build_settings(profile),
                   "ksu_version": profile["ksu_version"], "ksu_tag": profile["ksu_tag"]})
         print("Building Linux toolchain container...", flush=True)
-        result = subprocess.run(["docker", "build", "-t", "ksu-emulator-toolchain:22.04", "-f", str(ROOT / "scripts/Dockerfile"), str(ROOT / "scripts")], check=False)
-        if result.returncode:
-            raise Error("Toolchain container build failed")
+        environment = prepare_toolchain()
         print("Building the MuMu-specific KernelSU module...", flush=True)
         # Keep build/output files owned by the caller on Linux bind mounts.
         user_args = ["--user", f"{os.getuid()}:{os.getgid()}"] if hasattr(os, "getuid") else []
         result = subprocess.run([
             "docker", "run", "--rm", *user_args, "-v", f"{ROOT}:/src:ro", "-v", f"{work}:/build",
-            "-v", f"{output}:/out", "ksu-emulator-toolchain:22.04",
+            "-v", f"{output}:/out", environment["image_id"],
             "bash", "/src/scripts/build-in-container.sh", "/build/build-plan.json",
         ], check=False)
         if result.returncode:
@@ -99,6 +110,6 @@ def build(output: Path | None = None, profile_id: str = PROFILE_ID) -> dict:
         archive.add(ROOT / "ksu.py", arcname="ksu.py")
         for path in sorted((ROOT / "src").rglob("*.py")):
             archive.add(path, arcname=path.relative_to(ROOT))
-    manifest = finish_bundle(output, profile)
+    manifest = finish_bundle(output, profile, environment)
     print(f"Verified artifact bundle: {output}", flush=True)
     return manifest

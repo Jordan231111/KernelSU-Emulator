@@ -1,0 +1,180 @@
+--- a/gum/gumcodestore-priv.h
++++ b/gum/gumcodestore-priv.h
+@@ -227,6 +227,7 @@
+   guint slow_size;
+   guint capacity;
+   GumCalloutEntry * last_callout;
++  gpointer syscall_sites;
+ 
+   GumExecBlockFlags flags;
+   gint recycle_count;
+--- a/gum/gumexecblock.c
++++ b/gum/gumexecblock.c
+@@ -134,6 +134,7 @@
+   block->next = store->block_list;
+   store->block_list = block;
+ 
++  block->syscall_sites = NULL;
+   block->store = store;
+   block->code_slab = code_slab;
+   block->slow_slab = slow_slab;
+@@ -300,6 +301,7 @@
+       entry->data_destroy (entry->data);
+   }
+   block->last_callout = NULL;
++  block->syscall_sites = NULL;
+ }
+ 
+ void
+--- a/gum/backend-arm64/gumstalker-arm64.c
++++ b/gum/backend-arm64/gumstalker-arm64.c
+@@ -473,6 +473,18 @@
+ static void gum_exec_ctx_request_departure (GumExecCtx * ctx);
+ static void gum_exec_ctx_hold_imminent_departure (GumThreadId thread_id,
+     GumCpuContext * cpu_context, gpointer user_data);
++#ifdef HAVE_LINUX
++/* Each site is in its block's literal pool and dies with that code store. */
++typedef struct _GumSyscallSite GumSyscallSite;
++struct _GumSyscallSite
++{
++  GumSyscallSite * next;
++  gconstpointer svc;
++  GumAddress restart_entry;
++};
++static gboolean gum_exec_ctx_restart_pending_syscall (GumExecCtx * ctx,
++    GumCpuContext * cpu_context);
++#endif
+ static gboolean gum_is_next_to_system_call (const guint32 * pc);
+ static gboolean gum_is_system_call (guint32 insn);
+ G_GNUC_INTERNAL GumGlueResult _gum_stalker_do_activate (GumStalker * self,
+@@ -755,6 +767,9 @@
+     arm64_reg ctx_reg);
+ static void gum_exec_block_write_departure_check (GumExecBlock * block,
+     GumExecCtxReplaceCurrentBlockFunc gate, GumGeneratorContext * gc);
++static void gum_exec_block_write_departure_check_at (GumExecBlock * block,
++    GumExecCtxReplaceCurrentBlockFunc gate, GumGeneratorContext * gc,
++    gconstpointer resume_at);
+ static void gum_exec_block_write_load_branch_target (GumExecBlock * block,
+     const GumBranchTarget * target, GumGeneratorContext * gc,
+     GumArm64Writer * cw);
+@@ -1723,6 +1738,11 @@
+ 
+   pc = gum_strip_code_pointer (GSIZE_TO_POINTER (cpu_context->pc));
+ 
++#ifdef HAVE_LINUX
++  if (gum_exec_ctx_restart_pending_syscall (ctx, cpu_context))
++    return;
++#endif
++
+   if (g_atomic_int_get (&ctx->state) != GUM_EXEC_CTX_UNFOLLOW_PENDING ||
+       !_gum_code_store_contains (ctx->store, pc) ||
+       gum_is_next_to_system_call (pc) ||
+@@ -1738,6 +1758,47 @@
+   else
+     _gum_code_store_renew_departure_hold (ctx->store);
+ }
++
++#ifdef HAVE_LINUX
++static gboolean
++gum_exec_ctx_restart_pending_syscall (GumExecCtx * ctx,
++                                      GumCpuContext * cpu_context)
++{
++  GumCodeStore * store = ctx->store;
++  GumExecBlock * block;
++  gconstpointer pc = gum_strip_code_pointer (
++      GSIZE_TO_POINTER (cpu_context->pc));
++  gboolean redirected = FALSE;
++
++  if (ctx->purpose != GUM_EXEC_CTX_FOR_FOLLOW ||
++      g_atomic_int_get (&ctx->state) != GUM_EXEC_CTX_UNFOLLOW_PENDING ||
++      ctx->pending_calls != 0 || !_gum_code_store_contains (store, pc) ||
++      !gum_spinlock_try_acquire (&store->code_lock))
++    return FALSE;
++
++  for (block = store->block_list; block != NULL; block = block->next)
++  {
++    GumSyscallSite * site;
++
++    for (site = block->syscall_sites; site != NULL; site = site->next)
++    {
++      if (pc == site->svc)
++      {
++        /* At this exact emitted SVC all application registers and SP have
++         * been restored. Re-enter the ordinary departure gate, which clears
++         * the thread's TLS and keeps its code alive until departure finishes.
++         * Resume the original SVC with the same kernel restart state. */
++        cpu_context->pc = gum_sign_code_address (site->restart_entry);
++        redirected = TRUE;
++        goto beach;
++      }
++    }
++  }
++beach:
++  gum_spinlock_release (&store->code_lock);
++  return redirected;
++}
++#endif
+ 
+ static gboolean
+ gum_is_next_to_system_call (const guint32 * pc)
+@@ -6935,6 +6996,17 @@
+   gconstpointer perform_clone_syscall = cw->code + 1;
+   gconstpointer perform_regular_syscall = cw->code + 2;
+   gconstpointer perform_next_instruction = cw->code + 3;
++  gconstpointer regular_svc = cw->code + 4;
++  gconstpointer restart_entry = cw->code + 5;
++  GumSyscallSite * site;
++  GumAddress site_address;
++
++  /* Runtime site metadata is not serialized in the persistent code cache. */
++  block->store->recorder.cacheable = FALSE;
++  site = gum_reserve_literal_pool_data (cw, sizeof (GumSyscallSite),
++      &site_address);
++  site->next = block->syscall_sites;
++  block->syscall_sites = site;
+ 
+   gum_arm64_relocator_skip_one (gc->relocator);
+ 
+@@ -6963,6 +7035,16 @@
+   gum_arm64_writer_put_label (cw, perform_regular_syscall);
+   gum_arm64_writer_put_mov_nzcv_reg (cw, ARM64_REG_X15);
+   gum_exec_ctx_write_restore_pair (gc->ctx, cw, ARM64_REG_X15, ARM64_REG_X17);
++  gum_arm64_writer_put_b_label (cw, regular_svc);
++  /* If Linux rewinds PC after the ptrace redirect, the preceding branch
++   * returns to this same departure check without re-executing the SVC. */
++  gum_arm64_writer_put_b_label (cw, restart_entry);
++  gum_arm64_writer_put_label (cw, restart_entry);
++  site->restart_entry = cw->pc;
++  gum_exec_block_write_departure_check_at (block, GUM_ENTRYGATE (jmp_imm),
++      gc, gc->instruction->start);
++  gum_arm64_writer_put_label (cw, regular_svc);
++  site->svc = GSIZE_TO_POINTER (cw->pc);
+   gum_arm64_writer_put_bytes (cw, insn->bytes, 4);
+ 
+   gum_arm64_writer_put_label (cw, perform_next_instruction);
+@@ -7414,6 +7496,16 @@
+                                       GumExecCtxReplaceCurrentBlockFunc gate,
+                                       GumGeneratorContext * gc)
+ {
++  gum_exec_block_write_departure_check_at (block, gate, gc,
++      gc->instruction->end);
++}
++
++static void
++gum_exec_block_write_departure_check_at (GumExecBlock * block,
++                                         GumExecCtxReplaceCurrentBlockFunc gate,
++                                         GumGeneratorContext * gc,
++                                         gconstpointer resume_at)
++{
+   GumArm64Writer * cw = gc->code_writer;
+   GumArm64Writer * cws = gc->slow_writer;
+   gconstpointer keep_following = cw->code + 1;
+@@ -7432,7 +7524,7 @@
+   gum_exec_ctx_write_restore_pair (gc->ctx, cw, ARM64_REG_X16, ARM64_REG_X17);
+ 
+   gum_exec_block_open_prolog (block, GUM_PROLOG_MINIMAL, gc, cws);
+-  next_instruction.absolute_address = gc->instruction->end;
++  next_instruction.absolute_address = (gpointer) resume_at;
+   next_instruction.reg = ARM64_REG_INVALID;
+   gum_exec_block_write_load_branch_target (block, &next_instruction, gc, cws);
+   gum_write_load_ctx_from_prolog_frame (cws, ARM64_REG_X0);

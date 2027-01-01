@@ -16,6 +16,7 @@ import uuid
 from pathlib import Path
 
 import frida
+from frida_context import context
 import frida_tools
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'src'))
@@ -28,20 +29,28 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--instance', required=True, type=int)
     parser.add_argument('--package', required=True)
-    parser.add_argument('--case', choices=('all', 'child_gating', 'native_child_gating'), default='all')
+    parser.add_argument('--case', choices=('all', 'javascript_worker', 'java_backtrace',
+                        'child_gating', 'native_child_gating', 'persistent_session_resume'), default='all')
     parser.add_argument('--runtime', choices=('qjs', 'v8'), default='qjs')
+    parser.add_argument('--output', type=Path, help='Unique report path for concurrent isolated labs')
+    parser.add_argument('--overlap-fork-rpc', action='store_true',
+                        help='Exercise the separately reported unsafe live-RPC/fork overlap')
     args = parser.parse_args()
     if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_.]+', args.package):
         parser.error('Invalid package')
     adb = MuMu().connect(args.instance)
     device = frida.get_device(adb.serial, timeout=5)
     pid = int(adb.shell('pidof ' + args.package).split()[0])
-    output = ROOT / 'out/audit' / ('frida-extra-' + args.package + '.json')
+    output = args.output or ROOT / 'out/audit' / ('frida-extra-' + args.package + '.json')
     report = {'package': args.package, 'pid': pid, 'client': frida.__version__, 'cases': {}}
     bridge = (Path(frida_tools.__file__).parent / 'bridges/java.js').read_text()
     report['bridge_sha256'] = hashlib.sha256(bridge.encode()).hexdigest()
     report['child_runtime'] = args.runtime
+    report['child_rpc_overlap'] = args.overlap_fork_rpc
+    report['suite_sha256'] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     report['build_hashes'] = adb.su('sha256sum /system/etc/ksu-emulator/kernelsu.ko /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko /data/local/tmp/uf-server')
+
+    report["context"] = context(adb)
 
     def case(name, expected, function):
         if args.case != 'all' and args.case != name:
@@ -97,20 +106,31 @@ def main():
 
     def child_gating():
         session = bounded(device.attach, pid)
+        detach_events = []
+        report['child_gating_detach'] = detach_events
+        session.on('detached', lambda reason, crash: detach_events.append({
+            'reason': reason, 'crash': None if crash is None else {
+                'summary': crash.summary, 'report': crash.report}}))
         script = bounded(session.create_script, bridge + '''
-          let path, Q;
-          rpc.exports={prepare(bytes){return new Promise((resolve,reject)=>bridge.perform(()=>{
+          let path, base, Q, task;
+          rpc.exports={prepare(bytes,suffix,quiescent){return new Promise((resolve,reject)=>bridge.perform(()=>{
             try {bridge.deoptimizeEverything();
               const cache=String(bridge.use('android.app.ActivityThread').currentApplication().getCacheDir());
               path=cache+'/ksu-frida-child.dex';const f=new File(path,'wb');
               f.write(new Uint8Array(bytes).buffer);f.close();
               bridge.openClassFile(path).load();Q=bridge.use('io.github.kernelsuemulator.frida.FridaChild');
-              Q.result.value=-100;Q.error.value='';Q.control.value='';
-              resolve(true);}catch(e){reject(e)}
+              task=Q.$new();
+              Q.result.value=-100;Q.error.value='';
+              base=cache+'/ksu-frida-fork-'+suffix;
+              Q.control.value=quiescent?base:'';
+              if(quiescent){const gate=new File(base+'.go','wb');gate.write('0');gate.close();}
+              resolve({base,quiescent});}catch(e){reject(e)}
           }));},run(){return new Promise((resolve,reject)=>bridge.perform(()=>{
-            try {bridge.use('java.lang.Thread').$new(Q.$new()).start();resolve(true)}catch(e){reject(e)}
+            try {bridge.use('java.lang.Thread').$new(task).start();resolve(true)}catch(e){reject(e)}
           }));},status(){return new Promise(resolve=>bridge.perform(()=>resolve({result:Q.result.value,error:String(Q.error.value)})));},cleanup(){
             const unlink=new NativeFunction(Process.getModuleByName('libc.so').getExportByName('unlink'),'int',['pointer']);
+            unlink(Memory.allocUtf8String(base+'.go'));
+            unlink(Memory.allocUtf8String(base+'.result'));
             return unlink(Memory.allocUtf8String(path));
           }};
         ''', runtime=args.runtime)
@@ -128,19 +148,77 @@ def main():
         device.on('child-added', on_child)
         try:
             bounded(script.load)
-            bounded(script.exports_sync.prepare, list((ROOT / 'out/guest-tests/frida-dex/classes.dex').read_bytes()))
-            bounded(session.enable_child_gating)
-            bounded(script.exports_sync.run, timeout=10)
-            status = wait_for(lambda: (lambda s: s if s['result'] != -100 else None)(
-                bounded(script.exports_sync.status, timeout=5)), timeout=20)
+            control = bounded(script.exports_sync.prepare,
+                list((ROOT / 'out/guest-tests/frida-dex/classes.dex').read_bytes()), uuid.uuid4().hex,
+                not args.overlap_fork_rpc)
+            if args.overlap_fork_rpc:
+                bounded(session.enable_child_gating)
+                bounded(script.exports_sync.run, timeout=10)
+            else:
+                # Finish the Java RPC before enabling the fork hook. The Java
+                # worker waits on its own file, like an external UI trigger.
+                bounded(script.exports_sync.run, timeout=10)
+                bounded(session.enable_child_gating)
+                adb.su("printf 1 > " + shlex.quote(control['base'] + '.go'))
+            child_started = time.monotonic()
+            if not args.overlap_fork_rpc:
+                # Do not invoke JNI/RPC while Frida is suspending/recovering
+                # its agent threads. The independent Java worker signals exit.
+                child_result = wait_for(lambda: adb.su('cat ' + shlex.quote(control['base'] + '.result') +
+                                                      ' 2>/dev/null', check=False), timeout=60)
+                status = bounded(script.exports_sync.status, timeout=5)
+                assert child_result == '23', (child_result, status)
+            else:
+                status = wait_for(lambda: (lambda s: s if s['result'] != -100 else None)(
+                    bounded(script.exports_sync.status, timeout=5)), timeout=60)
             assert status['result'] == 23 and children and not resume_errors, (status, children, resume_errors)
-            return {'child_exit': status['result'], 'events': children, 'dex_load': True}
+            return {'child_exit': status['result'], 'events': children, 'dex_load': True,
+                    'child_wait_seconds': time.monotonic() - child_started,
+                    'trigger': 'overlapping RPC' if args.overlap_fork_rpc else 'external after RPC quiescence',
+                    'java_agent_retained_in_parent': True}
+        except Exception:
+            diagnostics = []
+            # Collect only children of this hash-checked diagnostic process.
+            child_pids = set()
+            for line in adb.su('ps -A -o PID,PPID,NAME', check=False).splitlines():
+                fields = line.split()
+                if len(fields) >= 2 and fields[0].isdigit() and fields[1] == str(pid):
+                    child_pids.add(int(fields[0]))
+            for child_pid in sorted(child_pids):
+                command = adb.su(f'cat /proc/{child_pid}/cmdline', check=False).replace('\0', ' ')
+                if args.package not in command:
+                    continue
+                row = {'pid': child_pid, 'command': command,
+                       'status': adb.su(f'cat /proc/{child_pid}/status', check=False),
+                       'wchan': adb.su(f'cat /proc/{child_pid}/wchan', check=False)}
+                try:
+                    row['backtrace'] = adb.shell(f"su -c 'debuggerd -b {child_pid}'", timeout=12, check=False)
+                except Exception as error:
+                    row['backtrace_error'] = str(error)
+                diagnostics.append(row)
+            report['child_gating_failure_diagnostics'] = diagnostics
+            if not diagnostics:
+                try:
+                    report['child_gating_parent_backtrace'] = adb.shell(
+                        f"su -c 'debuggerd -b {pid}'", timeout=12, check=False)
+                except Exception as error:
+                    report['child_gating_parent_backtrace_error'] = str(error)
+            raise
         finally:
-            bounded(session.disable_child_gating)
             device.off('child-added', on_child)
-            bounded(script.exports_sync.cleanup, timeout=5)
-            bounded(script.unload)
-            bounded(session.detach)
+            failed = sys.exc_info()[0] is not None
+            cleanup_errors = []
+            for action in (session.disable_child_gating, script.exports_sync.cleanup, script.unload, session.detach):
+                try:
+                    bounded(action, timeout=5)
+                except frida.InvalidOperationError:
+                    pass  # A crashed/exited owned target has no remaining agent to clean.
+                except Exception as error:
+                    cleanup_errors.append(str(error))
+            if cleanup_errors:
+                report['child_gating_cleanup_errors'] = cleanup_errors
+                if not failed:
+                    raise RuntimeError('Child gating cleanup: ' + '; '.join(cleanup_errors))
     case('child_gating', 'The app child is reported, resumed, and exits with its selected status', child_gating)
 
     def native_child_gating():

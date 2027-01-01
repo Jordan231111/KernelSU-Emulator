@@ -82,6 +82,8 @@ allow zygote mumu_runtime_config_dir dir { create setattr rmdir rename }
 allow zygote mumu_runtime_config_file file mounton
 allow zygote serialno_prop file { read open getattr map }
 allow vold unlabeled filesystem unmount
+# The fixed share parent is traversed by the volume daemon.
+allow vold mumu_shared_mount_dir dir search
 type_transition zygote mumu_app_log_dir dir mumu_app_log_dir
 type_transition zygote mumu_app_log_dir file mumu_app_log_file
 allow zygote tombstone_data_file dir search
@@ -230,7 +232,11 @@ allow init sysfs file { read open getattr }
 # MuMu enables devtmpfs; runtime uinput hotplug creates nodes in kdevtmpfs.
 allow kernel kernel capability mknod
 # MuMu's toolbar runs /system/bin/input (a shell wrapper around cmd input)
-# from its native bridge in init. Label only input and cmd as shell_exec so
+# from its native bridge in init. Label only input, cmd and am as shell_exec so
 # the existing init shell-execution permission applies; do not grant init
 # execute_no_trans across all system_file executables.
 allow init input_service service_manager find
+
+# Native shared-folder navigation invokes am start via the same trusted bridge.
+# Only service lookup is added; existing Binder and Android permission checks remain.
+allow init activity_service service_manager find

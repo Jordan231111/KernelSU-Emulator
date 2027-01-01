@@ -1,0 +1,42 @@
+{
+  "boot_id": "0e3546d1-9b9d-4597-b286-37e618178d8a",
+  "artifacts": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\n32b1aa0ab2306fa883ef3eeacec0a666baa42de351d0f1b9a031c70820add9d2  /system/etc/ksu-emulator/mumu-shared-mounts",
+  "native_install": {
+    "adb_port": 26720,
+    "bundle_path": "<mumu-library>/bundles/mumu_3_20261231_124206.gmad",
+    "callback": {
+      "errcode": 0,
+      "message": "OK",
+      "return": {
+        "packageName": "io.github.kernelsuemulator.probe"
+      }
+    },
+    "index": 3,
+    "name": "KernelSU Stock Comparison 2026-12-31",
+    "pid": 13009,
+    "state": "running",
+    "state_detail": {
+      "enableScreen": true
+    }
+  },
+  "icon": {
+    "bytes": 11560,
+    "sha256": "3c61dc5ca202b03c7230b69ba1e270720cbd989d50a52ab23d0d906e1e4293f5",
+    "width": 162,
+    "height": 162,
+    "all_chunk_crcs_valid": true,
+    "complete_pixels": true
+  },
+  "icon_metadata": "-rwxrwxrwx 1 system system u:object_r:mumu_private_shared_file:s0  11560 2027-01-01 08:12 /mnt/shared/private_shared/AppIcon/io.github.kernelsuemulator.probe.png",
+  "system_root_profile": "{\n  \"key\": \"android\",\n  \"uid\": 1000,\n  \"stored\": false,\n  \"allow_su\": false,\n  \"non_root\": {\n    \"use_default\": true,\n    \"umount_modules\": true\n  }\n}",
+  "enforcing": "1",
+  "shared": {
+    "transport": "authorized KSU root helper; raw ADB shell read was denied; native DocumentsUI listing/thumbnail is separate evidence",
+    "host_to_guest": true,
+    "guest_to_host": true,
+    "host_sha256": "ceea5df7062224c47de220f9396cff8e92438d2704668941fc051a29fe2ebeff",
+    "guest_sha256": "094f0bfe818fc6ae6fa59ea1b04bacc7b28d958f2eecce49a3326d79f06fd816",
+    "owned_canaries_removed": true
+  },
+  "passed": true
+}

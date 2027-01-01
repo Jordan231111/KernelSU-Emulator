@@ -15,7 +15,7 @@ import uuid
 import zipfile
 from pathlib import Path
 
-from .build import download, extract_source
+from .build import download, extract_source, prepare_toolchain
 from .bundle import verify_recipe
 from .common import PROFILE_ID, ROOT, Error, load_profile, run, save_json, sha256
 from .elf import module_info, verify_imports
@@ -110,12 +110,10 @@ def build_susfs(output: Path | None = None, profile_id: str = PROFILE_ID) -> dic
         extract_source(kernel, work / "kernel")
         extract_source(source, work / "susfs")
         save_json(work / "build-plan.json", {"build": build_settings(profile), "susfs": spec})
-        command = ["docker", "build", "-t", "ksu-emulator-toolchain:22.04", "-f", str(ROOT / "scripts/Dockerfile"), str(ROOT / "scripts")]
-        if subprocess.run(command, check=False).returncode:
-            raise Error("SUSFS build toolchain failed")
+        environment = prepare_toolchain()
         user = ["--user", f"{os.getuid()}:{os.getgid()}"] if hasattr(os, "getuid") else []
         command = ["docker", "run", "--rm", *user, "-v", f"{ROOT}:/src:ro", "-v", f"{work}:/build",
-                   "-v", f"{output}:/out", "ksu-emulator-toolchain:22.04", "bash",
+                   "-v", f"{output}:/out", environment["image_id"], "bash",
                    "/src/scripts/build-in-container.sh", "/build/build-plan.json"]
         if subprocess.run(command, check=False).returncode:
             raise Error("SUSFS compilation failed")
@@ -126,9 +124,9 @@ def build_susfs(output: Path | None = None, profile_id: str = PROFILE_ID) -> dic
     for name in ("susfs_guard_lkm.ko", "susfs-sc", "ksu_susfs"):
         shutil.copyfile(output / name, module / name)
     (module / "module.prop").write_text(
-        f"id={spec['module_id']}\nname=MuMu SUSFS\nversion={spec['module_version']} ({spec['susfs_version']})\n"
+        f"id={spec['module_id']}\nname=MuMu SUSFS\nversion={spec['module_version']} (control ABI {spec['susfs_version']})\n"
         f"versionCode={spec['module_version_code']}\nauthor=KernelSU-Emulator contributors\n"
-        "description=Version-locked SUSFS LKM port for MuMu Pro on Apple Silicon. Reboot required for removal.\n")
+        f"description=Independent engine {spec.get('engine_version', 'from pinned source')} at {spec['source_commit'][:8]}, with selected backports. MuMu ARM64 only; cold boot required for removal.\n")
     (module / "skip_mount").write_bytes(b"")
     for name, script_template in SCRIPT_TEMPLATES.items():
         (module / name).write_text(template(script_template, profile, spec), newline="\n")
@@ -154,7 +152,8 @@ def build_susfs(output: Path | None = None, profile_id: str = PROFILE_ID) -> dic
     manifest = {"schema": 1, "kind": "mumu-susfs", "profile": profile, "specification": spec,
                 "archive": archive.name, "archive_sha256": sha256(archive), "recipe": inputs,
                 "files": {name: sha256(module / name) for name in sorted(MODULE_FILES)},
-                "sources": {name: sha256(sources / name) for name in ("kernel.tar.gz", "susfs.tar.gz", "userspace.tar.gz", "recipe.tar.gz")}}
+                "sources": {name: sha256(sources / name) for name in ("kernel.tar.gz", "susfs.tar.gz", "userspace.tar.gz", "recipe.tar.gz")},
+                "build_environment": environment}
     save_json(output / "manifest.json", manifest)
     try:
         validate_susfs(output)
@@ -214,7 +213,7 @@ def validate_susfs(directory: Path) -> dict:
         recipes = recipe_files(profile, spec)
         if legacy:
             recipes += ("scripts/susfs-boot-completed.sh",)
-        verify_recipe(directory / "sources/recipe.tar.gz", value["recipe"], recipes)
+        verify_recipe(directory / "sources/recipe.tar.gz", value["recipe"], recipes, match_checkout=not legacy)
         return value
     except (KeyError, TypeError, OSError, ValueError, EOFError, tarfile.TarError, zipfile.BadZipFile) as exc:
         raise Error(f"Invalid SUSFS bundle: {exc}") from exc
@@ -274,6 +273,23 @@ def install_susfs(mumu: MuMu, index: int, bundle: Path, experimental: bool = Fal
     was_hardened = adb.shell("getprop sys.ksu_mumu_policy.enforcing_ready") == "1" and adb.su("cat /sys/fs/selinux/enforce") == "1"
     if adb.shell("getprop sys.ksu_mumu_policy.fallback") or adb.shell("getprop sys.ksu_mumu_policy.boot_health") == "failed":
         raise Error("Resolve the SELinux startup health failure before adding another kernel component")
+    module_paths = [f"/data/adb/{tree}/{spec['module_id']}" for tree in ("modules", "modules_update")]
+    # Updating a disabled module must not silently enable kernel hooks. Check
+    # both locations: Manager may have already staged an update for next boot.
+    was_disabled = adb.su("if " + " || ".join(f"[ -f {path}/disable ]" for path in module_paths) +
+                          "; then echo disabled; fi") == "disabled"
+    restored_preference = False
+    receipt = "/data/adb/ksu/.mumu-restoration.json"
+    module_present = adb.su("if " + " || ".join(f"[ -d {path} ]" for path in module_paths) +
+                            "; then echo present; fi") == "present"
+    if not module_present:
+        saved = adb.su("cat " + receipt, check=False)
+        if saved:
+            preference = json.loads(saved)
+            if not isinstance(preference, dict) or preference.get("schema") != 1 or preference.get("profile") != profile["id"] or not isinstance(preference.get("susfs_disabled"), bool):
+                raise Error("Unrecognized retained SUSFS preference; preserve and inspect " + receipt)
+            was_disabled |= preference["susfs_disabled"]
+            restored_preference = True
     stage = "/data/local/tmp/mumu-susfs-" + uuid.uuid4().hex + ".zip"
     try:
         archive = bundle / manifest["archive"]
@@ -293,14 +309,28 @@ def install_susfs(mumu: MuMu, index: int, bundle: Path, experimental: bool = Fal
             adb.shell("rm -f " + shlex.quote(stage), check=False)
         except (Error, OSError):
             pass
-    adb.su(f"rm -f /data/adb/modules/{spec['module_id']}/disable /data/adb/modules_update/{spec['module_id']}/disable")
+    if was_disabled:
+        adb.su("set -e; " + "; ".join(
+            f"if [ -d {path} ]; then touch {path}/disable; fi" for path in module_paths))
     mumu.stop(index)
     mumu.start(index)
     if was_hardened:
         from .hardening import wait_hardening
         if not wait_hardening(mumu, index, profile["id"])["verified"]:
             raise Error("SELinux service checks failed after SUSFS installation")
+    if was_disabled:
+        adb = mumu.connect(index)
+        if adb.su(f"test -f {module_paths[0]}/disable && echo disabled") != "disabled":
+            raise Error("SUSFS update did not preserve the disabled state")
+        if adb.shell("getprop sys.ksu_mumu.susfs_ready") == "1":
+            raise Error("SUSFS reported ready despite the preserved disabled state")
+        if restored_preference:
+            adb.su("rm " + receipt)
+        return {"instance": index, "installed": True, "enabled": False,
+                "behavior_tested": False, "note": "Updated while disabled; enable in Manager and cold-boot to use it"}
     result = verify_susfs(mumu, index, profile["id"])
     if not result["verified"]:
         raise Error("SUSFS startup did not complete. See /data/adb/ksu-emulator/susfs.log.")
+    if restored_preference:
+        mumu.connect(index).su("rm " + receipt)
     return result

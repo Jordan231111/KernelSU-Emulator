@@ -1,0 +1,60 @@
+{
+  "instance": 2,
+  "boot_id": "9963ba8f-9dff-4206-8471-eef7e6c2b35c",
+  "artifacts": "bbc10546213dc81ab33c579a4e8badda7769d01aa87e5a7706b950b304e34dfc  /system/etc/ksu-emulator/kernelsu.ko\n732b1c8a115336050dcd09217873f7a9d30686de13376762e84b9fe341edbc11  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko",
+  "app_report": {
+    "root": "not requested",
+    "uid": 10055,
+    "elapsedMs": 1789786,
+    "uiTicks": 472,
+    "sensorRegistered": true,
+    "sensorEvents": 1187,
+    "sensorTimestampNs": 1789632084418,
+    "dns": "172.66.147.243",
+    "https": "HTTP 200",
+    "touches": 0,
+    "nativeKeyboardText": "ksuaudit",
+    "audio": "muted playback",
+    "audioFrames": 1899008,
+    "control": {
+      "uid": 10055,
+      "freshFd": false,
+      "retainedFd": false,
+      "infoRc": -1,
+      "infoErrno": 9,
+      "version": 0,
+      "uapi": 0,
+      "seccomp": 2,
+      "noNewPrivs": 0,
+      "freshAttempted": false,
+      "seccompProbeSignal": 31,
+      "netlinkErrnos": [
+        13,
+        0,
+        0
+      ]
+    },
+    "protectedRead": "java.io.FileNotFoundException: /data/local/tmp/ksu-selinux-canary: open failed: EACCES (Permission denied)",
+    "cleanupIsolation": {
+      "/system/bin/su": 2,
+      "/system/xbin/su": 2,
+      "/system/etc/ksu-emulator": 2,
+      "/system/etc/ksu-emulator/mumu-disk-cleanup": 2,
+      "/data/adb": 2,
+      "/dev/socket/mumu_disk_cleanup": 2,
+      "socket": "java.io.IOException: No such file or directory"
+    },
+    "selinuxStatusError": "java.io.FileNotFoundException: /sys/fs/selinux/status: open failed: EACCES (Permission denied)"
+  },
+  "native_keyboard": true,
+  "native_home_back": true,
+  "native_recents_from_app_and_home": true,
+  "native_pointer": {
+    "tested": false,
+    "blocker": "CUA coordinate actions returned noWindowsAvailable (-10005); AX keyboard/toolbar actions worked"
+  },
+  "clear_all": {
+    "tested": false,
+    "blocker": "Android control was visible but not available through native AX; coordinate actions failed"
+  }
+}

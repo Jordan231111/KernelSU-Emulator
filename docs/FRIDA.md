@@ -1,5 +1,7 @@
 # Frida on MuMu
 
+The [January 1 qualification](FRIDA-PRODUCTION-2027-01-01.md) exercises the installed Frida ecosystem on the upgraded MuMu core/SUSFS in isolated labs, with Shell restrictions On and Off. Original instances 0 and 1 were inspected read-only and remain unchanged. The report distinguishes diagnostic-app results, actual Archero 8.5.1/Vector/module behavior, server and Gadget routes, companion tools and remaining limitations. Earlier reports remain historical.
+
 Use undetected-frida **17.32.3** for the client, server, Gadget and inject binaries,
 with **frida-tools 14.13.2**. The primary Python and isolated IL2CPP CLI environment
 use the same versions and host compatibility repairs. The local inventory is
@@ -21,19 +23,16 @@ To deploy or replace it from the matching ARM64 kit:
 
     adb devices -l
     adb -s "$RE_ANDROID_SERIAL" push "$HOME/Documents/temp/undetected-frida-17.32.3/undetected-frida-server-17.32.3-android-arm64" /data/local/tmp/uf-server.new
-    adb -s "$RE_ANDROID_SERIAL" shell "su -c 'pkill -x uf-server || true'"
-    adb -s "$RE_ANDROID_SERIAL" shell "su -c 'chmod 755 /data/local/tmp/uf-server.new && mv /data/local/tmp/uf-server.new /data/local/tmp/uf-server'"
+    adb -s "$RE_ANDROID_SERIAL" shell "su -c 'pkill -TERM -x uf-server || true; for delay in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do pidof uf-server >/dev/null || exit 0; sleep 1; done; echo Server-shutdown-timed-out >&2; exit 1'" &&
+    adb -s "$RE_ANDROID_SERIAL" shell "su -c 'chmod 755 /data/local/tmp/uf-server.new && mv /data/local/tmp/uf-server.new /data/local/tmp/uf-server'" &&
     adb -s "$RE_ANDROID_SERIAL" shell "su -c '/data/local/tmp/uf-server -D </dev/null >/dev/null 2>&1'"
     adb -s "$RE_ANDROID_SERIAL" shell "su -c 'ps -A -o USER,PID,NAME,ARGS | grep [u]f-server'"
 
 Run the server as root through the quoted `su -c` commands; remove `-D` and the
-output redirection when diagnosing startup errors. The ARM64 server includes
-matching 32-bit support. Use the ARM server on a 32-bit device and select
-inject/Gadget libraries for the target process ABI.
+output redirection when diagnosing startup errors. The kit also contains ARM binaries, but this measured MuMu guest supports only ARM64 execution. No ARM32-only native requirement was found in the installed apps. Those files do not establish ARM32 guest support.
 
 The device source is
-`~/Tools/RE/zygisk/undetected-frida-17.32.3`, with its ELF/library-discovery
-compatibility changes. Rebuild using
+`~/Tools/RE/zygisk/undetected-frida-17.32.3`, with its ELF/library-discovery, ARM64 Stalker syscall-restart, and fork session-ownership corrections. The local build and both runtime patches are also recorded under `patches/`; the source branch alone does not include uncommitted local repairs. Rebuild using
 `~/Tools/RE/zygisk/undetected-frida-17.32.3/compat/build-android.sh [arm|arm64]`.
 
 ### Zygisk Gadget fallback
@@ -55,8 +54,7 @@ All three child-gating fields are required even when disabled.
 [Gadget](https://frida.re/docs/gadget/) separately reads
 `/data/local/tmp/re.zyg.fri/libgadget.config.so`:
 `{"interaction":{"type":"listen","address":"127.0.0.1","port":27043,"on_load":"resume"},"runtime":"qjs"}`.
-For a 32-bit target on a 64-bit device, use `libgadget32.so` and
-`libgadget32.config.so`. `on_load: wait` blocks startup.
+The kit's `libgadget32.so` is not qualified on this ARM64-only guest. `on_load: wait` blocks startup until the Gadget is attached and resumed; its spawn identifier is `re.frida.Gadget`.
 Apply the two prepared JSON files and restart only the target:
 
     adb -s "$RE_ANDROID_SERIAL" shell -T "su -c 'cat > /data/local/tmp/re.zyg.fri/config.json'" < config.json
@@ -115,7 +113,7 @@ permissions. The tested configuration keeps SELinux enforcing and AVC spoofing O
 
 ## Reproducible corrections
 
-The maintained sources are pushed to these branches:
+These branches contain the upstream bases and previously published repairs; the current runtime additions are local and included as patches in this repository:
 
 - [Frida 17.32.3 build and compatibility scripts](https://github.com/Jordan231111/undetected-frida/tree/mumu-frida-17.32.3/compat).
 - [FRIDA-DEXDump compatibility fixes](https://github.com/Jordan231111/frida-dexdump/tree/frida-17-maintenance).
@@ -130,10 +128,10 @@ RE_FRIDA_PYTHON=/opt/homebrew/opt/python@3.11/bin/python3.11
 "$RE_FRIDA_PYTHON" "$HOME/Tools/RE/zygisk/undetected-frida-17.32.3/compat/fix-frida-tools.py"
 "$RE_FRIDA_PYTHON" scripts/fix-frida-java-bridge.py
 "$RE_FRIDA_PYTHON" scripts/fix-frida-file-watch.py
+"$RE_FRIDA_PYTHON" scripts/fix-frida-join.py
 ```
 
-For the existing IL2CPP CLI environment, set `RE_FRIDA_PYTHON` to
-`~/Tools/RE/venvs/frida-il2cpp-bridge-0.14.0/bin/python` instead.
+For the existing IL2CPP CLI environment, set `RE_FRIDA_PYTHON` to `~/Tools/RE/venvs/frida-il2cpp-bridge-0.14.0/bin/python` instead. The maintained Medusa environment now uses the same repaired 17.32.3/tools 14.13.2 stack; its Python is `~/Tools/RE/android/medusa/.venv/bin/python`. DEXDump has a separate launcher/environment and imports the qualified primary tools. Verify each selected interpreter; a PATH version check does not qualify all environments.
 The repair scripts check the tools version and qualified original
 source before editing. They preserve the other installed compatibility changes.
 These repair host tools; installing KernelSU alone does not apply them.
@@ -171,9 +169,9 @@ To reproduce in `~/.local/share/radare2/r2pm/git/r2frida`, apply the patch, run
 
 - Use a terminal or PTY for interactive, asynchronous CLI tracing.
 - Use `frida-trace` for native and Java function calls on this MuMu kernel.
-  `frida-strace` needs kernel facilities that this kernel does not expose.
-- Leave child gating disabled while a Java bridge is loaded. Native-only child
-  gating is a separate supported sequence. Ordinary app spawn/resume uses `-f`.
+  `frida-strace` remains unavailable: its BPF CO-RE/ring-buffer implementation needs runtime BTF and newer facilities absent from this 4.19 guest. The kernel does have BPF/syscall tracing support; saying it has no BPF would be incorrect.
+- `frida-discover` now completes on both the native fixture and Java renderer. The ARM64 correction handles traced restartable blocking syscalls through Stalker's normal departure path. Tests require clean unload while pipe/futex waits remain blocked, followed by correct syscall results and preserved registers/flags. Linux may interrupt a nonrestartable epoll wait across ptrace; callers must handle EINTR.
+- Controlled native child gating and the owned Java child-gating case passed with both Shell settings. This supersedes the historical blanket failure for that fixture, not a promise for arbitrary apps. Leave child gating off unless needed and qualify the target's fork/lifecycle behavior. Ordinary app spawn/resume uses `-f`.
 - Select an application thread for `frida-itrace`. A GumJS event-loop thread is
   unsuitable as the instruction-trace target.
 - An IL2CPP target must finish Unity initialization before metadata operations.
@@ -189,8 +187,7 @@ python3 tests/guest/qualify_frida.py --instance 0 --package io.github.kernelsuem
 python3 tests/guest/qualify_frida_helpers.py --instance 0
 ```
 
-For frame-based tracing, select a test application that continuously renders through
-EGL or Vulkan. The plain diagnostic Activity does not exercise that renderer path.
+The current owned diagnostic APK includes a JNI probe and a continuously rendering `GLSurfaceView`, so it exercises EGL and Java frame/lifecycle hooks. Unity uses its own native renderer; Archero qualification observes EGL plus actual Activity lifecycle callbacks instead of assuming every frame invokes Choreographer.
 
 ```sh
 python3 tests/guest/qualify_frida_cli.py --instance 0 --package "$RE_TARGET_APP" --seconds 20 --filesystem
@@ -206,7 +203,66 @@ and deoptimization state.
 ## Current API notes
 
 `BinaryMetadata.from_file()` reads a Frida binary's version and architectures without
-executing it. Sessions that use Gadget injection accept `gadget_path` on attach.
-On non-rooted Android, attach to an already running debuggable app is supported.
+executing it. The API exposes `gadget_path` for supported injection sessions, but that direct non-rooted-attach route was not exercised here. The separately qualified owned-APK `frida-apk`/wrap.sh route is not evidence for every direct Gadget injection mode.
 Use module-instance symbol lookups and `--pause` when a spawned process should stay
 suspended. The REPL and tracer load their bundled Java bridge automatically.
+
+## Companion commands and target selection
+
+Use the explicit current ADB device ID; MuMu can change its port at cold boot. These commands were exercised on owned diagnostics or the authorized lab game; replace placeholders with your intended target.
+
+```sh
+frida-dexdump -D "$RE_ANDROID_SERIAL" -N "$RE_TARGET_APP" -o dumps/dex
+objection -S "$RE_ANDROID_SERIAL" -n "$RE_TARGET_APP" run 'android hooking list activities'
+frida-il2cpp-bridge -D "$RE_ANDROID_SERIAL" -N "$RE_TARGET_APP" dump --out-dir dumps/il2cpp
+```
+
+DEXDump was validated by parsing its output with the Android SDK's `dexdump` and finding the owned app's expected classes. IL2CPP CLI dumps and `findManaged`, `describeManagedType`, and `traceManaged` were exercised against initialized Archero Unity 2022.3.62f2. `traceManaged` defaults to Unity's main thread; select a real attached IL2CPP thread explicitly when tracing another thread. A call made only on the agent thread is not evidence that a main-thread tracer failed.
+
+`frida-pm` manages JavaScript/NPM packages; it is not an Android APK installer. `r2frida-compile` uses `-h` for help. `frida-join` needs the constructor-order correction above with tools 14.13.2. The kit's old `anti-anti-frida.py` asset is not a qualified macOS maintenance command: it uses incompatible `sed -i` assumptions and ambiguous file-offset/address patching. Do not reapply it to the already prepared kit. The secondary `frida-il2cpp` checkout is a Windows/GameAssembly.dll reference and is not the maintained Android bridge workflow.
+
+The command-by-command matrix covers CLI attach/spawn, native/Java tracing, instruction tracing, file operations, watch/reload, portal join, discovery, injection, APK wrapping, DEXDump, IL2CPP, objection, r2frida, QBDI and the related Medusa/RMS launchers. It explicitly records unexecuted combinations; passing the five basic suites does not establish every companion feature.
+
+## Security state during instrumentation
+
+Frida server patches the live SELinux policy to support instrumentation. The current core preserves Android's real netlink-route restriction across policy export/reload; this fixes the initial audit's GETLINK regression. Server startup still adds instrumentation allow rules, so unchanged enforcement and seccomp do not imply unchanged confinement. Stopping the server does not remove those rules. A full MuMu stop/start restores the configured startup policy. Do not use `setenforce 0` as a compatibility fix.
+
+The final Gadget-only policy check retained its configured NeoZygisk/Vector startup policy hash and ordinary-app GETLINK denial. This includes the optional framework rules and is not a claim of identity with the base-only policy. The independently qualified Gadget route uses that configured baseline. After a server session, restore the startup policy with a full stop/start, then reconnect to the new ADB port:
+
+```sh
+python3 ksu.py stop --instance INDEX
+python3 ksu.py start --instance INDEX
+python3 ksu.py verify-hardening --instance INDEX
+```
+
+### Medusa and RMS repairs
+
+Medusa's maintained source now prioritizes an existing Frida device ID over interpreting MuMu's IP:port-shaped ADB ID as a server endpoint. `patches/medusa-mumu-device-selection.patch` records the change. Its Python environment was upgraded with its existing modified files compared and preserved, plus the current Java/itrace/file-watch/join corrections.
+
+RMS 1.5.25 now uses Frida Node 17.32.3 and a compiled agent with the same qualified Java bridge. Its prior `DeviceManager.getDevice` call was invalid, and delayed Java initialization/RPC results broke early-spawn inspection. The maintained repair is reproducible after installing the matching Node dependency:
+
+```sh
+RE_RMS_DIR="$(npm root -g)/rms-runtime-mobile-security"
+python3 scripts/prepare-rms-mumu.py "$RE_RMS_DIR"
+```
+
+Run the actual frontend workflows in isolated mutable copies, using the maintained source and interpreter, with the owned probe installed and matching server already running:
+
+```sh
+python3 tests/guest/qualify_frida_frontends.py --instance INDEX \
+  --medusa-directory "$HOME/Tools/RE/android/medusa" \
+  --medusa-python "$HOME/Tools/RE/android/medusa/.venv/bin/python" \
+  --rms-directory "$RE_RMS_DIR"
+```
+
+This covers Medusa's owned noninteractive recipe and RMS attach/spawn, class/method inspection, Java/native hooks, object messages and background/resume in both Shell modes. It does not claim every Medusa module, RMS custom script, iOS workflow or browser interaction has been tested. Existing Medusa scratchpad/untracked work and RMS's two configuration files/44 custom scripts were preserved.
+
+## Fork and tracing regression checks
+
+Use the current ARM64 kit checksums, not the `17.32.3` version string alone. Older builds with that same version lack the local fixes. `compat/build-android.sh arm64` rebuilds server, inject and Gadget together and updates the Zygisk ZIP and checksums. For a fresh `b8e55b3` tool-source checkout, use the two runtime patches and builder-integration patch described in [patches](../patches/README.md).
+
+The controlled child workflow starts an owned Java worker, completes its preparation RPC, enables gating, and triggers the worker externally. Parent Java RPC waits until the child has completed. The parent Java agent remains loaded. The alternative `native_child_gating` case unloads Java preparation before the fork and instruments the child with native RPC. Deliberate Java RPC/fork overlap is a separate stress case. The final PID-aware Java destructor correction passed both controlled and overlapping QJS/V8 cases; older V8 failures remain historical. The guard calls libc getpid because Process.id is cached. Inherited raw-fork children must exec before using Java. Keep ZygiskFrida's child gating disabled unless needed and separately qualified.
+
+`qualify_frida_stalker.py` and `qualify_frida_fork.py` record both runtime/setting combinations. Concurrent lab runs should pass `--output DIRECTORY` to the CLI suite and `--output FILE` to the extra suite. Fork cases choose unique paths automatically, so generated handlers and reports cannot overlap.
+
+RMS class enumeration also requires completion callbacks in both Android enumeration functions. `prepare-rms-mumu.py` recognizes the earlier reviewed repair and applies the guarded incremental correction before recompiling with the current Java bridge. Existing configuration and custom scripts are preserved.

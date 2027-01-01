@@ -1,0 +1,25 @@
+{
+  "instance": 3,
+  "version": "v2.4.0",
+  "variant": "NON-GKI",
+  "declared_features": [
+    "SUSFS_LKM_MODULES",
+    "CONFIG_KSU_SUSFS_SUS_PATH",
+    "CONFIG_KSU_SUSFS_SUS_MOUNT",
+    "CONFIG_KSU_SUSFS_SUS_KSTAT",
+    "CONFIG_KSU_SUSFS_SPOOF_UNAME",
+    "CONFIG_KSU_SUSFS_ENABLE_LOG",
+    "CONFIG_KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS",
+    "CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG",
+    "CONFIG_KSU_SUSFS_OPEN_REDIRECT",
+    "CONFIG_KSU_SUSFS_SUS_MAP",
+    "CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER",
+    "CONFIG_KSU_SUSFS_SUS_OVERLAYFS"
+  ],
+  "boot_configuration_ready": true,
+  "fallback": null,
+  "path_counters": "precopy_hidden=67 perm_denied=0 perm_missed=0",
+  "verified": true,
+  "behavior_tested": false,
+  "note": "Checks startup and protocol identity. Counters are cumulative for this boot. Feature declarations are reported by the engine."
+}

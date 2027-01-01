@@ -17,6 +17,7 @@ import uuid
 from pathlib import Path
 
 import frida
+from frida_context import context
 import frida_tools
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
@@ -69,6 +70,8 @@ def main():
               "agent_sha256": hashlib.sha256(agent_path.read_bytes()).hexdigest(),
               "build_hashes": adb.su("sha256sum /system/etc/ksu-emulator/kernelsu.ko /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko /data/local/tmp/uf-server"),
               "boot_id": adb.su("cat /proc/sys/kernel/random/boot_id"), "cases": {}}
+    report["context"] = context(adb)
+
     package_info = adb.shell("dumpsys package " + args.package)
     report["package_version"] = [line.strip() for line in package_info.splitlines()
                                  if re.search(r"\b(versionName|versionCode|minSdk|targetSdk|primaryCpuAbi|userId)=", line)]

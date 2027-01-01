@@ -1,0 +1,45 @@
+{
+  "instance": 3,
+  "kernel_enforcing": true,
+  "paths": {
+    "public": {
+      "before": "uid=19999\nstat=0 errno=0\nino=262165 size=7 mode=644\nopen=3 errno=0\nopath=3 errno=0\ndirent=1",
+      "after": "uid=19999\nstat=-1 errno=2\nopen=-1 errno=2\nopath=-1 errno=2\ndirent=0",
+      "root": "uid=0\nstat=0 errno=0\nino=262165 size=7 mode=644\nopen=3 errno=0\nopath=3 errno=0\ndirent=1"
+    },
+    "private": {
+      "before": "uid=19999\nstat=0 errno=0\nino=262166 size=8 mode=600\nopen=-1 errno=13\nopath=3 errno=0\ndirent=1",
+      "after": "uid=19999\nstat=-1 errno=2\nopen=-1 errno=2\nopath=-1 errno=2\ndirent=0",
+      "root": "uid=0\nstat=0 errno=0\nino=262166 size=8 mode=600\nopen=3 errno=0\nopath=3 errno=0\ndirent=1"
+    },
+    "hardlink": "uid=19999\nstat=-1 errno=2\nopen=-1 errno=2\nopath=-1 errno=2\ndirent=0",
+    "symlink": "uid=19999\nstat=-1 errno=2\nopen=-1 errno=2\nopath=-1 errno=2\ndirent=1",
+    "caller_owned": "uid=19999\nstat=0 errno=0\nino=262169 size=4 mode=644\nopen=3 errno=0\nopath=3 errno=0\ndirent=1"
+  },
+  "boot_id": "e23ac75d-34fa-4904-8bf0-d7393374b6a1",
+  "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko",
+  "expected": {
+    "path": "app stat/open/O_PATH return ENOENT and listing omits the name; root still sees it",
+    "permissions": "644 and 600 remain unchanged",
+    "kstat": "app sees inode 12345 and size 4242; root sees original metadata",
+    "map": "app maps/smaps/pagemap/mem hide the registered mapping; root sees it",
+    "redirect": "app reads replacement; root reads original",
+    "mount": "app mountinfo omits the bind mount in the original and 30 new namespaces"
+  },
+  "preserved_modes": "644\n600",
+  "concurrency": "uid=19999 path_operations=72000 directory_reads=10000 leaked_names=0 failures=0",
+  "kstat_app": "uid=19999\nstat=0 errno=0\nino=12345 size=4242 mode=644\nopen=3 errno=0\nopath=3 errno=0\ndirent=1",
+  "kstat_root": "uid=0\nstat=0 errno=0\nino=262167 size=9 mode=644\nopen=3 errno=0\nopath=3 errno=0\ndirent=1",
+  "kstat_concurrency": "stat_calls=160000 original_inode_observations=0 failures=0",
+  "map_before": "uid=19999 caps=0000000000000000\nmapped_byte=0\nmap_visible=1\nsmaps_visible=1\nrollup_read=1\nmap_files_visible=1\nmap_files_readlink=44 errno=0\npagemap_bytes=8 entry=a100000000000000\nmem_bytes=1 errno=0",
+  "map_after": "uid=19999 caps=0000000000000000\nmapped_byte=0\nmap_visible=0\nsmaps_visible=0\nrollup_read=1\nmap_files_visible=0\nmap_files_readlink=-1 errno=2\npagemap_bytes=8 entry=0000000000000000\nmem_bytes=-1 errno=5",
+  "map_root": "uid=0 caps=0000003fffffffff\nmapped_byte=0\nmap_visible=1\nsmaps_visible=1\nrollup_read=1\nmap_files_visible=1\nmap_files_readlink=44 errno=0\npagemap_bytes=8 entry=a1000000001132f8\nmem_bytes=1 errno=0",
+  "redirect_app": "uid=19999 caps=0000000000000000\nread_bytes=12 content=replacement\n\nfd_ino=262172\nfd_path=/data/local/tmp/ksu-qa-e82d616e2472/original",
+  "redirect_root": "uid=0 caps=0000003fffffffff\nread_bytes=9 content=original\n\nfd_ino=262172\nfd_path=/data/local/tmp/ksu-qa-e82d616e2472/original",
+  "mount_before": "BEFORE\nuid=19999\nmount=2000000000 24 8:19 /local/tmp/ksu-qa-e82d616e2472/mountsource /data/local/tmp/ksu-qa-e82d616e2472/mount rw,noatime shared:5 - ext4 /dev/sdb3 rw,seclabel\nmount_visible=1\nfdinfo=pos:\t0\nflags:\t0400000\nmnt_id:\t2000000000\n",
+  "mount_after": "uid=19999\nmount_visible=0\nfdinfo=pos:\t0\nflags:\t0400000\nmnt_id:\t24\n",
+  "mount_root": "uid=0\nmount=2000000000 24 8:19 /local/tmp/ksu-qa-e82d616e2472/mountsource /data/local/tmp/ksu-qa-e82d616e2472/mount rw,noatime shared:5 - ext4 /dev/sdb3 rw,seclabel\nmount_visible=1\nfdinfo=pos:\t0\nflags:\t0400000\nmnt_id:\t2000000000\n",
+  "new_namespaces": 30,
+  "path_counters": "precopy_hidden=40086 perm_denied=24004 perm_missed=0",
+  "passed": true
+}

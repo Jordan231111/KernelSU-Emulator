@@ -1,0 +1,85 @@
+{
+  "boot_id": "42d4febe-cf41-4fe4-ae59-9c92bc1dbe11",
+  "cases": {
+    "smaps_rollup": {
+      "expected": "An 8 MiB resident file adds >=8192 KiB before registration/root, <512 KiB for filtered app",
+      "observed": {
+        "before": "uid=19999 caps=0000000000000000\nrollup_before_kb=540 after_kb=8732 delta_kb=8192 sum=0",
+        "after": "uid=19999 caps=0000000000000000\nrollup_before_kb=540 after_kb=540 delta_kb=0 sum=0",
+        "root": "uid=0 caps=0000003fffffffff\nrollup_before_kb=540 after_kb=8732 delta_kb=8192 sum=0"
+      },
+      "passed": true,
+      "canonical_gap": false
+    },
+    "update_sus_kstat": {
+      "expected": "Original inode 262161 and size 18",
+      "observed": "uid=19999\nstat=0 errno=0\nino=262161 size=18 mode=644\nopen=3 errno=0\nopath=3 errno=0\ndirent=1",
+      "passed": true,
+      "canonical_gap": false
+    },
+    "update_sus_kstat_full_clone": {
+      "expected": "Original inode 262161 and size 8",
+      "observed": "uid=19999\nstat=0 errno=0\nino=262161 size=8 mode=644\nopen=3 errno=0\nopath=3 errno=0\ndirent=1",
+      "passed": true,
+      "canonical_gap": false
+    },
+    "loop_replacement": {
+      "expected": "Canonical loop rules track a replacement inode on later app specialization",
+      "observed": {
+        "initial": "uid=19999\nstat=-1 errno=2\nopen=-1 errno=2\nopath=-1 errno=2\ndirent=0",
+        "replacement_after_5s": "uid=19999\nstat=-1 errno=2\nopen=-1 errno=2\nopath=-1 errno=2\ndirent=0"
+      },
+      "passed": true,
+      "canonical_gap": false
+    },
+    "avc_spoof": {
+      "expected": "On rewrites controlled ksu AVC contexts; Off restores them; access stays denied and enforcing stays 1",
+      "observed": {
+        "cycles": [
+          {
+            "enabled": "0",
+            "before": "0 (su_sid=555 priv_app_sid=561 enter=0 hits=0)",
+            "after": "0 (su_sid=555 priv_app_sid=561 enter=0 hits=0)",
+            "access": "uid=19999\nstat=-1 errno=13\nopen=-1 errno=13\nopath=3 errno=0\ndirent=1"
+          },
+          {
+            "enabled": "1",
+            "before": "1 (su_sid=555 priv_app_sid=561 enter=0 hits=0)",
+            "after": "1 (su_sid=555 priv_app_sid=561 enter=2 hits=2)",
+            "access": "uid=19999\nstat=-1 errno=13\nopen=-1 errno=13\nopath=3 errno=0\ndirent=1"
+          },
+          {
+            "enabled": "0",
+            "before": "0 (su_sid=555 priv_app_sid=561 enter=2 hits=2)",
+            "after": "0 (su_sid=555 priv_app_sid=561 enter=2 hits=2)",
+            "access": "uid=19999\nstat=-1 errno=13\nopen=-1 errno=13\nopath=3 errno=0\ndirent=1"
+          },
+          {
+            "enabled": "1",
+            "before": "1 (su_sid=555 priv_app_sid=561 enter=2 hits=2)",
+            "after": "1 (su_sid=555 priv_app_sid=561 enter=4 hits=4)",
+            "access": "uid=19999\nstat=-1 errno=13\nopen=-1 errno=13\nopath=3 errno=0\ndirent=1"
+          },
+          {
+            "enabled": "0",
+            "before": "0 (su_sid=555 priv_app_sid=561 enter=4 hits=4)",
+            "after": "0 (su_sid=555 priv_app_sid=561 enter=4 hits=4)",
+            "access": "uid=19999\nstat=-1 errno=13\nopen=-1 errno=13\nopath=3 errno=0\ndirent=1"
+          }
+        ],
+        "diagnostic_log": "[   23.455030] type=1400 audit(1798742993.872:220): avc: denied { read } for comm=\"path_probe\" name=\"avc-probe\" dev=\"sdb3\" ino=262161 scontext=u:r:untrusted_app:s0 tcontext=u:r:ksu:s0 tclass=file permissive=0\n[   25.569252] type=1400 audit(1798742995.988:222): avc: denied { read } for comm=\"path_probe\" name=\"avc-probe\" dev=\"sdb3\" ino=262161 scontext=u:r:untrusted_app:s0 tcontext=u:r:priv_app:s0:c512,c768 tclass=file permissive=0\n[   27.707962] type=1400 audit(1798742998.124:226): avc: denied { read } for comm=\"path_probe\" name=\"avc-probe\" dev=\"sdb3\" ino=262161 scontext=u:r:untrusted_app:s0 tcontext=u:r:ksu:s0 tclass=file permissive=0\n[   29.876721] type=1400 audit(1798743000.284:228): avc: denied { read } for comm=\"path_probe\" name=\"avc-probe\" dev=\"sdb3\" ino=262161 scontext=u:r:untrusted_app:s0 tcontext=u:r:priv_app:s0:c512,c768 tclass=file permissive=0\n[   32.534779] type=1400 audit(1798743002.944:232): avc: denied { read } for comm=\"path_probe\" name=\"avc-probe\" dev=\"sdb3\" ino=262161 scontext=u:r:untrusted_app:s0 tcontext=u:r:ksu:s0 tclass=file permissive=0",
+        "enforcing": "1"
+      },
+      "passed": true,
+      "canonical_gap": false
+    },
+    "overlay_statfs": {
+      "expected": "App sees lower ext4 type and its private read-only mount flags, original size 8 after copy-up; upper-only name omitted; root retains size 18 and overlay magic",
+      "observed": "LOWER\nuid=19999\ntype=ef53 flags=420\nOVERLAY\nuid=19999\ntype=ef53 flags=421\nAPP_STAT\nuid=19999\nstat=0 errno=0\nino=262169 size=8 mode=644\nopen=3 errno=0\nopath=3 errno=0\ndirent=1\nROOT_STAT\nuid=0\nstat=0 errno=0\nino=262169 size=18 mode=644\nopen=3 errno=0\nopath=3 errno=0\ndirent=1\nUPPER_LIST\nuid=19999\nstat=0 errno=0\nino=262171 size=0 mode=644\nopen=3 errno=0\nopath=3 errno=0\ndirent=0\nROOT_FS\nuid=0\ntype=794c7630 flags=1020",
+      "passed": true,
+      "canonical_gap": false
+    }
+  },
+  "build_hashes": "bbc10546213dc81ab33c579a4e8badda7769d01aa87e5a7706b950b304e34dfc  /system/etc/ksu-emulator/kernelsu.ko\n732b1c8a115336050dcd09217873f7a9d30686de13376762e84b9fe341edbc11  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko",
+  "implemented_checks_passed": true
+}

@@ -1,0 +1,38 @@
+{
+  "before": {
+    "sha256": "d3982a95ccb8200f08a9d80da544b20e7ea11620ba5726bd2c2a12d61f1e778b",
+    "permissive_types": [
+      "ksu"
+    ],
+    "app_route_rules": [
+      "allow domain ksu_file:netlink_route_socket { accept append bind connect create getattr getopt ioctl listen lock map name_bind nlmsg_read nlmsg_readpriv nlmsg_write read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write };",
+      "allow untrusted_app untrusted_app:netlink_route_socket { append connect create getattr getopt lock nlmsg_read read setattr setopt shutdown write };"
+    ]
+  },
+  "after": {
+    "sha256": "9e82116852077e0c24e206c53d98efdf182493fb15ff5ae8e4499b01bca79eb4",
+    "permissive_types": [
+      "ksu"
+    ],
+    "app_route_rules": [
+      "allow domain ksu_file:netlink_route_socket { accept append bind connect create getattr getopt ioctl listen lock map name_bind nlmsg_read nlmsg_readpriv nlmsg_write read recvfrom relabelfrom relabelto sendto setattr setopt shutdown write };",
+      "allow untrusted_app untrusted_app:netlink_route_socket { append connect create getattr getopt lock nlmsg_read read setattr setopt shutdown write };"
+    ]
+  },
+  "added_or_modified_rules": [
+    "allow app_zygote zygote_exec:file read;",
+    "allow domain domain:process execmem;",
+    "allow domain frida_file:dir search;",
+    "allow domain frida_file:file { execute getattr map open read };",
+    "allow domain frida_memfd:file { execute getattr map open read write };",
+    "allow domain ksu:tcp_socket { getattr getopt read write };",
+    "allow domain shell_data_file:dir search;",
+    "allow domain zygote_exec:file execute;",
+    "allow system_server apex_art_data_file:file { execute getattr ioctl lock map open read watch watch_reads };",
+    "allow zygote zygote:capability { chown dac_override dac_read_search fowner setgid setpcap setuid sys_admin sys_ptrace };"
+  ],
+  "removed_or_modified_rules": [
+    "allow system_server apex_art_data_file:file { getattr ioctl lock map open read watch watch_reads };",
+    "allow zygote zygote:capability { chown dac_override dac_read_search fowner setgid setpcap setuid sys_admin };"
+  ]
+}

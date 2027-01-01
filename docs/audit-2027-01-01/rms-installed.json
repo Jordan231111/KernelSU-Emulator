@@ -1,0 +1,21 @@
+{
+  "preserved": {
+    "config": {
+      "files": 2,
+      "unchanged": true
+    },
+    "custom_scripts": {
+      "files": 44,
+      "unchanged": true
+    }
+  },
+  "artifacts": {
+    "rms.js": "d39273f8707d4970d39ec51574fe1f903b382bf86b23911a9d42e07d2e3bf203",
+    "agent/RMS_core.js": "38e7b23b1550512048b2568aaeb24fdf1214edeacb8771f892324f5d355dc35d",
+    "agent/compiled_RMS_core.js": "4f345e8ce5467ef242eabc3e5a2e4aee49d8b192d34bcbd843bc3bd4cf8d4728",
+    "agent/mumu-java-bridge.js": "1650ab4ea2e6fa4cfda672821ca6233ae76a7dde9ad97f9eabf1b35e09d027fc",
+    "node_modules/frida/build/frida_binding.node": "7329e28f7a7b5c202393650a12d7f94e3bcd43787e17c1b384c6f6057831445d"
+  },
+  "node_frida": "17.32.3",
+  "lab_server_difference": "Loopback listener binding only; same agent, source behavior and Node binding"
+}

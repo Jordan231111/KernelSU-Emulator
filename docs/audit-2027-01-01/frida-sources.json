@@ -1,0 +1,37 @@
+{
+  "undetected": {
+    "path": "~/Tools/RE/zygisk/undetected-frida-17.32.3",
+    "head": "b8e55b3a7c90b80c36b1378a03362bc421b64546",
+    "status": ""
+  },
+  "dexdump": {
+    "path": "~/Tools/RE/frida-helpers/FRIDA-DEXDump",
+    "head": "a05c3c82d01a11b13646361aaf737c2388c256bd",
+    "status": "?? frida_dexdump.egg-info/\n?? frida_dexdump/__pycache__/\n?? frida_dexdump/agent/__pycache__/\n"
+  },
+  "il2cpp_bridge": {
+    "path": "~/Tools/RE/frida-helpers/frida-il2cpp-bridge",
+    "head": "af361f544de8c0016d7cc24be7a87e83b3c4029d",
+    "status": ""
+  },
+  "il2cpp_reference": {
+    "path": "~/Tools/RE/frida-helpers/frida-il2cpp",
+    "head": "cb13db4d14f49a2c4dbb4fc091a59dee9d1b6c50",
+    "status": ""
+  },
+  "neozygisk": {
+    "path": "~/Tools/RE/zygisk/NeoZygisk-frida-compat-pr182-2.4-298",
+    "head": "447ef82da84da525071ed59652b161d0b86e5c64",
+    "status": " M compat/CMakeLists.txt\n M compat/cleanup_test.cpp\n M loader/src/injector/clean.cpp\n M loader/src/injector/module.cpp\n M loader/src/ptracer/stage.cpp\n M module/build.gradle.kts\n M module/src/customize.sh\n"
+  },
+  "r2frida": {
+    "path": "~/.local/share/radare2/r2pm/git/r2frida",
+    "head": "6f9091ebe9273a85c42e37245be8b50cdce6008d",
+    "status": " M make.bat\n M src/agent/lib/info/index.ts\n"
+  },
+  "medusa": {
+    "path": "~/Tools/RE/android/medusa",
+    "head": "0642cc6b84e6510aebc15f7589c6123d66ef07ef",
+    "status": " M medusa.py\n?? 4ff96df925782ab6_agent_script\n"
+  }
+}

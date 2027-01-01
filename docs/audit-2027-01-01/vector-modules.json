@@ -1,0 +1,6 @@
+{
+  "resumed": "topResumedActivity=ActivityRecord{18449ce u0 com.android.shell/.BugreportWarningActivity t18}\n  ResumedActivity: ActivityRecord{18449ce u0 com.android.shell/.BugreportWarningActivity t18}",
+  "enforcing": "1",
+  "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+  "archero_module_visible": true
+}

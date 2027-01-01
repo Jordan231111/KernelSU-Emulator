@@ -1,0 +1,37 @@
+{
+  "context": {
+    "serial": "127.0.0.1:26689",
+    "boot_id": "75f5ec04-20bf-4893-b1f1-1d05c9e4cbf4",
+    "artifact_hashes": "ab0a2fa737a2183dc8b073105f6ed3b68bc374b79c81b68abeb2a9fc1ecefd22  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\n188a442156320f984fd569f3c9acab80a736fcab00dec874cd207582cb9340d3  /data/local/tmp/uf-server",
+    "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+    "actual_selinux_enforcing": "1",
+    "client": "17.32.3",
+    "tools": "14.13.2",
+    "bridge_sha256": "0d63427b4281cacbf14b79824038bf150dc93478042c05f8f7637c073c60a127"
+  },
+  "original_apk_sha256": "26950207930fde191ade022ac6a6c7978d42060ab11277f421d803fa2e6ddf0d",
+  "modified_apk_sha256": "5ba7cb440dd36a4d052cc0a0df69732f9b8d1f9dd52f5ca9201d5f411be8937e",
+  "cases": {
+    "1": {
+      "observed": {
+        "uid": 10054,
+        "pid": 7639,
+        "arch": "arm64",
+        "status": "Name:\tuemulator.probe\nUmask:\t0077\nState:\tS (sleeping)\nTgid:\t7639\nNgid:\t0\nPid:\t7639\nPPid:\t7637\nTracerPid:\t0\nUid:\t10054\t10054\t10054\t10054\nGid:\t10054\t10054\t10054\t10054\nFDSize:\t256\nGroups:\t3003 9997 20054 50054 \nNStgid:\t7639\nNSpid:\t7639\nNSpgid:\t7637\nNSsid:\t7637\nVmPeak:\t14075888 kB\nVmSize:\t13920036 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  221712 kB\nVmRSS:\t  197388 kB\nRssAnon:\t   62500 kB\nRssFile:\t  131304 kB\nRssShmem:\t    3584 kB\nVmData:\t 1130396 kB\nVmStk:\t    8192 kB\nVmExe:\t      12 kB\nVmLib:\t  135168 kB\nVmPTE:\t    1176 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nThreads:\t37\nSigQ:\t0/15632\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000080001204\nSigIgn:\t0000000000000001\nSigCgt:\t0000006e400084f8\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t2\nSpeculation_Store_Bypass:\tunknown\nCpus_allowed:\tf\nCpus_allowed_list:\t0-3\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t997\nnonvoluntary_ctxt_switches:\t118\n"
+      },
+      "enforcing": "1"
+    },
+    "0": {
+      "observed": {
+        "uid": 10054,
+        "pid": 7741,
+        "arch": "arm64",
+        "status": "Name:\tuemulator.probe\nUmask:\t0077\nState:\tS (sleeping)\nTgid:\t7741\nNgid:\t0\nPid:\t7741\nPPid:\t7739\nTracerPid:\t0\nUid:\t10054\t10054\t10054\t10054\nGid:\t10054\t10054\t10054\t10054\nFDSize:\t256\nGroups:\t3003 9997 20054 50054 \nNStgid:\t7741\nNSpid:\t7741\nNSpgid:\t7739\nNSsid:\t7739\nVmPeak:\t13869380 kB\nVmSize:\t13656248 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  228092 kB\nVmRSS:\t  203680 kB\nRssAnon:\t   62024 kB\nRssFile:\t  138292 kB\nRssShmem:\t    3364 kB\nVmData:\t 1133096 kB\nVmStk:\t    8192 kB\nVmExe:\t      12 kB\nVmLib:\t  135168 kB\nVmPTE:\t    1200 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nThreads:\t39\nSigQ:\t0/15632\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000080001204\nSigIgn:\t0000000000000001\nSigCgt:\t0000006e400084f8\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t2\nSpeculation_Store_Bypass:\tunknown\nCpus_allowed:\tf\nCpus_allowed_list:\t0-3\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t474\nnonvoluntary_ctxt_switches:\t89\n"
+      },
+      "enforcing": "1"
+    }
+  },
+  "server_running": false,
+  "passed": true,
+  "restored_apk_sha256": "26950207930fde191ade022ac6a6c7978d42060ab11277f421d803fa2e6ddf0d"
+}

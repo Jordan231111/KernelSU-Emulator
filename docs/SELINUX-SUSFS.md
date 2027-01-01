@@ -1,5 +1,7 @@
 # SELinux and SUSFS
 
+The [January 1 audit](AUDIT-2027-01-01.md) supersedes earlier version/currentness claims. Current sources pair legacy KernelSU UAPI 7 with signed v3.5.0 userspace, MuMu package 1.4.0, independent-LKM main `be2580f2` plus measured backports, and the universal client at `78ad4265`. The November feature table below remains dated historical evidence. Current results and gaps are in the [503-commit assessment](SUSFS-UPGRADE-2027-01-01.md).
+
 ## Settings
 
 - Keep real **SELinux enforcing**, MuMu's disk **Writable**, and vendor root **Off**.
@@ -23,9 +25,9 @@ the late-created Disk Cleanup socket. Additional modules and apps may need
 separate rules. Root authorization does not exempt an app's ordinary process from
 every filter.
 
-The [Sidex module](https://github.com/sidex15/susfs4ksu-module) is the userspace configuration/service layer. Its canonical kernel component lives in [simonpunk's GitLab repository](https://gitlab.com/simonpunk/susfs4ksu). GitLab is not evidence of an unofficial or abandoned implementation. The canonical **kernel-4.19** branch is v1.5.5 at `001e69919c6271f690fd00b17e4c721c9e599152`; the maintained **gki-android12-5.10** branch is v2.4.0 at `784ac9e6fd49bb02499b5b60c57ccc9d0c680204`.
+The [Sidex module](https://github.com/sidex15/susfs4ksu-module) is the userspace configuration/service layer. Its canonical kernel component lives in [simonpunk's GitLab repository](https://gitlab.com/simonpunk/susfs4ksu). GitLab is not evidence of an unofficial or abandoned implementation. The canonical **kernel-4.19** branch is v1.5.5 at `001e69919c6271f690fd00b17e4c721c9e599152`; the maintained **gki-android12-5.10** branch is v2.4.0 at `f04b9e96ff82dad507406146abe8435c5fc9d11b`.
 
-MuMu retains its proprietary 4.19.195 Image and drivers. The installed engine is an independent LKM: current [main `761b930`](https://github.com/inforcqb/susfs4ksu-for-lkm/tree/761b93083afd846858257221453bf306465042a3), replacing the previous legacy `0b197bf`, with this repository's MuMu patch. The port now implements both v2.4 UID-filter commands and reports that wire-protocol version. This does not claim that it is the canonical built-in kernel implementation. The [current universal client `14b5773`](https://github.com/sidex15/susfs4ksu-binaries/tree/14b577368caf43c84577918f5d8ba6cae56c8d63) is included with corresponding source. Sidex's separate R28 service/WebUI package is not installed alongside the MuMu startup/configuration owner.
+MuMu retains its proprietary 4.19.195 Image and drivers. The engine is the independent [main `be2580f2`](https://github.com/inforcqb/susfs4ksu-for-lkm/tree/be2580f29a1cefe9b15f2e53e964a6bd9bc0491e), rebased from the formerly retained `761b9308`. Engine 2.3.0-mumu4.19, module package 1.4.0 and v2.4.0 control protocol are separate identities. Selected v2.4 correctness backports do not establish canonical or prerelease-engine parity. The [universal client `78ad4265`](https://github.com/sidex15/susfs4ksu-binaries/tree/78ad42654cbae06a12a7b2991def2a29108388cd) is included with its source. Sidex's separate service/WebUI package is not installed alongside the MuMu startup owner.
 
 The feature list reports implemented command families; rules and caller identity determine their effects. Kstat, redirection and mapping rules are empty at normal startup. Package visibility is handled separately by installed add-ons. No result below establishes hardware-backed attestation or universal resistance to detection.
 
@@ -66,6 +68,33 @@ table. Package 1.2.3 derives the visible ancestor from the live, referenced moun
 and returns `2619`, present in that table, under the same 1,100-mount fixture.
 Cached translation remains a fallback if the descriptor closes during the read.
 
+## Current boundaries (January 1)
+
+Package 1.4.0 preserves the native OverlayFS device/inode pair across root,
+Zygote-like specialization, inherited descriptors and reopened app paths. It
+still provides selected lower-layer metadata and directory views; an upper-only
+name omitted from enumeration is not necessarily inaccessible by direct lookup.
+Keeping the native identity also means the overlay device ID is not concealed.
+The collision guard for distinct live overlay inodes is implemented, but an exact
+numeric collision was not manufactured in the runtime suite.
+
+Normal stock uname, `/proc/version` and proc/sys values remain unchanged. The
+optional SUSFS uname command still changes the syscall view only; it does not
+provide coherent UTS-namespace/proc/sys spoofing. Do not confuse that limitation
+with normal default behavior, or edit the proprietary Image to backdate it.
+
+There is no generic `/proc/net/unix` substring filter. The maintenance socket's
+filesystem path/connection checks and real service authorization are separate
+controls. In the real target-SDK-32 app, enforcing Android-12 policy denied
+RTM_GETLINK but allowed RTM_GETNEIGH and RTM_GETNEIGHTBL. That is not Android-15
+netlink privacy parity. No fake EACCES, seccomp mode or NoNewPrivs value is added.
+
+The updated universal client exposes `set_sus_path_uid_filter` directly. Its
+wire contract and observed path behavior are tested; the LKM, client, module ZIP
+and canonical SUSFS patch remain distinct components. Canonical kernel-4.19 is
+v1.5.5, while the current gki-android12-5.10 branch reports v2.4.0. Neither can be
+loaded as a replacement for this unmodified MuMu Image. The independent main port is now implemented and tested. Its excluded v2.4 path-resolution/SID-parser layers and other remaining differences are itemized in the [upgrade assessment](SUSFS-UPGRADE-2027-01-01.md).
+
 ## Metamodules
 
 A metamodule supplies KernelSU's mounting/installation infrastructure. It can choose OverlayFS, bind mounts or another strategy and cooperate with SUSFS; it is not itself proof of root hiding. The installed modules expose no `system/` payload, so this setup currently needs no metamodule. Adding an unused mounting layer would not improve the verified path/map/UID behavior. A future module that replaces system files needs a compatible mounting provider and a fresh check of its actual mounts.
@@ -80,3 +109,5 @@ python3 ksu.py verify-susfs --instance INDEX
 `verify-susfs` checks the boot readiness property, protocol version and variant. It also reports recovery status from older packages. The reported path counters accumulate during the current boot. An increase in `precopy_hidden` records directory entries the port filtered. The command reports `behavior_tested: false` because it performs no per-feature exercise. The [guest tests](../tests/guest/README.md) have separate behavioral checks.
 
 To stop loading SUSFS, disable **MuMu SUSFS** in Next's Modules screen and cold-boot. Keep SELinux enforcing. Do not hot-unload either kernel module.
+
+For full core/hardening/vendor-helper restoration, see [Removal](REMOVAL.md). Disabling SUSFS leaves the enforcing base installed; full factory restoration returns the actual factory policy state. The new pagemap test covers a hidden VMA between visible anonymous mappings and the separate hugetlb callback. Repeated AVC enable/disable tests verify that each enable actually rewrites the selected audit context while access stays denied; the flag alone is insufficient evidence.

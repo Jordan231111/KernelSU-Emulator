@@ -1,0 +1,96 @@
+{
+  "package": "io.github.kernelsuemulator.probe",
+  "pid": 6850,
+  "client": "17.32.3",
+  "cases": {
+    "live_function_trace": {
+      "expected": "Natural native and Java frame calls plus live handler reload",
+      "observed": {
+        "native_frame_calls": 2401,
+        "java_frame_calls": 2388,
+        "seconds": 20,
+        "live_handler_reload": true
+      },
+      "passed": true
+    },
+    "live_instruction_trace": {
+      "expected": "A bounded real frame call produces instruction chunks and clean trace records",
+      "observed": {
+        "bytes": 1214012,
+        "chunks": 20,
+        "chunk_bytes": 1213814,
+        "message_types": [
+          "itrace:end"
+        ],
+        "bounds": {
+          "start": "0x77e68ad8c0",
+          "end": "0x77e8c6543c",
+          "tid": 6869
+        }
+      },
+      "passed": true
+    },
+    "repl": {
+      "expected": "Existing CLI evaluates Java/native agent expressions in the app",
+      "observed": "\"{\"pid\":6850,\"arch\":\"arm64\",\"java\":true}\"",
+      "passed": true
+    },
+    "filesystem_cli": {
+      "expected": "1 MiB push/list/pull/remove preserves bytes and stat metadata",
+      "observed": {
+        "sha256": "5beffb2f603e2c7a6c85edb955713ef766a3e26c6bdf8e2717a11f71c4c4e59c",
+        "bytes": 1048576,
+        "commands": {
+          "frida-push": {
+            "exit": 0,
+            "output": "Pushed 0.0 out of 1.0 MB\nPushed 1.0 out of 1.0 MB\n<workspace>/out/audit/frida-live-io.github.kernelsuemulator.probe/transfer.bin: 1 file pushed. 113.7 MB/s (1048576 bytes in 0.009s)\n",
+            "error": ""
+          },
+          "frida-ls": {
+            "exit": 0,
+            "output": "-rw-r--r-- 1 root root 1048576 Fri Jan  1 06:57:52 2027 /data/local/tmp/ksu-frida-transfer-f8f74bb9ee544a1e91c19fd0b96ad1bf\n",
+            "error": ""
+          },
+          "frida-pull": {
+            "exit": 0,
+            "output": "Pulled 0.0 out of 1.0 MB\nPulled 0.0 out of 1.0 MB\nPulled 1.0 out of 1.0 MB\n/data/local/tmp/ksu-frida-transfer-f8f74bb9ee544a1e91c19fd0b96ad1bf: 1 file pulled. 84.5 MB/s (1048576 bytes in 0.012s)\n",
+            "error": ""
+          },
+          "frida-rm": {
+            "exit": 0,
+            "output": "",
+            "error": ""
+          }
+        }
+      },
+      "passed": true
+    }
+  },
+  "context": {
+    "serial": "127.0.0.1:26689",
+    "boot_id": "75f5ec04-20bf-4893-b1f1-1d05c9e4cbf4",
+    "artifact_hashes": "ab0a2fa737a2183dc8b073105f6ed3b68bc374b79c81b68abeb2a9fc1ecefd22  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\n188a442156320f984fd569f3c9acab80a736fcab00dec874cd207582cb9340d3  /data/local/tmp/uf-server",
+    "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 0\nStatus: disabled",
+    "actual_selinux_enforcing": "1",
+    "client": "17.32.3",
+    "tools": "14.13.2",
+    "bridge_sha256": "0d63427b4281cacbf14b79824038bf150dc93478042c05f8f7637c073c60a127"
+  },
+  "transport": {
+    "remote": null,
+    "adb": "127.0.0.1:26689"
+  },
+  "function_trace_stop": {
+    "exit": 0,
+    "forced_termination": false,
+    "log": "<workspace>/out/audit/frida-live-io.github.kernelsuemulator.probe/function-trace.log"
+  },
+  "instruction_trace_stop": {
+    "exit": 0,
+    "forced_termination": false,
+    "log": "<workspace>/out/audit/frida-live-io.github.kernelsuemulator.probe/instruction-trace.log"
+  },
+  "final_pid": "6850",
+  "enforcing": "1",
+  "passed": true
+}

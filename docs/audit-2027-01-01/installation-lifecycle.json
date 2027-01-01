@@ -1,0 +1,161 @@
+{
+  "instance": 3,
+  "cases": {
+    "repeat_core": {
+      "serial": "127.0.0.1:26722",
+      "adb_uid": "2000",
+      "privileged_reads": false,
+      "kernel_release": "4.19.195-android-arm64-gedae1315d023",
+      "identity_read_fallback": "uname (kernel sysctl access was denied)",
+      "kernel_version": "#1 SMP PREEMPT Thu Sep 10 15:06:08 CST 2026",
+      "architecture": "aarch64",
+      "android_version": "12",
+      "selinux": "Enforcing",
+      "boot_completed": "1",
+      "installer_ready": "1",
+      "reported_uname_release": "4.19.195-android-arm64-gedae1315d023",
+      "config_gz_sha256": "27fd6094b7f096ed9b08934f2962ea819b3e179c3035f60b05a00b5c44cee3d7",
+      "config": {
+        "CONFIG_MODULES": "y",
+        "CONFIG_MODVERSIONS": "n",
+        "CONFIG_MODULE_SIG_FORCE": "n",
+        "CONFIG_KPROBES": "y",
+        "CONFIG_KALLSYMS": "y",
+        "CONFIG_RANDOMIZE_BASE": "n",
+        "CONFIG_SECURITY_WRITABLE_HOOKS": "y"
+      },
+      "vendor_module_sha256": "b72640447fe408b65fe63e5bca4058a927ff828aa68ce1c42f537077748ad0cd",
+      "kernel_modules": "vaddress 24576 30 - Live 0x0000000000000000 (O)",
+      "kernel_module_listed": false,
+      "kernel_api": {
+        "version": 33808,
+        "flags": 5,
+        "uapi": 7,
+        "uid": 2000
+      },
+      "profile": "mumu-pro-1.9.2-arm64",
+      "target_matches_profile": true,
+      "persistent_install_ready": true,
+      "privileged_verification_required": false,
+      "disk_cleanup_service": "running",
+      "disk_cleanup_ready": true,
+      "shared_folders_required": true,
+      "shared_folders_ready": true,
+      "already_installed": true
+    },
+    "saved_shell_off": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 0\nStatus: disabled",
+    "disabled_update": {
+      "instance": 3,
+      "installed": true,
+      "enabled": false,
+      "behavior_tested": false,
+      "note": "Updated while disabled; enable in Manager and cold-boot to use it"
+    },
+    "disabled_api": "",
+    "enabled_update": {
+      "instance": 3,
+      "version": "v2.4.0",
+      "variant": "NON-GKI",
+      "declared_features": [
+        "SUSFS_LKM_MODULES",
+        "CONFIG_KSU_SUSFS_SUS_PATH",
+        "CONFIG_KSU_SUSFS_SUS_MOUNT",
+        "CONFIG_KSU_SUSFS_SUS_KSTAT",
+        "CONFIG_KSU_SUSFS_SPOOF_UNAME",
+        "CONFIG_KSU_SUSFS_ENABLE_LOG",
+        "CONFIG_KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS",
+        "CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG",
+        "CONFIG_KSU_SUSFS_OPEN_REDIRECT",
+        "CONFIG_KSU_SUSFS_SUS_MAP",
+        "CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER",
+        "CONFIG_KSU_SUSFS_SUS_OVERLAYFS"
+      ],
+      "boot_configuration_ready": true,
+      "fallback": null,
+      "path_counters": "precopy_hidden=67 perm_denied=0 perm_missed=0",
+      "verified": true,
+      "behavior_tested": false,
+      "note": "Checks startup and protocol identity. Counters are cumulative for this boot. Feature declarations are reported by the engine."
+    },
+    "susfs_removal": true,
+    "susfs_reinstall": {
+      "instance": 3,
+      "version": "v2.4.0",
+      "variant": "NON-GKI",
+      "declared_features": [
+        "SUSFS_LKM_MODULES",
+        "CONFIG_KSU_SUSFS_SUS_PATH",
+        "CONFIG_KSU_SUSFS_SUS_MOUNT",
+        "CONFIG_KSU_SUSFS_SUS_KSTAT",
+        "CONFIG_KSU_SUSFS_SPOOF_UNAME",
+        "CONFIG_KSU_SUSFS_ENABLE_LOG",
+        "CONFIG_KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS",
+        "CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG",
+        "CONFIG_KSU_SUSFS_OPEN_REDIRECT",
+        "CONFIG_KSU_SUSFS_SUS_MAP",
+        "CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER",
+        "CONFIG_KSU_SUSFS_SUS_OVERLAYFS"
+      ],
+      "boot_configuration_ready": true,
+      "fallback": null,
+      "path_counters": "precopy_hidden=67 perm_denied=0 perm_missed=0",
+      "verified": true,
+      "behavior_tested": false,
+      "note": "Checks startup and protocol identity. Counters are cumulative for this boot. Feature declarations are reported by the engine."
+    },
+    "cold_boot_0": {
+      "boot_id": "97ff1070-eca1-4091-9c99-3b3be1aef264",
+      "service_cgroup": "0::/",
+      "root_ready": true,
+      "susfs_ready": true,
+      "shell_adb_only": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled"
+    },
+    "cold_boot_1": {
+      "boot_id": "a17d4d52-4e31-4791-9a63-0654f116f76a",
+      "service_cgroup": "0::/",
+      "root_ready": true,
+      "susfs_ready": true,
+      "shell_adb_only": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled"
+    },
+    "cold_boot_2": {
+      "boot_id": "a3785fe0-50b8-4dd0-bda2-db24404f562f",
+      "service_cgroup": "0::/",
+      "root_ready": true,
+      "susfs_ready": true,
+      "shell_adb_only": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled"
+    },
+    "fixture_removal": true,
+    "native_apk_install": {
+      "adb_port": 26722,
+      "bundle_path": "<mumu-library>/bundles/mumu_3_20261231_124206.gmad",
+      "callback": {
+        "errcode": 0,
+        "message": "OK",
+        "return": {
+          "packageName": "io.github.kernelsuemulator.probe"
+        }
+      },
+      "index": 3,
+      "name": "KernelSU Stock Comparison 2026-12-31",
+      "pid": 1618,
+      "state": "running",
+      "state_detail": {
+        "enableScreen": true
+      }
+    },
+    "native_apk_present": true,
+    "system_profile": {
+      "key": "android",
+      "uid": 1000,
+      "stored": false,
+      "allow_su": false,
+      "non_root": {
+        "use_default": true,
+        "umount_modules": true
+      }
+    }
+  },
+  "artifacts": "ab0a2fa737a2183dc8b073105f6ed3b68bc374b79c81b68abeb2a9fc1ecefd22  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko",
+  "fixture_sha256": "fc091173fa53fe9bdd3f2f64b6198a33c636b3be716148ad4d415d7f6c9a7e85",
+  "passed": true
+}

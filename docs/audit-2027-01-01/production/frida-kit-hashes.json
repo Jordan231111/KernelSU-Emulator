@@ -1,0 +1,17 @@
+{
+  "undetected-frida-server-17.32.3-android-arm64.xz": "21cc3126bcdeda66ce5ff0bb7b364e853517527d41af78e845250c79f13dce35",
+  "undetected-frida-inject-17.32.3-android-arm": "4efd6ec3e751042ad763aaedfad616b433bf501bf620d3687764af2852de946a",
+  "undetected-frida-server-17.32.3-android-arm64": "a34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4",
+  "anti-anti-frida.py": "09f1d85339475aef50756b44c1efb1d851d7c0ae350b5d677119359b10faaa06",
+  "undetected-frida-inject-17.32.3-android-arm64": "ecd812e3133cefd6a6546c41520830c73b68475ff27fc13ed9c186db958166e2",
+  "undetected-frida-inject-17.32.3-android-arm.xz": "25968ea3ad1f81ef963f859d21a94e6a34e2a0fc56b58c6b9b8ae6f5834030c6",
+  "undetected-frida-server-17.32.3-android-arm.xz": "c398ed9ec80a07873d71028ed4df4fece93bbcac95f8913feee48b50cf682fcd",
+  "undetected-frida-gadget-17.32.3-android-arm64.so.xz": "080569d00d930d4ca8cfdbdf04fa3c26eebabf9ef0d4538d82480e761f9430e8",
+  "undetected-frida-gadget-17.32.3-android-arm.so.xz": "1a04ff0547f85f8e64fbe43b468ebf5154716a6af74dc60a822ac8af0c9662c7",
+  "undetected-frida-gadget-17.32.3-android-arm64.so": "6992833a9b30a6832146ac49e74b7e7229d7e28524f7bcc05df3d677274b0592",
+  "undetected-frida-zygisk-17.32.3-v1.9.0.zip": "d3980083e6b60be2f6f974e676a7230d048b4814dd19c2b1bc4c1296f63de45d",
+  "undetected-frida-inject-17.32.3-android-arm64.xz": "4a2a06469c3648031464272423cf1360ae9b553de07a9a729c8414a655404f61",
+  "SHA256SUMS": "2b866159465d542eaa3ad0c8dbd65bf9efcf1e8e6869530542552f84e7ad8eca",
+  "undetected-frida-server-17.32.3-android-arm": "ea1e13345f5ca702b9e44b82a1c43aefac35cc7ab33b62b98373dd56c492ea04",
+  "undetected-frida-gadget-17.32.3-android-arm.so": "637ecf36e6f8aa6ac4631060f0c980b46fea6c3e4136547b0137522b2a87f1c2"
+}

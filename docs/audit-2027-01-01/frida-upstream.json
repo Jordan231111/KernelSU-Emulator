@@ -1,0 +1,35 @@
+{
+  "medusa": {
+    "tag": "v3.9.6",
+    "url": "https://github.com/Ch0pin/medusa/releases/tag/v3.9.6",
+    "published_at": "2026-04-28T09:42:55Z"
+  },
+  "qbdi": {
+    "tag": "v0.12.1",
+    "url": "https://github.com/QBDI/QBDI/releases/tag/v0.12.1",
+    "published_at": "2026-01-07T16:14:44Z"
+  },
+  "il2cpp_bridge": {
+    "tag": "v0.14.0",
+    "url": "https://github.com/vfsfitvnm/frida-il2cpp-bridge/releases/tag/v0.14.0",
+    "published_at": "2026-09-06T12:34:55Z"
+  },
+  "r2frida": {
+    "tag": "6.2.6",
+    "url": "https://github.com/nowsecure/r2frida/releases/tag/6.2.6",
+    "published_at": "2026-11-06T00:07:49Z"
+  },
+  "dexdump": {
+    "tag": "v2.0.1",
+    "url": "https://github.com/hluwa/frida-dexdump/releases/tag/v2.0.1",
+    "published_at": "2022-02-14T13:09:34Z"
+  },
+  "objection": {
+    "version": "1.12.5",
+    "url": "https://pypi.org/pypi/objection/json"
+  },
+  "rms": {
+    "version": "1.5.25",
+    "url": "https://registry.npmjs.org/rms-runtime-mobile-security/latest"
+  }
+}

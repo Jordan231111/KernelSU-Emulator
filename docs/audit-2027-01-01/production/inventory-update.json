@@ -1,0 +1,23 @@
+{
+  "scope": "Only Frida-related inventory text; reverse substitutions reproduce the original bytes exactly",
+  "before_sha256": "cad0c5300baa2c3132814f9a61c7f228c3abc22250b391779bfc9229b67f88d6",
+  "after_sha256": "4c946a7e563a76fc31cecaf7542d03f68aae06be0bc09fa120288b1a1e7aaa12",
+  "changes": [
+    {
+      "old": "maintained source `b8e55b3` plus local Stalker restart and fork session-ownership patches.",
+      "new": "maintained source `b8e55b3` plus local Stalker restart and fork session-ownership patches; the qualified Java bridge also guards inherited raw-fork destructors using libc getpid while preserving parent ART locking.",
+      "count": 1
+    },
+    {
+      "old": "Java initialization/RPC completion and custom-script globals.",
+      "new": "Java initialization/RPC completion, required class-enumeration completion callbacks and custom-script globals.",
+      "count": 1
+    },
+    {
+      "old": "FRIDA-QUALIFICATION-2027-01-01.md",
+      "new": "FRIDA-PRODUCTION-2027-01-01.md",
+      "count": 1
+    }
+  ],
+  "unrelated_text_unchanged": true
+}

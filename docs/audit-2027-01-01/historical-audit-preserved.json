@@ -1,0 +1,19 @@
+{
+  "docs/AUDIT-2026-12-31.md": true,
+  "docs/WINDOWS-COMPARISON-2026-12-31.md": true,
+  "docs/audit-2026-12-31/baseline-regressions.json": true,
+  "docs/audit-2026-12-31/disk-cleanup.json": true,
+  "docs/audit-2026-12-31/evidence.json": true,
+  "docs/audit-2026-12-31/final-verification.json": true,
+  "docs/audit-2026-12-31/general.json": true,
+  "docs/audit-2026-12-31/installation-lifecycle.json": true,
+  "docs/audit-2026-12-31/media.json": true,
+  "docs/audit-2026-12-31/modernization.json": true,
+  "docs/audit-2026-12-31/mount-lifecycle.json": true,
+  "docs/audit-2026-12-31/native-ui.json": true,
+  "docs/audit-2026-12-31/selinux-hiding.json": true,
+  "docs/audit-2026-12-31/shared-policy-proof.json": true,
+  "docs/audit-2026-12-31/susfs-edges.json": true,
+  "docs/audit-2026-12-31/susfs-public-api.json": true,
+  "docs/audit-2026-12-31/susfs-uid.json": true
+}

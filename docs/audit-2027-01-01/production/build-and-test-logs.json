@@ -1,0 +1,104 @@
+{
+  "host-tests-final.log": {
+    "sha256": "2c4751bcc0733e64a190b52dfb7c4b1ded178b60bd0ef842f2b02a37e01cb3f3",
+    "bytes": 14573,
+    "tail": [
+      "test_trim_only_preserves_latest_bytes_and_other_files (test_startup_logs.StartupLogTests.test_trim_only_preserves_latest_bytes_and_other_files) ... ok",
+      "test_ambiguous_or_computed_contract_is_not_guessed (test_upstream.UapiVersionTests.test_ambiguous_or_computed_contract_is_not_guessed) ... ok",
+      "test_legacy_define_and_v350_typed_constant (test_upstream.UapiVersionTests.test_legacy_define_and_v350_typed_constant) ... ok",
+      "test_multiple_headers_are_rejected (test_upstream.UapiVersionTests.test_multiple_headers_are_rejected) ... ok",
+      "test_candidate_requires_explicit_testing_flag (test_vendor.VendorCleanupTests.test_candidate_requires_explicit_testing_flag) ... ok",
+      "test_kernel_su_addons_do_not_look_like_a_remaining_magisk_provider (test_vendor.VendorCleanupTests.test_kernel_su_addons_do_not_look_like_a_remaining_magisk_provider) ... ok",
+      "test_unreviewed_deletions_are_rejected_before_device_access (test_vendor.VendorCleanupTests.test_unreviewed_deletions_are_rejected_before_device_access) ... ok",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 99 tests in 10.345s",
+      "",
+      "OK"
+    ]
+  },
+  "core-release-build.log": {
+    "sha256": "442aa7aad4e62b04d24cbdb0fb142fb00ba819c67b925f397b85a3967036d305",
+    "bytes": 15733,
+    "tail": [
+      "-- KernelSU-Next: Hook mode: Syscall table patching",
+      "/build/kernelsu/kernel/Kbuild:149: \"KSU_GIT_VERSION not defined! It is better to make KernelSU-Next a git repository!\"",
+      "/build/kernelsu/kernel/Kbuild:169: \"KSU_VERSION_TAG not defined! It is better to make KernelSU-Next a git submodule!\"",
+      "  MODPOST 1 modules",
+      "  CC      /build/kernelsu/kernel/kernelsu.mod.o",
+      "  LD [M]  /build/kernelsu/kernel/kernelsu.ko",
+      "Module and verification probe built successfully.",
+      "Verified artifact bundle: <workspace>/out/core",
+      "{",
+      "  \"bundle\": \"<workspace>/out/core\",",
+      "  \"profile\": \"mumu-pro-1.9.2-arm64\"",
+      "}"
+    ]
+  },
+  "susfs-release-build.log": {
+    "sha256": "58a43d4e3d0e89201c13cfef67b8c3a7e978389f7a3038c79d482fbc4381726b",
+    "bytes": 17291,
+    "tail": [
+      "  LD [M]  /build/susfs/kernel/susfs_guard_lkm.o",
+      "  Building modules, stage 2.",
+      "  MODPOST 1 modules",
+      "  CC      /build/susfs/kernel/susfs_guard_lkm.mod.o",
+      "  LD [M]  /build/susfs/kernel/susfs_guard_lkm.ko",
+      "MuMu SUSFS module and freestanding control client built.",
+      "Verified bundle: <workspace>/out/susfs",
+      "{",
+      "  \"bundle\": \"<workspace>/out/susfs\",",
+      "  \"module_zip\": \"<workspace>/out/susfs/mumu-susfs-1.9.2-arm64.zip\",",
+      "  \"status\": \"verified\"",
+      "}"
+    ]
+  },
+  "frida-production-build.log": {
+    "sha256": "db1ca32bd308ce722399665b47ae93a5920c677ae55691c45290d9e0d8c8a019",
+    "bytes": 78930,
+    "tail": [
+      "[408/413] Generating subprojects/frida-core/src/api/frida-core-library with a custom command",
+      "[409/413] Linking target subprojects/frida-core/server/frida-server-raw",
+      "[410/413] Linking target subprojects/frida-core/inject/frida-inject-raw",
+      "[411/413] Generating subprojects/frida-core/server/frida-server with a custom command",
+      "[412/413] Generating subprojects/frida-core/inject/frida-inject with a custom command",
+      "[413/413] Generating subprojects/frida-core/src/api/frida-core-api with a custom command",
+      "INFO: autodetecting backend as ninja",
+      "INFO: calculating backend command to run: /private/var/folders/q3/90v4kfq97wsbtvpnsr02k23c0000gn/T/uf-build.hSA9LZ/frida/deps/toolchain-macos-arm64/bin/ninja",
+      "Installed <workspace>/.work/production/frida-production/undetected-frida-server-17.32.3-android-arm64",
+      "Installed <workspace>/.work/production/frida-production/undetected-frida-inject-17.32.3-android-arm64",
+      "Installed <workspace>/.work/production/frida-production/undetected-frida-gadget-17.32.3-android-arm64.so",
+      "Synchronized arm64 Gadget, installer checksums, and kit manifest"
+    ]
+  },
+  "shutdown-after-forks.log": {
+    "sha256": "e54ca887d18ca0d056ad5830c61fc359e80154523293ed9843905070058363fb",
+    "bytes": 14276,
+    "tail": [
+      "SHUTDOWN linux-host-session.vala:0 after",
+      "SHUTDOWN linux-host-session.vala:1 before",
+      "SHUTDOWN linux-host-session.vala:1 after",
+      "SHUTDOWN linux-host-session.vala:2 before",
+      "SHUTDOWN host-session-service.vala:2 before",
+      "SHUTDOWN host-session-service.vala:2 after",
+      "SHUTDOWN linux-host-session.vala:2 after",
+      "SHUTDOWN linux-host-session.vala:3 before",
+      "SHUTDOWN linux-host-session.vala:3 after",
+      "SHUTDOWN linux-host-session.vala:4 before",
+      "SHUTDOWN linux-host-session.vala:4 after",
+      "SHUTDOWN linux-host-session.vala:5 before"
+    ]
+  },
+  "restart-final.log": {
+    "sha256": "42ccca0fdd6a72d54129b7f7ede51c8ef6736082a0c271b9a37d6329532af4df",
+    "bytes": 102,
+    "tail": [
+      "RESTART PASS 1 0",
+      "RESTART PASS 1 1",
+      "RESTART PASS 1 2",
+      "RESTART PASS 0 0",
+      "RESTART PASS 0 1",
+      "RESTART PASS 0 2"
+    ]
+  }
+}

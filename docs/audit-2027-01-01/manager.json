@@ -1,0 +1,9 @@
+{
+  "pid": "4764",
+  "status": "Name:\t.rifsxd.ksunext\nUmask:\t0077\nState:\tS (sleeping)\nTgid:\t4764\nNgid:\t0\nPid:\t4764\nPPid:\t2253\nTracerPid:\t0\nUid:\t10054\t10054\t10054\t10054\nGid:\t10054\t10054\t10054\t10054\nFDSize:\t256\nGroups:\t3003 9997 20054 50054 \nNStgid:\t4764\nNSpid:\t4764\nNSpgid:\t2253\nNSsid:\t1\nVmPeak:\t14353396 kB\nVmSize:\t14153908 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  346128 kB\nVmRSS:\t  186068 kB\nRssAnon:\t   72048 kB\nRssFile:\t  111464 kB\nRssShmem:\t    2556 kB\nVmData:\t 1215552 kB\nVmStk:\t    8192 kB\nVmExe:\t      12 kB\nVmLib:\t  129232 kB\nVmPTE:\t    1348 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nThreads:\t59\nSigQ:\t0/15632\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000080001204\nSigIgn:\t0000000000000001\nSigCgt:\t0000006e400084f8\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t2\nSpeculation_Store_Bypass:\tunknown\nCpus_allowed:\tf\nCpus_allowed_list:\t0-3\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t889\nnonvoluntary_ctxt_switches:\t255",
+  "control_fds": "lrwx------ 1 root root 64 2027-01-01 02:36 37 -> anon_inode:[ksu_driver]",
+  "enforcing": "1",
+  "artifacts": "ab0a2fa737a2183dc8b073105f6ed3b68bc374b79c81b68abeb2a9fc1ecefd22  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko",
+  "working_visible": true,
+  "native_open_verified": true
+}

@@ -1,0 +1,579 @@
+{
+  "instance": 3,
+  "boot_id": "9618c980-926a-42f1-90fe-028b2f4c76d7",
+  "artifacts": "ab0a2fa737a2183dc8b073105f6ed3b68bc374b79c81b68abeb2a9fc1ecefd22  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko",
+  "codecs": [
+    {
+      "name": "c2.android.aac.decoder",
+      "encoder": false,
+      "types": [
+        "audio/mp4a-latm"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "OMX.google.aac.decoder",
+      "encoder": false,
+      "types": [
+        "audio/mp4a-latm"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "c2.android.aac.encoder",
+      "encoder": true,
+      "types": [
+        "audio/mp4a-latm"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "OMX.google.aac.encoder",
+      "encoder": true,
+      "types": [
+        "audio/mp4a-latm"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "c2.android.amrnb.decoder",
+      "encoder": false,
+      "types": [
+        "audio/3gpp"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "OMX.google.amrnb.decoder",
+      "encoder": false,
+      "types": [
+        "audio/3gpp"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "c2.android.amrnb.encoder",
+      "encoder": true,
+      "types": [
+        "audio/3gpp"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "OMX.google.amrnb.encoder",
+      "encoder": true,
+      "types": [
+        "audio/3gpp"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "c2.android.amrwb.decoder",
+      "encoder": false,
+      "types": [
+        "audio/amr-wb"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "OMX.google.amrwb.decoder",
+      "encoder": false,
+      "types": [
+        "audio/amr-wb"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "c2.android.amrwb.encoder",
+      "encoder": true,
+      "types": [
+        "audio/amr-wb"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "OMX.google.amrwb.encoder",
+      "encoder": true,
+      "types": [
+        "audio/amr-wb"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "c2.android.flac.decoder",
+      "encoder": false,
+      "types": [
+        "audio/flac"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "OMX.google.flac.decoder",
+      "encoder": false,
+      "types": [
+        "audio/flac"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "c2.android.flac.encoder",
+      "encoder": true,
+      "types": [
+        "audio/flac"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "OMX.google.flac.encoder",
+      "encoder": true,
+      "types": [
+        "audio/flac"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "c2.android.g711.alaw.decoder",
+      "encoder": false,
+      "types": [
+        "audio/g711-alaw"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "OMX.google.g711.alaw.decoder",
+      "encoder": false,
+      "types": [
+        "audio/g711-alaw"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "c2.android.g711.mlaw.decoder",
+      "encoder": false,
+      "types": [
+        "audio/g711-mlaw"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "OMX.google.g711.mlaw.decoder",
+      "encoder": false,
+      "types": [
+        "audio/g711-mlaw"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "c2.android.mp3.decoder",
+      "encoder": false,
+      "types": [
+        "audio/mpeg"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "OMX.google.mp3.decoder",
+      "encoder": false,
+      "types": [
+        "audio/mpeg"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "c2.android.opus.decoder",
+      "encoder": false,
+      "types": [
+        "audio/opus"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "OMX.google.opus.decoder",
+      "encoder": false,
+      "types": [
+        "audio/opus"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "c2.android.opus.encoder",
+      "encoder": true,
+      "types": [
+        "audio/opus"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "c2.android.raw.decoder",
+      "encoder": false,
+      "types": [
+        "audio/raw"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "OMX.google.raw.decoder",
+      "encoder": false,
+      "types": [
+        "audio/raw"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "c2.android.vorbis.decoder",
+      "encoder": false,
+      "types": [
+        "audio/vorbis"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "OMX.google.vorbis.decoder",
+      "encoder": false,
+      "types": [
+        "audio/vorbis"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "c2.android.av1.decoder",
+      "encoder": false,
+      "types": [
+        "video/av01"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "c2.android.avc.decoder",
+      "encoder": false,
+      "types": [
+        "video/avc"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "OMX.google.h264.decoder",
+      "encoder": false,
+      "types": [
+        "video/avc"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "c2.qti.avc.decoder",
+      "encoder": false,
+      "types": [
+        "video/avc"
+      ],
+      "vendor_declared": true,
+      "hardware_accelerated_declared": true,
+      "software_only_declared": false
+    },
+    {
+      "name": "OMX.qcom.video.decoder.avc",
+      "encoder": false,
+      "types": [
+        "video/avc"
+      ],
+      "vendor_declared": true,
+      "hardware_accelerated_declared": true,
+      "software_only_declared": false
+    },
+    {
+      "name": "c2.android.avc.encoder",
+      "encoder": true,
+      "types": [
+        "video/avc"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "OMX.google.h264.encoder",
+      "encoder": true,
+      "types": [
+        "video/avc"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "c2.android.h263.decoder",
+      "encoder": false,
+      "types": [
+        "video/3gpp"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "OMX.google.h263.decoder",
+      "encoder": false,
+      "types": [
+        "video/3gpp"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "c2.android.h263.encoder",
+      "encoder": true,
+      "types": [
+        "video/3gpp"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "OMX.google.h263.encoder",
+      "encoder": true,
+      "types": [
+        "video/3gpp"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "c2.android.hevc.decoder",
+      "encoder": false,
+      "types": [
+        "video/hevc"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "OMX.google.hevc.decoder",
+      "encoder": false,
+      "types": [
+        "video/hevc"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "c2.qti.hevc.decoder",
+      "encoder": false,
+      "types": [
+        "video/hevc"
+      ],
+      "vendor_declared": true,
+      "hardware_accelerated_declared": true,
+      "software_only_declared": false
+    },
+    {
+      "name": "OMX.qcom.video.decoder.hevc",
+      "encoder": false,
+      "types": [
+        "video/hevc"
+      ],
+      "vendor_declared": true,
+      "hardware_accelerated_declared": true,
+      "software_only_declared": false
+    },
+    {
+      "name": "c2.android.hevc.encoder",
+      "encoder": true,
+      "types": [
+        "video/hevc"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "c2.android.mpeg4.decoder",
+      "encoder": false,
+      "types": [
+        "video/mp4v-es"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "OMX.google.mpeg4.decoder",
+      "encoder": false,
+      "types": [
+        "video/mp4v-es"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "c2.android.mpeg4.encoder",
+      "encoder": true,
+      "types": [
+        "video/mp4v-es"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "OMX.google.mpeg4.encoder",
+      "encoder": true,
+      "types": [
+        "video/mp4v-es"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "c2.android.vp8.decoder",
+      "encoder": false,
+      "types": [
+        "video/x-vnd.on2.vp8"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "OMX.google.vp8.decoder",
+      "encoder": false,
+      "types": [
+        "video/x-vnd.on2.vp8"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "c2.android.vp8.encoder",
+      "encoder": true,
+      "types": [
+        "video/x-vnd.on2.vp8"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "OMX.google.vp8.encoder",
+      "encoder": true,
+      "types": [
+        "video/x-vnd.on2.vp8"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "c2.android.vp9.decoder",
+      "encoder": false,
+      "types": [
+        "video/x-vnd.on2.vp9"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "OMX.google.vp9.decoder",
+      "encoder": false,
+      "types": [
+        "video/x-vnd.on2.vp9"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "c2.android.vp9.encoder",
+      "encoder": true,
+      "types": [
+        "video/x-vnd.on2.vp9"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    },
+    {
+      "name": "OMX.google.vp9.encoder",
+      "encoder": true,
+      "types": [
+        "video/x-vnd.on2.vp9"
+      ],
+      "vendor_declared": false,
+      "hardware_accelerated_declared": false,
+      "software_only_declared": true
+    }
+  ],
+  "behavior_tested": false,
+  "note": "Manufacturer declarations; decode each selected codec separately"
+}

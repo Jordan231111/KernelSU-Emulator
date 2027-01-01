@@ -1,0 +1,46 @@
+{
+  "0": {
+    "state": "stopped",
+    "settings": {
+      "setting/vm.json": {
+        "sha256": "23f8019b1aa56cc9057001595e1f825da78a2ca8e5930af2caace4ed4b73556a",
+        "expected": "23f8019b1aa56cc9057001595e1f825da78a2ca8e5930af2caace4ed4b73556a"
+      }
+    },
+    "disks": {
+      "system.qcow2": {
+        "size": 1893466112,
+        "mtime_ns": 1798720973542054702,
+        "unchanged": true
+      },
+      "data.qcow2": {
+        "size": 134496649216,
+        "mtime_ns": 1798720973547779165,
+        "unchanged": true
+      }
+    },
+    "passed": true
+  },
+  "1": {
+    "state": "stopped",
+    "settings": {
+      "setting/vm.json": {
+        "sha256": "bb0c91188a9e0eae3bde82fc6822336c324e86b55cefd7fcfe373dbf716c926e",
+        "expected": "bb0c91188a9e0eae3bde82fc6822336c324e86b55cefd7fcfe373dbf716c926e"
+      }
+    },
+    "disks": {
+      "system.qcow2": {
+        "size": 1882849280,
+        "mtime_ns": 1798720758364876526,
+        "unchanged": true
+      },
+      "data.qcow2": {
+        "size": 33488371712,
+        "mtime_ns": 1798720758373394198,
+        "unchanged": true
+      }
+    },
+    "passed": true
+  }
+}

@@ -18,7 +18,7 @@ Build with the same Docker toolchain used by the project:
 mkdir -p out/guest-tests/native
 docker run --rm -v "$PWD:/repo:ro" -v "$PWD/out/guest-tests/native:/out" \
   ksu-emulator-toolchain:22.04 sh -c '
-  for name in path_probe io_probe mount_probe path_stress state_probe kstat_stress maintenance_probe mount_lifecycle_probe; do
+  for name in path_probe io_probe mount_probe path_stress state_probe kstat_stress maintenance_probe mount_lifecycle_probe control_probe overlay_identity; do
     aarch64-linux-gnu-gcc-9 -O2 -static -pthread -Wall -Wextra \
       /repo/tests/guest/$name.c -o /out/$name
   done'
@@ -52,13 +52,59 @@ Do not run a previously failed binary repeatedly after a panic. Inspect the host
 
 ## Real Android application
 
-Install an Android SDK platform, build-tools and a JDK. The diagnostics select the newest installed stable platform and build-tools. Set `ANDROID_SDK_ROOT`, `ANDROID_PLATFORM` or `ANDROID_BUILD_TOOLS` to select a particular installation.
+Install an Android SDK platform, build-tools, a JDK and an Android NDK. The
+diagnostics select installed stable packages; `ANDROID_SDK_ROOT`,
+`ANDROID_PLATFORM`, `ANDROID_BUILD_TOOLS` and `ANDROID_NDK_ROOT` can select them.
+The APK targets SDK 32 and includes an ARM64 JNI library for actual app-context
+authorization and seccomp measurements.
 
 ```sh
 bash tests/guest/build-android.sh
 ```
 
 The resulting `out/guest-tests/android/probe.apk` has a local diagnostic signing key in ignored output storage. Install it on the selected instance. Start `io.github.kernelsuemulator.probe/.ProbeActivity`. The app displays and writes `files/report.json` containing UI ticks, touches, sensor events, DNS, an HTTPS request to example.com, muted AudioTrack progress, and a protected-file read result.
+
+The JNI report also contains real prctl values, netlink request errors and KSU
+control-FD results. A disposable child tests the ordinary app's seccomp rejection
+of reboot(2); do not call that syscall in the Activity thread. Authorized apps
+on the legacy kernel are specialized without that filter. The probe retains a
+control FD so revocation can be checked in the same running process.
+
+```sh
+python3 tests/guest/qualify_modernization.py --instance INDEX
+```
+
+This suite checks information/policy ioctl denial on an inherited descriptor,
+orphan Shell ancestry, UAPI-7 snapshots/events, overlay identity across UID
+specialization, actual APK grants/revocation, real enforcement and app services.
+It refuses to overwrite an existing diagnostic package/canary, changes only that
+package's grant, and removes its fixtures. Reports include the tested APK,
+native-probe, kernel, daemon, engine and client hashes.
+
+For repeat installation, disabled updates, engine removal/reinstallation and
+three cold boots with a disposable standard module service:
+
+```sh
+python3 tests/guest/qualify_lifecycle.py --instance INDEX --core out/core --susfs out/susfs
+```
+
+Use a lab instance: this suite deliberately changes and restores the Shell
+ancestry preference, exercises module enablement/removal, and installs/removes
+the diagnostic APK through MuMu's own host API. It retains a report with artifact
+hashes and boot IDs. Add `--experimental` only when qualifying candidate bundles.
+
+For the shared-folder policy, export the **live** policy through already
+authorized root, confirm `/sys/fs/selinux/initial_contexts/security` is
+`u:object_r:kernel:s0`, then run on Linux with `python3-setools`:
+
+```sh
+python3 tests/guest/audit_shared_policy.py LIVE_POLICY_FILE
+```
+
+It checks the actual security-server target, ordinary-app transitions and helper
+domain enforcement. It does not confuse unrelated security-class rules on
+`ksu_file` with permission to change the security server. Keep proprietary policy
+binaries local; publish the result and hash instead.
 
 Create the canary as root on that instance:
 
@@ -131,5 +177,23 @@ Remove diagnostic APKs, guest probe files and temporary mounts after testing. Ke
 local compatibility corrections and reproducible commands. Build its
 test-only DEX/library with `bash tests/guest/build-frida-fixtures.sh`. The main,
 CLI, lifecycle, extra and helper suites operate sequentially on their named apps.
-The extra suite deliberately reports the unresolved active-Java/child-gating
-failure; it also tests the passing native-only child-gating sequence.
+The January 1 final-artifact runs pass both controlled native and Java child-gating cases with Shell restrictions On and Off. This supersedes the earlier Java-fixture failure, not a claim that every application tolerates child gating. Java-heavy `frida-discover` teardown remains a separate failing case.
+
+## January 1 regressions and companion workflows
+
+Use a disposable lab; some suites install/remove the owned APK or cold-boot the selected instance. Build all native probes with `bash tests/guest/build-native.sh`.
+
+```sh
+python3 tests/guest/qualify_susfs_backports.py --instance INDEX
+python3 tests/guest/qualify_revocation.py --instance INDEX
+python3 tests/guest/qualify_frida_commands.py --instance INDEX --shell-mode 1
+python3 tests/guest/qualify_frida_commands.py --instance INDEX --shell-mode 0
+python3 tests/guest/qualify_frida_gadget.py --instance INDEX --cycles 30
+python3 tests/guest/qualify_media.py --instance INDEX --list-codecs
+```
+
+The backport suite tests mixed-VMA and hugetlb pagemap output, preserves neighboring entries and restores the temporary huge-page pool. Revocation uses a real filtered app and an owned root helper; it does not pretend revocation removes existing root credentials. The command suite validates DEXDump output, objection, r2frida, portal join and compiler watch; it records discovery failure/strace unavailability individually. Gadget requires the explicitly configured compatible loader and library, and restores its exact configuration bytes.
+
+Codec inventory is only manufacturer declaration. The current audit additionally decoded through both advertised c2.qti/OMX.qcom AVC and HEVC names, plus software HEVC, with complete frame/EOS/GL-texture checks. Existing software AVC, real app rendering, sensors and silent audio are separate observations.
+
+Use `qualify_frida_unity.py` only with an explicitly authorized initialized Unity target and reviewed diagnostic agent. `qualify_frida_frontends.py` selects the actual maintained Medusa/RMS source and environment while creating isolated mutable copies; see [Frida instructions](../../docs/FRIDA.md). APKs, signing keys and game metadata dumps are not release payloads. Current artifact hashes, routes, commands and limits are in the [January 1 audit](../../docs/AUDIT-2027-01-01.md).

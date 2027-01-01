@@ -1,0 +1,29 @@
+{
+  "instance": 3,
+  "boot_id": "9618c980-926a-42f1-90fe-028b2f4c76d7",
+  "same_boot": true,
+  "enforcing": true,
+  "passed": true,
+  "runs": [
+    {
+      "codec": "c2.qti.avc.decoder",
+      "clientUid": 2000,
+      "format": "{max-bitrate=1907052, sar-width=1, track-id=1, level=512, mime=video/avc, frame-count=60, profile=8, language=und, display-width=1168, csd-1=java.nio.HeapByteBuffer[pos=0 lim=10 cap=10], sar-height=1, durationUs=2000000, display-height=544, width=1168, max-input-size=18380, frame-rate=30, height=544, csd-0=java.nio.HeapByteBuffer[pos=0 lim=30 cap=30]}",
+      "eos": true,
+      "passed": true,
+      "frames": 60,
+      "elapsedMs": 860
+    },
+    {
+      "codec": "c2.qti.avc.decoder",
+      "clientUid": 2000,
+      "format": "{max-bitrate=1907052, sar-width=1, track-id=1, level=512, mime=video/avc, frame-count=60, profile=8, language=und, display-width=1168, csd-1=java.nio.HeapByteBuffer[pos=0 lim=10 cap=10], sar-height=1, durationUs=2000000, display-height=544, width=1168, max-input-size=18380, frame-rate=30, height=544, csd-0=java.nio.HeapByteBuffer[pos=0 lim=30 cap=30]}",
+      "eos": true,
+      "passed": true,
+      "frames": 60,
+      "elapsedMs": 737
+    }
+  ],
+  "artifacts": "ab0a2fa737a2183dc8b073105f6ed3b68bc374b79c81b68abeb2a9fc1ecefd22  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko",
+  "probe_source_sha256": "7263c085db87a3a651c2ec0ef56f840ddf812e46ee81df1d5979dbee302f4d1d"
+}

@@ -1,0 +1,208 @@
+{
+  "instance": 2,
+  "passed": true,
+  "boot_id": "cb35c5cd-3cf3-42d1-8a91-d11d0803321c",
+  "artifacts": "bbc10546213dc81ab33c579a4e8badda7769d01aa87e5a7706b950b304e34dfc  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n732b1c8a115336050dcd09217873f7a9d30686de13376762e84b9fe341edbc11  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs",
+  "apk_sha256": "910c25d0944b2ae1c8ebc6003db97f32e86fbae9246e0c021d83aa0e6f45f478",
+  "cases": {
+    "root_control": "get_info rc=0 errno=0 uid=0\nget_info_legacy rc=0 errno=0 uid=0\ncheck_safemode rc=0 errno=0 uid=0",
+    "uapi7_snapshot_event": "snapshot_count=1 manager_appid=10053 generation=3 event_generation=3",
+    "inherited_fd": "get_info rc=-1 errno=1 uid=19999\nget_info_legacy rc=-1 errno=1 uid=19999\ncheck_safemode rc=-1 errno=1 uid=19999\ngrant_root rc=-1 errno=1 uid=19999\nset_sepolicy rc=-1 errno=1 uid=19999\nnew_fd=denied",
+    "shell_adb_only_setting": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+    "orphan_shell": "orphan_shell_control=denied",
+    "overlay_identity": "uid=19999 before=126:262164 inherited=126:262164 reopened=126:262164 consistent=1\nuid=19999 before=126:262165 inherited=126:262165 reopened=126:262165 consistent=1\nuid=19999 before=126:262166 inherited=126:262166 reopened=126:262166 consistent=1",
+    "ordinary_app": {
+      "root": "java.io.IOException: Cannot run program \"su\": error=2, No such file or directory",
+      "uid": 10054,
+      "elapsedMs": 20016,
+      "uiTicks": 4,
+      "sensorRegistered": true,
+      "sensorEvents": 8,
+      "sensorTimestampNs": 19854865377,
+      "dns": "104.20.23.154",
+      "https": "HTTP 200",
+      "touches": 0,
+      "nativeKeyboardText": "",
+      "audio": "muted playback",
+      "audioFrames": 12800,
+      "control": {
+        "uid": 10054,
+        "freshFd": false,
+        "retainedFd": false,
+        "infoRc": -1,
+        "infoErrno": 9,
+        "version": 0,
+        "uapi": 0,
+        "seccomp": 2,
+        "noNewPrivs": 0,
+        "freshAttempted": false,
+        "seccompProbeSignal": 31,
+        "netlinkErrnos": [
+          13,
+          0,
+          0
+        ]
+      },
+      "protectedRead": "java.io.FileNotFoundException: /data/local/tmp/ksu-selinux-canary: open failed: EACCES (Permission denied)",
+      "cleanupIsolation": {
+        "/system/bin/su": 2,
+        "/system/xbin/su": 2,
+        "/system/etc/ksu-emulator": 2,
+        "/system/etc/ksu-emulator/mumu-disk-cleanup": 2,
+        "/data/adb": 2,
+        "/dev/socket/mumu_disk_cleanup": 2,
+        "socket": "java.io.IOException: No such file or directory"
+      },
+      "selinuxStatusError": "java.io.FileNotFoundException: /sys/fs/selinux/status: open failed: EACCES (Permission denied)"
+    },
+    "granted_app": {
+      "root": "not requested",
+      "uid": 10054,
+      "elapsedMs": 20314,
+      "uiTicks": 1,
+      "sensorRegistered": true,
+      "sensorEvents": 0,
+      "sensorTimestampNs": 0,
+      "dns": "104.20.23.154",
+      "https": "pending",
+      "touches": 0,
+      "nativeKeyboardText": "",
+      "audio": "pending",
+      "audioFrames": 0,
+      "control": {
+        "uid": 10054,
+        "freshFd": true,
+        "retainedFd": true,
+        "infoRc": 0,
+        "infoErrno": 0,
+        "version": 33808,
+        "uapi": 7,
+        "seccomp": 0,
+        "noNewPrivs": 0,
+        "freshAttempted": true,
+        "seccompProbeSignal": -1,
+        "netlinkErrnos": [
+          13,
+          0,
+          0
+        ]
+      },
+      "protectedRead": "java.io.FileNotFoundException: /data/local/tmp/ksu-selinux-canary: open failed: EACCES (Permission denied)",
+      "cleanupIsolation": {
+        "/system/bin/su": "visible",
+        "/system/xbin/su": 2,
+        "/system/etc/ksu-emulator": "visible",
+        "/system/etc/ksu-emulator/mumu-disk-cleanup": "visible",
+        "/data/adb": 13,
+        "/dev/socket/mumu_disk_cleanup": 13,
+        "socket": "java.io.IOException: Permission denied"
+      },
+      "selinuxStatusError": "java.io.FileNotFoundException: /sys/fs/selinux/status: open failed: EACCES (Permission denied)"
+    },
+    "revoke_without_restart": {
+      "root": "exit=0 uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0\nKernel Version: 33808\n",
+      "uid": 10054,
+      "elapsedMs": 20817,
+      "uiTicks": 2,
+      "sensorRegistered": true,
+      "sensorEvents": 2,
+      "sensorTimestampNs": 20654865377,
+      "dns": "104.20.23.154",
+      "https": "HTTP 200",
+      "touches": 0,
+      "nativeKeyboardText": "",
+      "audio": "muted playback",
+      "audioFrames": 3754,
+      "control": {
+        "uid": 10054,
+        "freshFd": false,
+        "retainedFd": true,
+        "infoRc": -1,
+        "infoErrno": 1,
+        "version": 0,
+        "uapi": 0,
+        "seccomp": 0,
+        "noNewPrivs": 0,
+        "freshAttempted": true,
+        "seccompProbeSignal": -1,
+        "netlinkErrnos": [
+          13,
+          0,
+          0
+        ]
+      },
+      "protectedRead": "java.io.FileNotFoundException: /data/local/tmp/ksu-selinux-canary: open failed: EACCES (Permission denied)",
+      "cleanupIsolation": {
+        "/system/bin/su": "visible",
+        "/system/xbin/su": 2,
+        "/system/etc/ksu-emulator": "visible",
+        "/system/etc/ksu-emulator/mumu-disk-cleanup": "visible",
+        "/data/adb": 13,
+        "/dev/socket/mumu_disk_cleanup": 13,
+        "socket": "java.io.IOException: Permission denied"
+      },
+      "selinuxStatusError": "java.io.FileNotFoundException: /sys/fs/selinux/status: open failed: EACCES (Permission denied)"
+    },
+    "revoked_su": "java.io.IOException: Cannot run program \"su\": error=2, No such file or directory",
+    "granted_su_and_services": {
+      "root": "exit=0 uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0\nKernel Version: 33808\n",
+      "uid": 10054,
+      "elapsedMs": 22206,
+      "uiTicks": 2,
+      "sensorRegistered": true,
+      "sensorEvents": 2,
+      "sensorTimestampNs": 22054865377,
+      "dns": "104.20.23.154",
+      "https": "HTTP 200",
+      "touches": 0,
+      "nativeKeyboardText": "",
+      "audio": "muted playback",
+      "audioFrames": 3925,
+      "control": {
+        "uid": 10054,
+        "freshFd": true,
+        "retainedFd": true,
+        "infoRc": 0,
+        "infoErrno": 0,
+        "version": 33808,
+        "uapi": 7,
+        "seccomp": 0,
+        "noNewPrivs": 0,
+        "freshAttempted": true,
+        "seccompProbeSignal": -1,
+        "netlinkErrnos": [
+          13,
+          0,
+          0
+        ]
+      },
+      "protectedRead": "java.io.FileNotFoundException: /data/local/tmp/ksu-selinux-canary: open failed: EACCES (Permission denied)",
+      "cleanupIsolation": {
+        "/system/bin/su": "visible",
+        "/system/xbin/su": 2,
+        "/system/etc/ksu-emulator": "visible",
+        "/system/etc/ksu-emulator/mumu-disk-cleanup": "visible",
+        "/data/adb": 13,
+        "/dev/socket/mumu_disk_cleanup": 13,
+        "socket": "java.io.IOException: Permission denied"
+      },
+      "selinuxStatusError": "java.io.FileNotFoundException: /sys/fs/selinux/status: open failed: EACCES (Permission denied)"
+    },
+    "system_uid_profile": {
+      "key": "android",
+      "uid": 1000,
+      "stored": false,
+      "allow_su": false,
+      "non_root": {
+        "use_default": true,
+        "umount_modules": true
+      }
+    },
+    "actual_enforcement": "1"
+  },
+  "probe_hashes": {
+    "control_probe": "e78b412f6772add67a7ae5b7a53a8dba7dcd97e78baf80d254071a340b870fdb",
+    "overlay_identity": "8efc58f8a8e775375a5626ab6544f1ddc02bb6b54d17604d7feede7d09c0d420",
+    "path_probe": "d84b2762b3ea53a54acdd9d005de63ec6bc8a59ad5d585839112c64d96fe5d7d"
+  }
+}

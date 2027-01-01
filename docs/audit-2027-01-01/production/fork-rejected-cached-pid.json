@@ -1,0 +1,545 @@
+{
+  "context": {
+    "serial": "127.0.0.1:26688",
+    "boot_id": "fea9cf86-5c97-48c1-a652-1cf0b7406f17",
+    "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+    "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+    "actual_selinux_enforcing": "1",
+    "client": "17.32.3",
+    "tools": "14.13.2",
+    "bridge_sha256": "06024cd0af1e0fc8a52d054c83f7e21a46777a3d51e83c31fc465d50109b57ab"
+  },
+  "cases": [
+    {
+      "key": "shell-1-v8-0",
+      "exit": 0,
+      "passed": true,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 3848,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": {
+              "child_exit": 23,
+              "events": [
+                {
+                  "pid": 4338,
+                  "parent_pid": 3848,
+                  "origin": "fork"
+                }
+              ],
+              "dex_load": true,
+              "child_wait_seconds": 0.18075212487019598,
+              "trigger": "external after RPC quiescence",
+              "java_agent_retained_in_parent": true
+            },
+            "passed": true
+          }
+        },
+        "bridge_sha256": "06024cd0af1e0fc8a52d054c83f7e21a46777a3d51e83c31fc465d50109b57ab",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26688",
+          "boot_id": "fea9cf86-5c97-48c1-a652-1cf0b7406f17",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "06024cd0af1e0fc8a52d054c83f7e21a46777a3d51e83c31fc465d50109b57ab"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": true
+      }
+    },
+    {
+      "key": "shell-1-v8-1",
+      "exit": 0,
+      "passed": true,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 4388,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": {
+              "child_exit": 23,
+              "events": [
+                {
+                  "pid": 4513,
+                  "parent_pid": 4388,
+                  "origin": "fork"
+                }
+              ],
+              "dex_load": true,
+              "child_wait_seconds": 0.1762723750434816,
+              "trigger": "external after RPC quiescence",
+              "java_agent_retained_in_parent": true
+            },
+            "passed": true
+          }
+        },
+        "bridge_sha256": "06024cd0af1e0fc8a52d054c83f7e21a46777a3d51e83c31fc465d50109b57ab",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26688",
+          "boot_id": "fea9cf86-5c97-48c1-a652-1cf0b7406f17",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "06024cd0af1e0fc8a52d054c83f7e21a46777a3d51e83c31fc465d50109b57ab"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": true
+      }
+    },
+    {
+      "key": "shell-1-v8-2",
+      "exit": 0,
+      "passed": true,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 4554,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": {
+              "child_exit": 23,
+              "events": [
+                {
+                  "pid": 4684,
+                  "parent_pid": 4554,
+                  "origin": "fork"
+                }
+              ],
+              "dex_load": true,
+              "child_wait_seconds": 0.17366304202005267,
+              "trigger": "external after RPC quiescence",
+              "java_agent_retained_in_parent": true
+            },
+            "passed": true
+          }
+        },
+        "bridge_sha256": "06024cd0af1e0fc8a52d054c83f7e21a46777a3d51e83c31fc465d50109b57ab",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26688",
+          "boot_id": "fea9cf86-5c97-48c1-a652-1cf0b7406f17",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "06024cd0af1e0fc8a52d054c83f7e21a46777a3d51e83c31fc465d50109b57ab"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": true
+      }
+    },
+    {
+      "key": "shell-1-v8-3",
+      "exit": 0,
+      "passed": true,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 4729,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": {
+              "child_exit": 23,
+              "events": [
+                {
+                  "pid": 4814,
+                  "parent_pid": 4729,
+                  "origin": "fork"
+                }
+              ],
+              "dex_load": true,
+              "child_wait_seconds": 0.168665915960446,
+              "trigger": "external after RPC quiescence",
+              "java_agent_retained_in_parent": true
+            },
+            "passed": true
+          }
+        },
+        "bridge_sha256": "06024cd0af1e0fc8a52d054c83f7e21a46777a3d51e83c31fc465d50109b57ab",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26688",
+          "boot_id": "fea9cf86-5c97-48c1-a652-1cf0b7406f17",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "06024cd0af1e0fc8a52d054c83f7e21a46777a3d51e83c31fc465d50109b57ab"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": true
+      }
+    },
+    {
+      "key": "shell-1-v8-4",
+      "exit": 0,
+      "passed": true,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 4856,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": {
+              "child_exit": 23,
+              "events": [
+                {
+                  "pid": 4946,
+                  "parent_pid": 4856,
+                  "origin": "fork"
+                }
+              ],
+              "dex_load": true,
+              "child_wait_seconds": 0.1801691660657525,
+              "trigger": "external after RPC quiescence",
+              "java_agent_retained_in_parent": true
+            },
+            "passed": true
+          }
+        },
+        "bridge_sha256": "06024cd0af1e0fc8a52d054c83f7e21a46777a3d51e83c31fc465d50109b57ab",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26688",
+          "boot_id": "fea9cf86-5c97-48c1-a652-1cf0b7406f17",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "06024cd0af1e0fc8a52d054c83f7e21a46777a3d51e83c31fc465d50109b57ab"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": true
+      }
+    },
+    {
+      "key": "shell-1-v8-5",
+      "exit": 0,
+      "passed": true,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 4990,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": {
+              "child_exit": 23,
+              "events": [
+                {
+                  "pid": 5071,
+                  "parent_pid": 4990,
+                  "origin": "fork"
+                }
+              ],
+              "dex_load": true,
+              "child_wait_seconds": 0.17510224995203316,
+              "trigger": "external after RPC quiescence",
+              "java_agent_retained_in_parent": true
+            },
+            "passed": true
+          }
+        },
+        "bridge_sha256": "06024cd0af1e0fc8a52d054c83f7e21a46777a3d51e83c31fc465d50109b57ab",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26688",
+          "boot_id": "fea9cf86-5c97-48c1-a652-1cf0b7406f17",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "06024cd0af1e0fc8a52d054c83f7e21a46777a3d51e83c31fc465d50109b57ab"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": true
+      }
+    },
+    {
+      "key": "shell-1-v8-6",
+      "exit": 0,
+      "passed": true,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 5112,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": {
+              "child_exit": 23,
+              "events": [
+                {
+                  "pid": 5194,
+                  "parent_pid": 5112,
+                  "origin": "fork"
+                }
+              ],
+              "dex_load": true,
+              "child_wait_seconds": 0.17981024994514883,
+              "trigger": "external after RPC quiescence",
+              "java_agent_retained_in_parent": true
+            },
+            "passed": true
+          }
+        },
+        "bridge_sha256": "06024cd0af1e0fc8a52d054c83f7e21a46777a3d51e83c31fc465d50109b57ab",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26688",
+          "boot_id": "fea9cf86-5c97-48c1-a652-1cf0b7406f17",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "06024cd0af1e0fc8a52d054c83f7e21a46777a3d51e83c31fc465d50109b57ab"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": true
+      }
+    },
+    {
+      "key": "shell-1-v8-7",
+      "exit": 1,
+      "passed": false,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 5242,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": "Expected event did not arrive",
+            "exception": "AssertionError",
+            "traceback": "Traceback (most recent call last):\n  File \"<workspace>/tests/guest/qualify_frida_extra.py\", line 58, in case\n    report['cases'][name] = {'expected': expected, 'observed': function(), 'passed': True}\n                                                               ^^^^^^^^^^\n  File \"<workspace>/tests/guest/qualify_frida_extra.py\", line 166, in child_gating\n    child_result = wait_for(lambda: adb.su('cat ' + shlex.quote(control['base'] + '.result') +\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<workspace>/tests/guest/qualify_frida.py\", line 46, in wait_for\n    raise AssertionError(\"Expected event did not arrive\")\nAssertionError: Expected event did not arrive\n",
+            "passed": false
+          }
+        },
+        "bridge_sha256": "06024cd0af1e0fc8a52d054c83f7e21a46777a3d51e83c31fc465d50109b57ab",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26688",
+          "boot_id": "fea9cf86-5c97-48c1-a652-1cf0b7406f17",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "06024cd0af1e0fc8a52d054c83f7e21a46777a3d51e83c31fc465d50109b57ab"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "child_gating_failure_diagnostics": [
+          {
+            "pid": 5325,
+            "command": "io.github.kernelsuemulator.probe                                                                   ",
+            "status": "Name:\tThread-6\nUmask:\t0077\nState:\tS (sleeping)\nTgid:\t5325\nNgid:\t0\nPid:\t5325\nPPid:\t5242\nTracerPid:\t0\nUid:\t10054\t10054\t10054\t10054\nGid:\t10054\t10054\t10054\t10054\nFDSize:\t128\nGroups:\t3003 9997 20054 50054 \nNStgid:\t5325\nNSpid:\t5325\nNSpgid:\t2254\nNSsid:\t1\nVmPeak:\t14141604 kB\nVmSize:\t14125184 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  135888 kB\nVmRSS:\t  135888 kB\nRssAnon:\t  119560 kB\nRssFile:\t    6652 kB\nRssShmem:\t    9676 kB\nVmData:\t 1447852 kB\nVmStk:\t    8192 kB\nVmExe:\t      12 kB\nVmLib:\t  167860 kB\nVmPTE:\t    1072 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nThreads:\t5\nSigQ:\t0/15632\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000080001204\nSigIgn:\t0000000000000001\nSigCgt:\t0000006e400084f8\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t2\nSpeculation_Store_Bypass:\tunknown\nCpus_allowed:\tf\nCpus_allowed_list:\t0-3\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t19\nnonvoluntary_ctxt_switches:\t0",
+            "wchan": "poll_schedule_timeout.constprop.6",
+            "backtrace": "----- pid 5325 at 2027-01-01 08:10:22.317521917-0500 -----\nCmd line: io.github.kernelsuemulator.probe\nABI: 'arm64'\n\n\"Thread-6\" sysTid=5325\n    #00 pc 00000000000a18f8  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xa0000) (__ppoll+8) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 000000000005ec40  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x58000) (ppoll64+212) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #02 pc 000000000005eb44  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x58000) (ppoll+48) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #03 pc 000000000102beb4  /memfd:jit-cache (deleted)\n    #04 pc 000000000102c090  /memfd:jit-cache (deleted)\n    #05 pc 0000000000e8f498  /memfd:jit-cache (deleted)\n    #06 pc 0000000000f84710  /memfd:jit-cache (deleted)\n    #07 pc 0000000000e95968  /memfd:jit-cache (deleted)\n    #08 pc 0000000000000200  <anonymous:7e0b3be000>\n\n\"gmain\" sysTid=5327\n    #00 pc 00000000000a18f4  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xa0000) (__ppoll+4) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 000000000005ec40  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x58000) (ppoll64+212) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #02 pc 000000000005eb44  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x58000) (ppoll+48) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #03 pc 000000000102beb4  /memfd:jit-cache (deleted)\n    #04 pc 000000000102bf54  /memfd:jit-cache (deleted)\n    #05 pc 000000000102caf0  /memfd:jit-cache (deleted)\n    #06 pc 00000000010419c0  /memfd:jit-cache (deleted)\n    #07 pc 00000000000b5fb8  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xaa000) (__pthread_start(void*)+264) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #08 pc 00000000000543cc  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x54000) (__start_thread+64) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n\n\"pool-spawner\" sysTid=5328\n    #00 pc 0000000000f8bd34  /memfd:jit-cache (deleted)\n    #01 pc 000000000104210c  /memfd:jit-cache (deleted)\n    #02 pc 00000000010442b8  /memfd:jit-cache (deleted)\n    #03 pc 0000000001043f38  /memfd:jit-cache (deleted)\n    #04 pc 00000000010419c0  /memfd:jit-cache (deleted)\n    #05 pc 00000000000b5fb8  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xaa000) (__pthread_start(void*)+264) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #06 pc 00000000000543cc  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x54000) (__start_thread+64) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n\n\"gdbus\" sysTid=5329\n    #00 pc 00000000000a18f4  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xa0000) (__ppoll+4) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 000000000005ec40  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x58000) (ppoll64+212) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #02 pc 000000000005eb44  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x58000) (ppoll+48) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #03 pc 000000000102beb4  /memfd:jit-cache (deleted)\n    #04 pc 000000000102c090  /memfd:jit-cache (deleted)\n    #05 pc 0000000000fec388  /memfd:jit-cache (deleted)\n    #06 pc 00000000010419c0  /memfd:jit-cache (deleted)\n    #07 pc 00000000000b5fb8  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xaa000) (__pthread_start(void*)+264) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #08 pc 00000000000543cc  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x54000) (__start_thread+64) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n\n\"Thread-28\" sysTid=5330\n    #00 pc 000000000004e55c  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x4e000) (syscall+28) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 000000000068f320  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::ThreadList::SuspendAllInternal(art::Thread*, art::Thread*, art::Thread*, art::SuspendReason)+808) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #02 pc 000000000068fa3c  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::ThreadList::SuspendAll(char const*, bool)+172) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #03 pc 00000000010166fc  /memfd:jit-cache (deleted)\n    #04 pc 00000000010160b4  /memfd:jit-cache (deleted)\n    #05 pc 0000000000f1eb0c  /memfd:jit-cache (deleted)\n    #06 pc 000000000114886c  /memfd:jit-cache (deleted)\n    #07 pc 0000000001148c2c  /memfd:jit-cache (deleted)\n    #08 pc 00000000011486e4  /memfd:jit-cache (deleted)\n    #09 pc 00000000012c7928  /memfd:jit-cache (deleted)\n\n----- end 5325 -----"
+          }
+        ],
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": false
+      }
+    },
+    {
+      "key": "shell-1-v8-8",
+      "exit": 1,
+      "passed": false,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 7084,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": "('134', {'result': 134, 'error': ''})",
+            "exception": "AssertionError",
+            "traceback": "Traceback (most recent call last):\n  File \"<workspace>/tests/guest/qualify_frida_extra.py\", line 58, in case\n    report['cases'][name] = {'expected': expected, 'observed': function(), 'passed': True}\n                                                               ^^^^^^^^^^\n  File \"<workspace>/tests/guest/qualify_frida_extra.py\", line 169, in child_gating\n    assert child_result == '23', (child_result, status)\n           ^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('134', {'result': 134, 'error': ''})\n",
+            "passed": false
+          }
+        },
+        "bridge_sha256": "06024cd0af1e0fc8a52d054c83f7e21a46777a3d51e83c31fc465d50109b57ab",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26688",
+          "boot_id": "fea9cf86-5c97-48c1-a652-1cf0b7406f17",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "06024cd0af1e0fc8a52d054c83f7e21a46777a3d51e83c31fc465d50109b57ab"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "child_gating_failure_diagnostics": [],
+        "child_gating_parent_backtrace": "----- pid 7084 at 2027-01-01 08:10:34.772906298-0500 -----\nCmd line: io.github.kernelsuemulator.probe\nABI: 'arm64'\n\n\"uemulator.probe\" sysTid=7084\n    #00 pc 00000000000a17f8  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xa0000) (__epoll_pwait+8) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 0000000000018764  /system/lib64/libutils.so (android::Looper::pollInner(int)+180) (BuildId: b1f524aa9283c8bcee506c5e9f981295)\n    #02 pc 0000000000018648  /system/lib64/libutils.so (android::Looper::pollOnce(int, int*, int*, void**)+112) (BuildId: b1f524aa9283c8bcee506c5e9f981295)\n    #03 pc 0000000000157d24  /system/lib64/libandroid_runtime.so (android::android_os_MessageQueue_nativePollOnce(_JNIEnv*, _jobject*, long, int)+44) (BuildId: 64e9be8f1accd94bc2dfd464d2f04c07)\n    #04 pc 00000000001a222c  /system/framework/arm64/boot-framework.oat (art_jni_trampoline+108) (BuildId: d447754557ea123c1450d27ff7fbe01aa0a1a422)\n    #05 pc 000000000022258c  /apex/com.android.art/lib64/libart.so (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n\n\"Signal Catcher\" sysTid=7089\n    #00 pc 00000000000a1238  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xa0000) (__rt_sigtimedwait+8) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 0000000000061690  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x61000) (sigwait64+88) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #02 pc 000000000064df9c  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::SignalCatcher::WaitForSignal(art::Thread*, art::SignalSet&)+420) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #03 pc 000000000064cbc8  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::SignalCatcher::Run(void*)+268) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #04 pc 00000000000b5fb8  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xaa000) (__pthread_start(void*)+264) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #05 pc 00000000000543cc  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x54000) (__start_thread+64) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n\n\"perfetto_hprof_\" sysTid=7090\n    #00 pc 00000000000a0594  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xa0000) (read+4) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 0000000000021110  /apex/com.android.art/lib64/libperfetto_hprof.so (void* std::__1::__thread_proxy<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct> >, ArtPlugin_Initialize::$_33> >(void*)+280) (BuildId: 3581736a86bbf1c939fabe74e6aea6a1)\n    #02 pc 00000000000b5fb8  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xaa000) (__pthread_start(void*)+264) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #03 pc 00000000000543cc  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x54000) (__start_thread+64) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n\n\"Jit thread pool\" sysTid=7091\n    #00 pc 000000000004e55c  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x4e000) (syscall+28) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 000000000028bba8  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::ConditionVariable::WaitHoldingLocks(art::Thread*)+148) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #02 pc 0000000000695d44  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::ThreadPool::GetTask(art::Thread*)+120) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #03 pc 0000000000695168  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::ThreadPoolWorker::Run()+144) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #04 pc 0000000000694c18  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::ThreadPoolWorker::Callback(void*)+192) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #05 pc 00000000000b5fb8  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xaa000) (__pthread_start(void*)+264) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #06 pc 00000000000543cc  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x54000) (__start_thread+64) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n\n\"HeapTaskDaemon\" sysTid=7092\n    #00 pc 000000000004e55c  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x4e000) (syscall+28) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 000000000028bba8  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::ConditionVariable::WaitHoldingLocks(art::Thread*)+148) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #02 pc 00000000003b55c4  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::gc::TaskProcessor::GetTask(art::Thread*)+532) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #03 pc 00000000003b5ec4  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::gc::TaskProcessor::RunAllTasks(art::Thread*)+92) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #04 pc 000000000000febc  /apex/com.android.art/javalib/arm64/boot-core-libart.oat (art_jni_trampoline+92) (BuildId: 8bec7f08e8fc4f173928f0d6db97216931cb17fc)\n    #05 pc 000000000022258c  /apex/com.android.art/lib64/libart.so (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n\n\"ReferenceQueueD\" sysTid=7093\n    #00 pc 000000000004e55c  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x4e000) (syscall+28) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 000000000028bba8  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::ConditionVariable::WaitHoldingLocks(art::Thread*)+148) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #02 pc 000000000055aad0  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::Monitor::Wait(art::Thread*, long, int, bool, art::ThreadState)+540) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #03 pc 000000000055c2b4  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::Monitor::Wait(art::Thread*, art::ObjPtr<art::mirror::Object>, long, int, bool, art::ThreadState)+296) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #04 pc 00000000000ab35c  /apex/com.android.art/javalib/arm64/boot.oat (art_jni_trampoline+108) (BuildId: c1eabc4346d20722086b0b835a8686b8f2d7b224)\n    #05 pc 000000000022258c  /apex/com.android.art/lib64/libart.so (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n\n\"FinalizerDaemon\" sysTid=7094\n    #00 pc 000000000004e55c  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x4e000) (syscall+28) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 000000000028bba8  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::ConditionVariable::WaitHoldingLocks(art::Thread*)+148) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #02 pc 000000000055aad0  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::Monitor::Wait(art::Thread*, long, int, bool, art::ThreadState)+540) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #03 pc 000000000055c2b4  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::Monitor::Wait(art::Thread*, art::ObjPtr<art::mirror::Object>, long, int, bool, art::ThreadState)+296) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #04 pc 00000000000ab35c  /apex/com.android.art/javalib/arm64/boot.oat (art_jni_trampoline+108) (BuildId: c1eabc4346d20722086b0b835a8686b8f2d7b224)\n    #05 pc 000000000022258c  /apex/com.android.art/lib64/libart.so (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n\n\"FinalizerWatchd\" sysTid=7095\n    #00 pc 000000000004e55c  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x4e000) (syscall+28) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 000000000028bba8  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::ConditionVariable::WaitHoldingLocks(art::Thread*)+148) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #02 pc 000000000055aad0  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::Monitor::Wait(art::Thread*, long, int, bool, art::ThreadState)+540) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #03 pc 000000000055c2b4  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::Monitor::Wait(art::Thread*, art::ObjPtr<art::mirror::Object>, long, int, bool, art::ThreadState)+296) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #04 pc 00000000000ab35c  /apex/com.android.art/javalib/arm64/boot.oat (art_jni_trampoline+108) (BuildId: c1eabc4346d20722086b0b835a8686b8f2d7b224)\n    #05 pc 000000000022258c  /apex/com.android.art/lib64/libart.so (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n\n\"Binder:7084_1\" sysTid=7096\n    #00 pc 00000000000a0834  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xa0000) (__ioctl+4) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 000000000005c3cc  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x58000) (ioctl+152) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #02 pc 0000000000045840  /system/lib64/libbinder.so (android::IPCThreadState::talkWithDriver(bool)+288) (BuildId: dd264efc4d7a6d510020033213856f37)\n    #03 pc 0000000000045b18  /system/lib64/libbinder.so (android::IPCThreadState::getAndExecuteCommand()+24) (BuildId: dd264efc4d7a6d510020033213856f37)\n    #04 pc 0000000000046410  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool(bool)+68) (BuildId: dd264efc4d7a6d510020033213856f37)\n    #05 pc 000000000006c2b4  /system/lib64/libbinder.so (android::PoolThread::threadLoop()+24) (BuildId: dd264efc4d7a6d510020033213856f37)\n    #06 pc 0000000000013094  /system/lib64/libutils.so (android::Thread::_threadLoop(void*)+260) (BuildId: b1f524aa9283c8bcee506c5e9f981295)\n    #07 pc 00000000000c1498  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell(void*)+144) (BuildId: 64e9be8f1accd94bc2dfd464d2f04c07)\n    #08 pc 0000000000012964  /system/lib64/libutils.so (thread_data_t::trampoline(thread_data_t const*)+404) (BuildId: b1f524aa9283c8bcee506c5e9f981295)\n    #09 pc 00000000000b5fb8  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xaa000) (__pthread_start(void*)+264) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #10 pc 00000000000543cc  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x54000) (__start_thread+64) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n\n\"Binder:7084_2\" sysTid=7097\n    #00 pc 00000000000a0834  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xa0000) (__ioctl+4) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 000000000005c3cc  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x58000) (ioctl+152) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #02 pc 0000000000045840  /system/lib64/libbinder.so (android::IPCThreadState::talkWithDriver(bool)+288) (BuildId: dd264efc4d7a6d510020033213856f37)\n    #03 pc 0000000000045b18  /system/lib64/libbinder.so (android::IPCThreadState::getAndExecuteCommand()+24) (BuildId: dd264efc4d7a6d510020033213856f37)\n    #04 pc 0000000000046410  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool(bool)+68) (BuildId: dd264efc4d7a6d510020033213856f37)\n    #05 pc 000000000006c2b4  /system/lib64/libbinder.so (android::PoolThread::threadLoop()+24) (BuildId: dd264efc4d7a6d510020033213856f37)\n    #06 pc 0000000000013094  /system/lib64/libutils.so (android::Thread::_threadLoop(void*)+260) (BuildId: b1f524aa9283c8bcee506c5e9f981295)\n    #07 pc 00000000000c1498  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell(void*)+144) (BuildId: 64e9be8f1accd94bc2dfd464d2f04c07)\n    #08 pc 0000000000012964  /system/lib64/libutils.so (thread_data_t::trampoline(thread_data_t const*)+404) (BuildId: b1f524aa9283c8bcee506c5e9f981295)\n    #09 pc 00000000000b5fb8  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xaa000) (__pthread_start(void*)+264) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #10 pc 00000000000543cc  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x54000) (__start_thread+64) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n\n\"Binder:7084_3\" sysTid=7098\n    #00 pc 00000000000a0834  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xa0000) (__ioctl+4) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 000000000005c3cc  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x58000) (ioctl+152) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #02 pc 0000000000045840  /system/lib64/libbinder.so (android::IPCThreadState::talkWithDriver(bool)+288) (BuildId: dd264efc4d7a6d510020033213856f37)\n    #03 pc 0000000000045b18  /system/lib64/libbinder.so (android::IPCThreadState::getAndExecuteCommand()+24) (BuildId: dd264efc4d7a6d510020033213856f37)\n    #04 pc 0000000000046410  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool(bool)+68) (BuildId: dd264efc4d7a6d510020033213856f37)\n    #05 pc 000000000006c2b4  /system/lib64/libbinder.so (android::PoolThread::threadLoop()+24) (BuildId: dd264efc4d7a6d510020033213856f37)\n    #06 pc 0000000000013094  /system/lib64/libutils.so (android::Thread::_threadLoop(void*)+260) (BuildId: b1f524aa9283c8bcee506c5e9f981295)\n    #07 pc 00000000000c1498  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell(void*)+144) (BuildId: 64e9be8f1accd94bc2dfd464d2f04c07)\n    #08 pc 0000000000012964  /system/lib64/libutils.so (thread_data_t::trampoline(thread_data_t const*)+404) (BuildId: b1f524aa9283c8bcee506c5e9f981295)\n    #09 pc 00000000000b5fb8  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xaa000) (__pthread_start(void*)+264) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #10 pc 00000000000543cc  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x54000) (__start_thread+64) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n\n\"Profile Saver\" sysTid=7099\n    #00 pc 000000000004e55c  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x4e000) (syscall+28) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 000000000028bf78  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::ConditionVariable::TimedWait(art::Thread*, long, int)+172) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #02 pc 000000000041ec60  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::ProfileSaver::Run()+748) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #03 pc 0000000000424044  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::ProfileSaver::RunProfileSaverThread(void*)+180) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #04 pc 00000000000b5fb8  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xaa000) (__pthread_start(void*)+264) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #05 pc 00000000000543cc  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x54000) (__start_thread+64) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n\n\"RenderThread\" sysTid=7100\n    #00 pc 00000000000a17f8  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xa0000) (__epoll_pwait+8) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 0000000000018764  /system/lib64/libutils.so (android::Looper::pollInner(int)+180) (BuildId: b1f524aa9283c8bcee506c5e9f981295)\n    #02 pc 0000000000018648  /system/lib64/libutils.so (android::Looper::pollOnce(int, int*, int*, void**)+112) (BuildId: b1f524aa9283c8bcee506c5e9f981295)\n    #03 pc 00000000003c72e0  /system/lib64/libhwui.so (android::uirenderer::ThreadBase::waitForWork()+132) (BuildId: 986537f6e521e512f70b76f73abdf54d)\n    #04 pc 00000000003c7130  /system/lib64/libhwui.so (android::uirenderer::renderthread::RenderThread::threadLoop()+76) (BuildId: 986537f6e521e512f70b76f73abdf54d)\n    #05 pc 0000000000013094  /system/lib64/libutils.so (android::Thread::_threadLoop(void*)+260) (BuildId: b1f524aa9283c8bcee506c5e9f981295)\n    #06 pc 0000000000012964  /system/lib64/libutils.so (thread_data_t::trampoline(thread_data_t const*)+404) (BuildId: b1f524aa9283c8bcee506c5e9f981295)\n    #07 pc 00000000000b5fb8  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xaa000) (__pthread_start(void*)+264) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #08 pc 00000000000543cc  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x54000) (__start_thread+64) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n\n\"GLThread 39\" sysTid=7103\n    #00 pc 00000000000a0834  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xa0000) (__ioctl+4) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 000000000005c3cc  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x58000) (ioctl+152) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #02 pc 000000000002eff8  /system/lib64/libOpenglSystemCommon.so (VAddressProvider::pingSubDeviceImplLocked(void*, unsigned int, bool)+340) (BuildId: 7f7f233d2f690ac4a34a38aec95d122b)\n    #03 pc 000000000002f08c  /system/lib64/libOpenglSystemCommon.so (VAddressProvider::waitSubDevice(void*)+52) (BuildId: 7f7f233d2f690ac4a34a38aec95d122b)\n    #04 pc 000000000002dcc4  /system/lib64/libOpenglSystemCommon.so (VAddressStream::readDirectly(void*, unsigned long)+384) (BuildId: 7f7f233d2f690ac4a34a38aec95d122b)\n    #05 pc 00000000000489e4  /system/lib64/libGLESv2_enc.so (glGetError_enc_x64(void*)+88) (BuildId: eff64129d18579b209361bfe9126cba8)\n    #06 pc 000000000002d30c  /system/lib64/libGLESv2_enc.so (GL2Encoder::s_glGetError(void*)+188) (BuildId: eff64129d18579b209361bfe9126cba8)\n    #07 pc 000000000018c4a8  /system/framework/arm64/boot-framework.oat (art_jni_trampoline+88) (BuildId: d447754557ea123c1450d27ff7fbe01aa0a1a422)\n    #08 pc 000000000022258c  /apex/com.android.art/lib64/libart.so (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n\n\"Thread-4\" sysTid=7106\n    #00 pc 000000000004e55c  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x4e000) (syscall+28) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 000000000009680c  /system/lib64/libaudioclient.so (android::ClientProxy::obtainBuffer(android::Proxy::Buffer*, timespec const*, timespec*)+692) (BuildId: f1413cd56f774f85a698fbbdb0624ae6)\n    #02 pc 0000000000088bb4  /system/lib64/libaudioclient.so (android::AudioTrack::obtainBuffer(android::AudioTrack::Buffer*, timespec const*, timespec*, unsigned long*)+564) (BuildId: f1413cd56f774f85a698fbbdb0624ae6)\n    #03 pc 0000000000091bcc  /system/lib64/libaudioclient.so (android::AudioTrack::write(void const*, unsigned long, bool)+376) (BuildId: f1413cd56f774f85a698fbbdb0624ae6)\n    #04 pc 00000000001840e4  /system/lib64/libandroid_runtime.so (int android_media_AudioTrack_writeArray<_jshortArray*>(_JNIEnv*, _jobject*, _jshortArray*, int, int, int, unsigned char)+512) (BuildId: 64e9be8f1accd94bc2dfd464d2f04c07)\n    #05 pc 00000000001b3f90  /system/framework/arm64/boot-framework.oat (art_jni_trampoline+144) (BuildId: d447754557ea123c1450d27ff7fbe01aa0a1a422)\n    #06 pc 000000000022258c  /apex/com.android.art/lib64/libart.so (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n\n\"AudioTrack\" sysTid=7109\n    #00 pc 000000000004e55c  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x4e000) (syscall+28) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 000000000005395c  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x53000) (__futex_wait_ex(void volatile*, bool, int, bool, timespec const*)+144) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #02 pc 00000000000b52fc  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xaa000) (pthread_cond_timedwait+140) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #03 pc 0000000000087048  /system/lib64/libaudioclient.so (android::AudioTrack::AudioTrackThread::threadLoop()+524) (BuildId: f1413cd56f774f85a698fbbdb0624ae6)\n    #04 pc 000000000001315c  /system/lib64/libutils.so (android::Thread::_threadLoop(void*)+460) (BuildId: b1f524aa9283c8bcee506c5e9f981295)\n    #05 pc 00000000000c1498  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell(void*)+144) (BuildId: 64e9be8f1accd94bc2dfd464d2f04c07)\n    #06 pc 0000000000012964  /system/lib64/libutils.so (thread_data_t::trampoline(thread_data_t const*)+404) (BuildId: b1f524aa9283c8bcee506c5e9f981295)\n    #07 pc 00000000000b5fb8  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xaa000) (__pthread_start(void*)+264) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #08 pc 00000000000543cc  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x54000) (__start_thread+64) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n\n\"OkHttp Connecti\" sysTid=7110\n    #00 pc 000000000004e55c  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x4e000) (syscall+28) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 000000000028bf78  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::ConditionVariable::TimedWait(art::Thread*, long, int)+172) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #02 pc 000000000055aae4  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::Monitor::Wait(art::Thread*, long, int, bool, art::ThreadState)+560) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #03 pc 000000000055c2b4  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::Monitor::Wait(art::Thread*, art::ObjPtr<art::mirror::Object>, long, int, bool, art::ThreadState)+296) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #04 pc 00000000000ab35c  /apex/com.android.art/javalib/arm64/boot.oat (art_jni_trampoline+108) (BuildId: c1eabc4346d20722086b0b835a8686b8f2d7b224)\n    #05 pc 000000000022258c  /apex/com.android.art/lib64/libart.so (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n\n\"Binder:7084_4\" sysTid=7114\n    #00 pc 00000000000a0834  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xa0000) (__ioctl+4) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 000000000005c3cc  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x58000) (ioctl+152) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #02 pc 0000000000045840  /system/lib64/libbinder.so (android::IPCThreadState::talkWithDriver(bool)+288) (BuildId: dd264efc4d7a6d510020033213856f37)\n    #03 pc 0000000000045b18  /system/lib64/libbinder.so (android::IPCThreadState::getAndExecuteCommand()+24) (BuildId: dd264efc4d7a6d510020033213856f37)\n    #04 pc 0000000000046410  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool(bool)+68) (BuildId: dd264efc4d7a6d510020033213856f37)\n    #05 pc 000000000006c2b4  /system/lib64/libbinder.so (android::PoolThread::threadLoop()+24) (BuildId: dd264efc4d7a6d510020033213856f37)\n    #06 pc 0000000000013094  /system/lib64/libutils.so (android::Thread::_threadLoop(void*)+260) (BuildId: b1f524aa9283c8bcee506c5e9f981295)\n    #07 pc 00000000000c1498  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell(void*)+144) (BuildId: 64e9be8f1accd94bc2dfd464d2f04c07)\n    #08 pc 0000000000012964  /system/lib64/libutils.so (thread_data_t::trampoline(thread_data_t const*)+404) (BuildId: b1f524aa9283c8bcee506c5e9f981295)\n    #09 pc 00000000000b5fb8  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xaa000) (__pthread_start(void*)+264) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #10 pc 00000000000543cc  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x54000) (__start_thread+64) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n\n\"AudioPortEventH\" sysTid=7117\n    #00 pc 00000000000a17f8  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xa0000) (__epoll_pwait+8) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 0000000000018764  /system/lib64/libutils.so (android::Looper::pollInner(int)+180) (BuildId: b1f524aa9283c8bcee506c5e9f981295)\n    #02 pc 0000000000018648  /system/lib64/libutils.so (android::Looper::pollOnce(int, int*, int*, void**)+112) (BuildId: b1f524aa9283c8bcee506c5e9f981295)\n    #03 pc 0000000000157d24  /system/lib64/libandroid_runtime.so (android::android_os_MessageQueue_nativePollOnce(_JNIEnv*, _jobject*, long, int)+44) (BuildId: 64e9be8f1accd94bc2dfd464d2f04c07)\n    #04 pc 00000000001a222c  /system/framework/arm64/boot-framework.oat (art_jni_trampoline+108) (BuildId: d447754557ea123c1450d27ff7fbe01aa0a1a422)\n    #05 pc 000000000022258c  /apex/com.android.art/lib64/libart.so (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n\n\"Okio Watchdog\" sysTid=7119\n    #00 pc 000000000004e55c  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x4e000) (syscall+28) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 000000000028bba8  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::ConditionVariable::WaitHoldingLocks(art::Thread*)+148) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #02 pc 000000000055aad0  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::Monitor::Wait(art::Thread*, long, int, bool, art::ThreadState)+540) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #03 pc 000000000055c2b4  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::Monitor::Wait(art::Thread*, art::ObjPtr<art::mirror::Object>, long, int, bool, art::ThreadState)+296) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #04 pc 00000000000ab35c  /apex/com.android.art/javalib/arm64/boot.oat (art_jni_trampoline+108) (BuildId: c1eabc4346d20722086b0b835a8686b8f2d7b224)\n    #05 pc 000000000022258c  /apex/com.android.art/lib64/libart.so (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n\n\"AsyncTask #2\" sysTid=7123\n    #00 pc 000000000004e55c  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x4e000) (syscall+28) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 000000000066d170  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::Thread::Park(bool, long)+472) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #02 pc 0000000000594c6c  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::Unsafe_park(_JNIEnv*, _jobject*, unsigned char, long)+624) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #03 pc 00000000000adf4c  /apex/com.android.art/javalib/arm64/boot.oat (art_jni_trampoline+108) (BuildId: c1eabc4346d20722086b0b835a8686b8f2d7b224)\n    #04 pc 000000000022258c  /apex/com.android.art/lib64/libart.so (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n\n\"Binder:7084_5\" sysTid=7125\n    #00 pc 00000000000a0834  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xa0000) (__ioctl+4) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 000000000005c3cc  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x58000) (ioctl+152) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #02 pc 0000000000045840  /system/lib64/libbinder.so (android::IPCThreadState::talkWithDriver(bool)+288) (BuildId: dd264efc4d7a6d510020033213856f37)\n    #03 pc 0000000000045b18  /system/lib64/libbinder.so (android::IPCThreadState::getAndExecuteCommand()+24) (BuildId: dd264efc4d7a6d510020033213856f37)\n    #04 pc 0000000000046410  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool(bool)+68) (BuildId: dd264efc4d7a6d510020033213856f37)\n    #05 pc 000000000006c2b4  /system/lib64/libbinder.so (android::PoolThread::threadLoop()+24) (BuildId: dd264efc4d7a6d510020033213856f37)\n    #06 pc 0000000000013094  /system/lib64/libutils.so (android::Thread::_threadLoop(void*)+260) (BuildId: b1f524aa9283c8bcee506c5e9f981295)\n    #07 pc 00000000000c1498  /system/lib64/libandroid_runtime.so (android::AndroidRuntime::javaThreadShell(void*)+144) (BuildId: 64e9be8f1accd94bc2dfd464d2f04c07)\n    #08 pc 0000000000012964  /system/lib64/libutils.so (thread_data_t::trampoline(thread_data_t const*)+404) (BuildId: b1f524aa9283c8bcee506c5e9f981295)\n    #09 pc 00000000000b5fb8  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xaa000) (__pthread_start(void*)+264) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #10 pc 00000000000543cc  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x54000) (__start_thread+64) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n\n\"hwuiTask0\" sysTid=7130\n    #00 pc 000000000004e55c  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x4e000) (syscall+28) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 000000000005395c  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x53000) (__futex_wait_ex(void volatile*, bool, int, bool, timespec const*)+144) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #02 pc 00000000000b5234  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xaa000) (pthread_cond_wait+80) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #03 pc 00000000000564e0  /system/lib64/libc++.so (std::__1::condition_variable::wait(std::__1::unique_lock<std::__1::mutex>&)+20) (BuildId: a2c21a4f9045b7e63b5ad6c03aad9ddb)\n    #04 pc 0000000000472278  /system/lib64/libhwui.so (android::uirenderer::CommonPool::workerLoop()+92) (BuildId: 986537f6e521e512f70b76f73abdf54d)\n    #05 pc 000000000047215c  /system/lib64/libhwui.so (void* std::__1::__thread_proxy<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct> >, android::uirenderer::CommonPool::CommonPool()::$_0> >(void*)+192) (BuildId: 986537f6e521e512f70b76f73abdf54d)\n    #06 pc 00000000000b5fb8  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xaa000) (__pthread_start(void*)+264) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #07 pc 00000000000543cc  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x54000) (__start_thread+64) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n\n\"hwuiTask1\" sysTid=7131\n    #00 pc 000000000004e55c  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x4e000) (syscall+28) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 000000000005395c  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x53000) (__futex_wait_ex(void volatile*, bool, int, bool, timespec const*)+144) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #02 pc 00000000000b5234  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xaa000) (pthread_cond_wait+80) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #03 pc 00000000000564e0  /system/lib64/libc++.so (std::__1::condition_variable::wait(std::__1::unique_lock<std::__1::mutex>&)+20) (BuildId: a2c21a4f9045b7e63b5ad6c03aad9ddb)\n    #04 pc 0000000000472278  /system/lib64/libhwui.so (android::uirenderer::CommonPool::workerLoop()+92) (BuildId: 986537f6e521e512f70b76f73abdf54d)\n    #05 pc 000000000047215c  /system/lib64/libhwui.so (void* std::__1::__thread_proxy<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct> >, android::uirenderer::CommonPool::CommonPool()::$_0> >(void*)+192) (BuildId: 986537f6e521e512f70b76f73abdf54d)\n    #06 pc 00000000000b5fb8  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xaa000) (__pthread_start(void*)+264) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #07 pc 00000000000543cc  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x54000) (__start_thread+64) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n\n\"Binder:7084_3\" sysTid=7132\n    #00 pc 000000000004e55c  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x4e000) (syscall+28) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 000000000005395c  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x53000) (__futex_wait_ex(void volatile*, bool, int, bool, timespec const*)+144) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #02 pc 00000000000b5234  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xaa000) (pthread_cond_wait+80) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #03 pc 00000000000564e0  /system/lib64/libc++.so (std::__1::condition_variable::wait(std::__1::unique_lock<std::__1::mutex>&)+20) (BuildId: a2c21a4f9045b7e63b5ad6c03aad9ddb)\n    #04 pc 00000000000a18a0  /system/lib64/libgui.so (android::AsyncWorker::run()+140) (BuildId: 6f3a68a8b09ee0d5a9e0b47da6c646fc)\n    #05 pc 00000000000a1ca4  /system/lib64/libgui.so (void* std::__1::__thread_proxy<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct> >, void (android::AsyncWorker::*)(), android::AsyncWorker*> >(void*)+60) (BuildId: 6f3a68a8b09ee0d5a9e0b47da6c646fc)\n    #06 pc 00000000000b5fb8  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xaa000) (__pthread_start(void*)+264) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #07 pc 00000000000543cc  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x54000) (__start_thread+64) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n\n\"InsetsAnimation\" sysTid=7133\n    #00 pc 00000000000a17f8  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xa0000) (__epoll_pwait+8) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 0000000000018764  /system/lib64/libutils.so (android::Looper::pollInner(int)+180) (BuildId: b1f524aa9283c8bcee506c5e9f981295)\n    #02 pc 0000000000018648  /system/lib64/libutils.so (android::Looper::pollOnce(int, int*, int*, void**)+112) (BuildId: b1f524aa9283c8bcee506c5e9f981295)\n    #03 pc 0000000000157d24  /system/lib64/libandroid_runtime.so (android::android_os_MessageQueue_nativePollOnce(_JNIEnv*, _jobject*, long, int)+44) (BuildId: 64e9be8f1accd94bc2dfd464d2f04c07)\n    #04 pc 00000000001a222c  /system/framework/arm64/boot-framework.oat (art_jni_trampoline+108) (BuildId: d447754557ea123c1450d27ff7fbe01aa0a1a422)\n    #05 pc 000000000022258c  /apex/com.android.art/lib64/libart.so (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n\n\"gmain\" sysTid=7171\n    #00 pc 00000000000a18f4  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xa0000) (__ppoll+4) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 000000000005ec40  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x58000) (ppoll64+212) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #02 pc 000000000005eb44  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x58000) (ppoll+48) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #03 pc 000000000102beb4  /memfd:jit-cache (deleted)\n    #04 pc 000000000102bf54  /memfd:jit-cache (deleted)\n    #05 pc 000000000102caf0  /memfd:jit-cache (deleted)\n    #06 pc 00000000010419c0  /memfd:jit-cache (deleted)\n    #07 pc 00000000000b5fb8  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xaa000) (__pthread_start(void*)+264) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #08 pc 00000000000543cc  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x54000) (__start_thread+64) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n\n\"pool-spawner\" sysTid=7172\n    #00 pc 0000000000f8bd34  /memfd:jit-cache (deleted)\n    #01 pc 000000000104210c  /memfd:jit-cache (deleted)\n    #02 pc 00000000010442b8  /memfd:jit-cache (deleted)\n    #03 pc 0000000001043f38  /memfd:jit-cache (deleted)\n    #04 pc 00000000010419c0  /memfd:jit-cache (deleted)\n    #05 pc 00000000000b5fb8  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xaa000) (__pthread_start(void*)+264) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #06 pc 00000000000543cc  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x54000) (__start_thread+64) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n\n\"gdbus\" sysTid=7175\n    #00 pc 00000000000a18f4  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xa0000) (__ppoll+4) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 000000000005ec40  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x58000) (ppoll64+212) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #02 pc 000000000005eb44  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x58000) (ppoll+48) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #03 pc 000000000102beb4  /memfd:jit-cache (deleted)\n    #04 pc 000000000102c090  /memfd:jit-cache (deleted)\n    #05 pc 0000000000fec388  /memfd:jit-cache (deleted)\n    #06 pc 00000000010419c0  /memfd:jit-cache (deleted)\n    #07 pc 00000000000b5fb8  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xaa000) (__pthread_start(void*)+264) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #08 pc 00000000000543cc  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x54000) (__start_thread+64) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n\n\"Thread-7\" sysTid=7176\n    #00 pc 00000000000a18f4  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xa0000) (__ppoll+4) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 000000000005ec40  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x58000) (ppoll64+212) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #02 pc 000000000005eb44  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x58000) (ppoll+48) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #03 pc 000000000102beb4  /memfd:jit-cache (deleted)\n    #04 pc 000000000102c090  /memfd:jit-cache (deleted)\n    #05 pc 0000000000eb085c  /memfd:jit-cache (deleted)\n    #06 pc 00000000010419c0  /memfd:jit-cache (deleted)\n    #07 pc 00000000000b5fb8  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xaa000) (__pthread_start(void*)+264) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #08 pc 00000000000543cc  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x54000) (__start_thread+64) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n\n\"uemulator.probe\" sysTid=7180\n    #00 pc 00000000000a18f4  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0xa0000) (__ppoll+4) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 000000000005ec40  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x58000) (ppoll64+212) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #02 pc 000000000005eb44  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x58000) (ppoll+48) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #03 pc 000000000102beb4  /memfd:jit-cache (deleted)\n    #04 pc 000000000102c090  /memfd:jit-cache (deleted)\n    #05 pc 0000000000e887c8  /memfd:jit-cache (deleted)\n    #06 pc 0000000000e885f8  /memfd:jit-cache (deleted)\n    #07 pc 0000000000000394  <anonymous:7e08554000>\n\n\"process reaper\" sysTid=7484\n    #00 pc 000000000004e55c  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (offset 0x4e000) (syscall+28) (BuildId: 1060b2ff5935e54748095b801c54fa66)\n    #01 pc 000000000066d4fc  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::Thread::Park(bool, long)+1380) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #02 pc 0000000000594c6c  /apex/com.android.art/lib64/libart.so!libart.so (offset 0x285000) (art::Unsafe_park(_JNIEnv*, _jobject*, unsigned char, long)+624) (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n    #03 pc 00000000000adf4c  /apex/com.android.art/javalib/arm64/boot.oat (art_jni_trampoline+108) (BuildId: c1eabc4346d20722086b0b835a8686b8f2d7b224)\n    #04 pc 000000000022258c  /apex/com.android.art/lib64/libart.so (BuildId: d365c83e0de12c7f6964c8554dbd88f4)\n\n----- end 7084 -----",
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": false
+      }
+    },
+    {
+      "key": "shell-1-v8-9",
+      "exit": 0,
+      "passed": true,
+      "observed": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 7523,
+        "client": "17.32.3",
+        "cases": {
+          "child_gating": {
+            "expected": "The app child is reported, resumed, and exits with its selected status",
+            "observed": {
+              "child_exit": 23,
+              "events": [
+                {
+                  "pid": 7609,
+                  "parent_pid": 7523,
+                  "origin": "fork"
+                }
+              ],
+              "dex_load": true,
+              "child_wait_seconds": 0.16607800009660423,
+              "trigger": "external after RPC quiescence",
+              "java_agent_retained_in_parent": true
+            },
+            "passed": true
+          }
+        },
+        "bridge_sha256": "06024cd0af1e0fc8a52d054c83f7e21a46777a3d51e83c31fc465d50109b57ab",
+        "child_runtime": "v8",
+        "child_rpc_overlap": false,
+        "suite_sha256": "f25e9adb2e55d933754c405c11c08bc543391beba147ca99413e6eea8e00cd47",
+        "build_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server",
+        "context": {
+          "serial": "127.0.0.1:26688",
+          "boot_id": "fea9cf86-5c97-48c1-a652-1cf0b7406f17",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "06024cd0af1e0fc8a52d054c83f7e21a46777a3d51e83c31fc465d50109b57ab"
+        },
+        "child_gating_detach": [
+          {
+            "reason": "application-requested",
+            "crash": null
+          }
+        ],
+        "target_alive": true,
+        "enforcing": "1",
+        "passed": true
+      }
+    }
+  ],
+  "passed": false,
+  "overlapping_rpc": false
+}

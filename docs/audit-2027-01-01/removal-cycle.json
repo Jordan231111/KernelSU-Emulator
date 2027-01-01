@@ -1,0 +1,363 @@
+{
+  "instance": 3,
+  "steps": {
+    "canaries_before": [
+      "4b1955109c13815aeca23aea6479f92be1179245b8d8caafb9b7bb562e6540dd  /data/local/tmp/ksu-retain-832ffb2491",
+      "01e6a4617df6fee55893de902ed75bd938c8529d7ecdade3cbe07ec81de5678c  /system/etc/ksu-user-retain-832ffb2491"
+    ],
+    "features_before": {
+      "2": 0,
+      "0": 1,
+      "3": 0,
+      "6": 0,
+      "4": 1,
+      "1": 1,
+      "10003": 0
+    },
+    "shell_profile_before": {
+      "key": "com.android.shell",
+      "uid": 2000,
+      "stored": true,
+      "allow_su": true,
+      "root": {
+        "use_default": true,
+        "uid": 0,
+        "gid": 0,
+        "groups": [],
+        "capabilities": [],
+        "selinux_domain": "u:r:ksu:s0",
+        "namespace": "inherited",
+        "flags": [
+          "NO_NEW_PRIVS"
+        ]
+      }
+    },
+    "upgrade": {
+      "serial": "127.0.0.1:26720",
+      "adb_uid": "2000",
+      "privileged_reads": false,
+      "kernel_release": "4.19.195-android-arm64-gedae1315d023",
+      "identity_read_fallback": "uname (kernel sysctl access was denied)",
+      "kernel_version": "#1 SMP PREEMPT Thu Sep 10 15:06:08 CST 2026",
+      "architecture": "aarch64",
+      "android_version": "12",
+      "selinux": "Enforcing",
+      "boot_completed": "1",
+      "installer_ready": "1",
+      "reported_uname_release": "4.19.195-android-arm64-gedae1315d023",
+      "config_gz_sha256": "27fd6094b7f096ed9b08934f2962ea819b3e179c3035f60b05a00b5c44cee3d7",
+      "config": {
+        "CONFIG_MODULES": "y",
+        "CONFIG_MODVERSIONS": "n",
+        "CONFIG_MODULE_SIG_FORCE": "n",
+        "CONFIG_KPROBES": "y",
+        "CONFIG_KALLSYMS": "y",
+        "CONFIG_RANDOMIZE_BASE": "n",
+        "CONFIG_SECURITY_WRITABLE_HOOKS": "y"
+      },
+      "vendor_module_sha256": "b72640447fe408b65fe63e5bca4058a927ff828aa68ce1c42f537077748ad0cd",
+      "kernel_modules": "kernelsu 389120 2 - Live 0x0000000000000000 (O)\nvaddress 24576 21 - Live 0x0000000000000000 (O)",
+      "kernel_module_listed": true,
+      "kernel_api": {
+        "version": 33808,
+        "flags": 5,
+        "uapi": 7,
+        "uid": 2000
+      },
+      "profile": "mumu-pro-1.9.2-arm64",
+      "target_matches_profile": true,
+      "persistent_install_ready": true,
+      "privileged_verification_required": false,
+      "disk_cleanup_service": "running",
+      "disk_cleanup_ready": true,
+      "shared_folders_required": true,
+      "shared_folders_ready": true,
+      "already_installed": true,
+      "upgraded": true,
+      "kernel_commit": "aff55cb161b41be6668079b32db9b8609c7640fa",
+      "record": "<workspace>/out/installations/eb05765529824a228a8020bd5a03b1a7.json"
+    },
+    "disabled_after_upgrade": "disabled",
+    "plan": {
+      "plan": "<workspace>/.work/removals/5e3f2bc64b604e42915902f434b838d8/plan.json",
+      "instance": 3,
+      "phase": "prepared",
+      "operations": 3365,
+      "userdata_reset": false,
+      "instance_stopped": true,
+      "expected_stock_selinux_mode": "Permissive",
+      "limitation": "Factory metadata and vendor receiver defaults are restored; lost pre-hardening custom labels/state cannot be reconstructed."
+    },
+    "uninstall": {
+      "instance": 3,
+      "boot_id": "a2b4494c-4820-4f56-839f-afc322da5136",
+      "adb_uid": "2000",
+      "kernel_modules": "vaddress 24576 23 - Live 0x0000000000000000 (O)",
+      "manager_installed": false,
+      "core_ready": "",
+      "susfs_ready": "",
+      "stock_selinux_mode": "Permissive",
+      "quarantine": "/data/adb/ksu-removal-5e3f2bc64b604e42915902f434b838d8",
+      "rollback_disk": "<workspace>/.work/removals/5e3f2bc64b604e42915902f434b838d8/original-system.qcow2",
+      "userdata_reset": false,
+      "record": "<workspace>/.work/removals/5e3f2bc64b604e42915902f434b838d8/plan.json",
+      "removed": true
+    },
+    "canaries_stock": [
+      "4b1955109c13815aeca23aea6479f92be1179245b8d8caafb9b7bb562e6540dd  /data/local/tmp/ksu-retain-832ffb2491",
+      "01e6a4617df6fee55893de902ed75bd938c8529d7ecdade3cbe07ec81de5678c  /system/etc/ksu-user-retain-832ffb2491"
+    ],
+    "reinstall": {
+      "serial": "127.0.0.1:26720",
+      "adb_uid": "2000",
+      "privileged_reads": false,
+      "kernel_release": "4.19.195-android-arm64-gedae1315d023",
+      "kernel_version": "#1 SMP PREEMPT Thu Sep 10 15:06:08 CST 2026",
+      "architecture": "aarch64",
+      "android_version": "12",
+      "selinux": "Permissive",
+      "boot_completed": "1",
+      "installer_ready": "1",
+      "reported_uname_release": "4.19.195-android-arm64-gedae1315d023",
+      "config_gz_sha256": "27fd6094b7f096ed9b08934f2962ea819b3e179c3035f60b05a00b5c44cee3d7",
+      "config": {
+        "CONFIG_MODULES": "y",
+        "CONFIG_MODVERSIONS": "n",
+        "CONFIG_MODULE_SIG_FORCE": "n",
+        "CONFIG_KPROBES": "y",
+        "CONFIG_KALLSYMS": "y",
+        "CONFIG_RANDOMIZE_BASE": "n",
+        "CONFIG_SECURITY_WRITABLE_HOOKS": "y"
+      },
+      "vendor_module_sha256": "b72640447fe408b65fe63e5bca4058a927ff828aa68ce1c42f537077748ad0cd",
+      "kernel_modules": "kernelsu 389120 2 - Live 0x0000000000000000 (O)\nvaddress 24576 21 - Live 0x0000000000000000 (O)",
+      "kernel_module_listed": true,
+      "kernel_api": {
+        "version": 33808,
+        "flags": 5,
+        "uapi": 7,
+        "uid": 2000
+      },
+      "profile": "mumu-pro-1.9.2-arm64",
+      "target_matches_profile": true,
+      "persistent_install_ready": true,
+      "privileged_verification_required": false,
+      "disk_cleanup_service": "running",
+      "disk_cleanup_ready": true,
+      "shared_folders_required": false,
+      "shared_folders_ready": false,
+      "record": "<workspace>/out/installations/a565b971a2d94492976545682393ce2e.json"
+    },
+    "features_reinstalled": {
+      "4": 1,
+      "3": 0,
+      "0": 1,
+      "10003": 0,
+      "1": 1,
+      "6": 0,
+      "2": 0
+    },
+    "shell_profile_reinstalled": {
+      "key": "com.android.shell",
+      "uid": 2000,
+      "stored": true,
+      "allow_su": true,
+      "root": {
+        "use_default": true,
+        "uid": 0,
+        "gid": 0,
+        "groups": [],
+        "capabilities": [],
+        "selinux_domain": "u:r:ksu:s0",
+        "namespace": "inherited",
+        "flags": [
+          "NO_NEW_PRIVS"
+        ]
+      }
+    },
+    "harden_reinstall": {
+      "instance": 3,
+      "record": "<workspace>/out/enhancements/1a543832ef7a4a42a500f70c5ec70f31.json",
+      "hardening": {
+        "instance": 3,
+        "kernel_enforcing": true,
+        "startup_ready": true,
+        "fallback": null,
+        "boot_health": "passed",
+        "boot_id": "8402b881-dba9-4aa3-837f-696fd9bacb7b",
+        "completed_boot_matches": true,
+        "verified": true,
+        "selinux_hiding_enabled": true,
+        "saved_selinux_hiding_enabled": true,
+        "recipe_matches": true,
+        "offline_labels_verified": true,
+        "installed_files_match": true,
+        "critical_labels_match": true,
+        "init_domain_correct": true,
+        "service_states": {
+          "zygote": "running",
+          "surfaceflinger": "running",
+          "vold": "running",
+          "netd": "running",
+          "nemuinit": "running",
+          "nemuinput": "running",
+          "nemu_sys_opt": "running",
+          "opengl-gc": "running",
+          "powerbtnd": "running",
+          "audioserver": "running",
+          "cameraserver": "running",
+          "media": "running",
+          "media.swcodec": "running",
+          "mediaextractor": "running",
+          "vendor.gralloc-2-0": "running",
+          "vendor.audio-hal": "running",
+          "vendor.camera-provider-2-4": "running",
+          "vendor.sensors-hal-2-1-multihal": "running"
+        },
+        "core_services_running": true
+      },
+      "susfs": {
+        "instance": 3,
+        "installed": true,
+        "enabled": false,
+        "behavior_tested": false,
+        "note": "Updated while disabled; enable in Manager and cold-boot to use it"
+      },
+      "root": {
+        "serial": "127.0.0.1:26722",
+        "adb_uid": "2000",
+        "privileged_reads": true,
+        "kernel_release": "4.19.195-android-arm64-gedae1315d023",
+        "kernel_version": "#1 SMP PREEMPT Thu Sep 10 15:06:08 CST 2026",
+        "architecture": "aarch64",
+        "android_version": "12",
+        "selinux": "Enforcing",
+        "boot_completed": "1",
+        "installer_ready": "1",
+        "reported_uname_release": "4.19.195-android-arm64-gedae1315d023",
+        "config_gz_sha256": "27fd6094b7f096ed9b08934f2962ea819b3e179c3035f60b05a00b5c44cee3d7",
+        "config": {
+          "CONFIG_MODULES": "y",
+          "CONFIG_MODVERSIONS": "n",
+          "CONFIG_MODULE_SIG_FORCE": "n",
+          "CONFIG_KPROBES": "y",
+          "CONFIG_KALLSYMS": "y",
+          "CONFIG_RANDOMIZE_BASE": "n",
+          "CONFIG_SECURITY_WRITABLE_HOOKS": "y"
+        },
+        "vendor_module_sha256": "b72640447fe408b65fe63e5bca4058a927ff828aa68ce1c42f537077748ad0cd",
+        "kernel_modules": "kernelsu 389120 2 - Live 0x0000000000000000 (O)\nvaddress 24576 21 - Live 0x0000000000000000 (O)",
+        "kernel_module_listed": true,
+        "kernel_api": {
+          "version": 33808,
+          "flags": 5,
+          "uapi": 7,
+          "uid": 0
+        },
+        "profile": "mumu-pro-1.9.2-arm64",
+        "target_matches_profile": true,
+        "persistent_install_ready": true,
+        "privileged_verification_required": false,
+        "disk_cleanup_service": "running",
+        "disk_cleanup_ready": true,
+        "shared_folders_required": true,
+        "shared_folders_ready": true,
+        "root_test": "uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0\nKernel Version: 33808",
+        "disk_cleanup_process": "u:r:mumu_disk_cleanup:s0\nUid:\t1000\t1000\t1000\t1000\nCapPrm:\t0000000000200000\nCapEff:\t0000000000200000\nCapBnd:\t0000000000200000\nNoNewPrivs:\t1\nSeccomp:\t2"
+      }
+    },
+    "canaries_reinstalled": [
+      "4b1955109c13815aeca23aea6479f92be1179245b8d8caafb9b7bb562e6540dd  /data/local/tmp/ksu-retain-832ffb2491",
+      "01e6a4617df6fee55893de902ed75bd938c8529d7ecdade3cbe07ec81de5678c  /system/etc/ksu-user-retain-832ffb2491"
+    ],
+    "vendor_cleanup": {
+      "instance": 3,
+      "files_match": true,
+      "old_root_processes": [],
+      "vendor_helpers_present": [],
+      "injection_module_processes": [],
+      "legacy_receiver_disabled": true,
+      "platform_api_running": true,
+      "vendor_root_services": {
+        "su_daemon": "",
+        "VBoxShell": ""
+      },
+      "platform_api_ready": true,
+      "vendor_root_setting_disabled": true,
+      "verified": true,
+      "record": "<workspace>/out/vendor-cleanup/053f3cc942e34ff8bd8cdce5c735237a.json"
+    },
+    "restore_susfs_enabled": {
+      "instance": 3,
+      "version": "v2.4.0",
+      "variant": "NON-GKI",
+      "declared_features": [
+        "SUSFS_LKM_MODULES",
+        "CONFIG_KSU_SUSFS_SUS_PATH",
+        "CONFIG_KSU_SUSFS_SUS_MOUNT",
+        "CONFIG_KSU_SUSFS_SUS_KSTAT",
+        "CONFIG_KSU_SUSFS_SPOOF_UNAME",
+        "CONFIG_KSU_SUSFS_ENABLE_LOG",
+        "CONFIG_KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS",
+        "CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG",
+        "CONFIG_KSU_SUSFS_OPEN_REDIRECT",
+        "CONFIG_KSU_SUSFS_SUS_MAP",
+        "CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER",
+        "CONFIG_KSU_SUSFS_SUS_OVERLAYFS"
+      ],
+      "boot_configuration_ready": true,
+      "fallback": null,
+      "path_counters": "precopy_hidden=67 perm_denied=0 perm_missed=0",
+      "verified": true,
+      "behavior_tested": false,
+      "note": "Checks startup and protocol identity. Counters are cumulative for this boot. Feature declarations are reported by the engine."
+    },
+    "final": {
+      "serial": "127.0.0.1:26721",
+      "adb_uid": "2000",
+      "privileged_reads": true,
+      "kernel_release": "4.19.195-android-arm64-gedae1315d023",
+      "kernel_version": "#1 SMP PREEMPT Thu Sep 10 15:06:08 CST 2026",
+      "architecture": "aarch64",
+      "android_version": "12",
+      "selinux": "Enforcing",
+      "boot_completed": "1",
+      "installer_ready": "1",
+      "reported_uname_release": "4.19.195-android-arm64-gedae1315d023",
+      "config_gz_sha256": "27fd6094b7f096ed9b08934f2962ea819b3e179c3035f60b05a00b5c44cee3d7",
+      "config": {
+        "CONFIG_MODULES": "y",
+        "CONFIG_MODVERSIONS": "n",
+        "CONFIG_MODULE_SIG_FORCE": "n",
+        "CONFIG_KPROBES": "y",
+        "CONFIG_KALLSYMS": "y",
+        "CONFIG_RANDOMIZE_BASE": "n",
+        "CONFIG_SECURITY_WRITABLE_HOOKS": "y"
+      },
+      "vendor_module_sha256": "b72640447fe408b65fe63e5bca4058a927ff828aa68ce1c42f537077748ad0cd",
+      "kernel_modules": "vaddress 24576 21 - Live 0x0000000000000000 (O)",
+      "kernel_module_listed": false,
+      "kernel_api": {
+        "version": 33808,
+        "flags": 5,
+        "uapi": 7,
+        "uid": 0
+      },
+      "profile": "mumu-pro-1.9.2-arm64",
+      "target_matches_profile": true,
+      "persistent_install_ready": true,
+      "privileged_verification_required": false,
+      "disk_cleanup_service": "running",
+      "disk_cleanup_ready": true,
+      "shared_folders_required": true,
+      "shared_folders_ready": true,
+      "root_test": "uid=0(root) gid=0(root) groups=0(root) context=u:r:ksu:s0\nKernel Version: 33808",
+      "disk_cleanup_process": "u:r:mumu_disk_cleanup:s0\nUid:\t1000\t1000\t1000\t1000\nCapPrm:\t0000000000200000\nCapEff:\t0000000000200000\nCapBnd:\t0000000000200000\nNoNewPrivs:\t1\nSeccomp:\t2"
+    }
+  },
+  "canary_paths": [
+    "/data/local/tmp/ksu-retain-832ffb2491",
+    "/system/etc/ksu-user-retain-832ffb2491"
+  ],
+  "passed": true
+}

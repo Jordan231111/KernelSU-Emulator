@@ -1,0 +1,34 @@
+{
+  "primary": {
+    "python": "/opt/homebrew/opt/python@3.11/bin/python3.11",
+    "frida": "17.32.3",
+    "tools": "14.13.2",
+    "native_binding": "/opt/homebrew/lib/python3.11/site-packages/frida/_frida.abi3.so",
+    "native_binding_sha256": "d60e7ec7bcc7ee197768b0ce242df8ad27f9ff0423c5495e668181326cb7b3c5",
+    "java_bridge_sha256": "0d63427b4281cacbf14b79824038bf150dc93478042c05f8f7637c073c60a127"
+  },
+  "il2cpp": {
+    "python": "~/Tools/RE/venvs/frida-il2cpp-bridge-0.14.0/bin/python",
+    "frida": "17.32.3",
+    "tools": "14.13.2",
+    "native_binding": "~/Tools/RE/venvs/frida-il2cpp-bridge-0.14.0/lib/python3.14/site-packages/frida/_frida.abi3.so",
+    "native_binding_sha256": "d60e7ec7bcc7ee197768b0ce242df8ad27f9ff0423c5495e668181326cb7b3c5",
+    "java_bridge_sha256": "0d63427b4281cacbf14b79824038bf150dc93478042c05f8f7637c073c60a127"
+  },
+  "dexdump": {
+    "python": "~/Tools/RE/venvs/frida-dexdump/bin/python",
+    "frida": "17.32.3",
+    "tools": "14.13.2",
+    "native_binding": "/opt/homebrew/lib/python3.11/site-packages/frida/_frida.abi3.so",
+    "native_binding_sha256": "d60e7ec7bcc7ee197768b0ce242df8ad27f9ff0423c5495e668181326cb7b3c5",
+    "java_bridge_sha256": "0d63427b4281cacbf14b79824038bf150dc93478042c05f8f7637c073c60a127"
+  },
+  "medusa": {
+    "python": "~/Tools/RE/android/medusa/.venv/bin/python",
+    "frida": "17.32.3",
+    "tools": "14.13.2",
+    "native_binding": "~/Tools/RE/android/medusa/.venv/lib/python3.11/site-packages/frida/_frida.abi3.so",
+    "native_binding_sha256": "d60e7ec7bcc7ee197768b0ce242df8ad27f9ff0423c5495e668181326cb7b3c5",
+    "java_bridge_sha256": "0d63427b4281cacbf14b79824038bf150dc93478042c05f8f7637c073c60a127"
+  }
+}

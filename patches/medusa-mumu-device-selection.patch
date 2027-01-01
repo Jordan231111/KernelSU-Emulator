@@ -1,0 +1,23 @@
+--- a/medusa.py
++++ b/medusa.py
+@@ -965,11 +965,15 @@
+                 self.device_controller = AndroidDevice(self.device.id)
+                 self.device_controller.print_dev_properties()
+ 
+-            elif self.is_remote_device(self.device_id):
+-                self.device = frida.get_remote_device(self.device_id)
+-                self.device_controller = AndroidDevice(self.device.id)
+-            else:
+-                self.device = frida.get_device(self.device_id)
++            else:
++                # MuMu's ADB device ID is also shaped like an IP:port. Resolve
++                # a known Frida device ID before treating it as a server endpoint.
++                try:
++                    self.device = frida.get_device(self.device_id, timeout=3)
++                except frida.TimedOutError:
++                    if not self.is_remote_device(self.device_id):
++                        raise
++                    self.device = frida.get_device_manager().add_remote_device(self.device_id)
+                 self.device_controller = AndroidDevice(self.device.id)
+         except:
+             self.device = frida.get_remote_device()

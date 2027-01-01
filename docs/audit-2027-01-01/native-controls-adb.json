@@ -1,0 +1,57 @@
+{
+  "route": "ADB input explicitly authorized; native Mac controls are separately recorded in native-controls-final.json",
+  "probe": {
+    "root": "not requested",
+    "uid": 10053,
+    "elapsedMs": 733913,
+    "uiTicks": 1421,
+    "sensorRegistered": true,
+    "sensorEvents": 1557,
+    "sensorTimestampNs": 733808678086,
+    "dns": "104.20.23.154",
+    "https": "HTTP 200",
+    "touches": 1,
+    "nativeKeyboardText": "ksu8206",
+    "audio": "muted playback",
+    "audioFrames": 5726720,
+    "control": {
+      "uid": 10053,
+      "freshFd": false,
+      "retainedFd": false,
+      "infoRc": -1,
+      "infoErrno": 9,
+      "version": 0,
+      "uapi": 0,
+      "seccomp": 2,
+      "noNewPrivs": 0,
+      "freshAttempted": false,
+      "seccompProbeSignal": 31,
+      "netlinkErrnos": [
+        13,
+        0,
+        0
+      ]
+    },
+    "glFrames": 30049,
+    "glRenderer": "Adreno (TM) 640",
+    "glError": 0,
+    "vsyncFrames": 85880,
+    "protectedRead": "java.io.FileNotFoundException: /data/local/tmp/ksu-selinux-canary: open failed: ENOENT (No such file or directory)",
+    "cleanupIsolation": {
+      "/system/bin/su": 2,
+      "/system/xbin/su": 2,
+      "/system/etc/ksu-emulator": 2,
+      "/system/etc/ksu-emulator/mumu-disk-cleanup": 2,
+      "/data/adb": 2,
+      "/dev/socket/mumu_disk_cleanup": 2,
+      "socket": "java.io.IOException: No such file or directory"
+    },
+    "selinuxStatusError": "java.io.FileNotFoundException: /sys/fs/selinux/status: open failed: EACCES (Permission denied)"
+  },
+  "boot_id": "9618c980-926a-42f1-90fe-028b2f4c76d7",
+  "artifacts": "ab0a2fa737a2183dc8b073105f6ed3b68bc374b79c81b68abeb2a9fc1ecefd22  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko",
+  "clear_all_route": "ADB tap on observed Clear All control",
+  "probe_pid_after_clear": "",
+  "clear_passed": true,
+  "core_ready": "1"
+}

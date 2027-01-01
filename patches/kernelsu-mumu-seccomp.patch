@@ -1,0 +1,27 @@
+diff --git a/kernel/hook/setuid_hook.c b/kernel/hook/setuid_hook.c
+--- a/kernel/hook/setuid_hook.c
++++ b/kernel/hook/setuid_hook.c
+@@ -39,7 +39,9 @@ int ksu_handle_setresuid(uid_t old_uid, uid_t new_uid)
+             ksu_seccomp_allow_cache(current->seccomp.filter, __NR_reboot);
+         }
+ #else
+-		disable_seccomp();
++        /* MuMu 4.19: Manager discovers the descriptor installed below.
++         * Keep the original app filter; no reboot exception is necessary. */
++        BUILD_BUG_ON(LINUX_VERSION_CODE >= KERNEL_VERSION(5, 10, 0));
+ #endif
+ 
+ #ifdef KSU_KPROBES_HOOK
+@@ -57,7 +59,11 @@ int ksu_handle_setresuid(uid_t old_uid, uid_t new_uid)
+             ksu_seccomp_allow_cache(current->seccomp.filter, __NR_reboot);
+         }
+ #else
+-		disable_seccomp();
++        /* Publish the same CLOEXEC, per-ioctl-authorized control descriptor
++         * Manager uses. Native app clients can scan /proc/self/fd without a
++         * seccomp-blocked reboot handshake. Explicit su escalation retains
++         * its separate filter transition in escape_to_root(). */
++        ksu_install_fd();
+ #endif
+ 
+ #ifdef KSU_KPROBES_HOOK

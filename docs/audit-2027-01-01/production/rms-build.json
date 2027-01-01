@@ -1,0 +1,7 @@
+{
+  "rms": "~/.nvm/versions/node/v26.15.1/lib/node_modules/rms-runtime-mobile-security",
+  "agent_sha256": "42ae0b6dd45310e67d8cf228f68bf6b2dba5418f092aa05380cc1ece6f08b86e",
+  "java_bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f",
+  "behavior_tested": false,
+  "note": "Run the owned-target qualification separately"
+}

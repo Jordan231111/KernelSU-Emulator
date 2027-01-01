@@ -1,3 +1,5 @@
+diff --git a/kernel/Kbuild b/kernel/Kbuild
+index 6c8c430a..391957f5 100644
 --- a/kernel/Kbuild
 +++ b/kernel/Kbuild
 @@ -1,4 +1,5 @@
@@ -6,7 +8,7 @@
  
  kernelsu-objs += compat/kernel_compat.o
  kernelsu-objs += feature/kernel_umount.o
-@@ -221,50 +222,7 @@
+@@ -223,50 +224,7 @@ ifneq ($(HAVE_KSU_HOOK),0)
  $(error -- KernelSU-Next: No hooks were defined, please integrate manual hooks in your kernel!)
  endif
  
@@ -58,7 +60,7 @@
  ifneq ($(shell grep -q "atomic_t filter_count;" $(srctree)/include/linux/seccomp.h; echo $$?),0)
  $(info -- KSU_NEXT: patching struct seccomp for filter_count)
  $(shell sed -i \
-@@ -355,7 +313,7 @@
+@@ -357,7 +315,7 @@ ccflags-y += -DKSU_HAS_PATH_MOUNT
  endif
  
  ifeq ($(shell grep -q "int\s\+path_umount" $(srctree)/fs/namespace.c; echo $$?),0)
@@ -67,23 +69,27 @@
  endif
  
  # some old kernel backport this, let's check if put_seccomp_filter still exist
+diff --git a/kernel/compat/kernel_compat.h b/kernel/compat/kernel_compat.h
+index f3506c27..73e92630 100644
 --- a/kernel/compat/kernel_compat.h
 +++ b/kernel/compat/kernel_compat.h
-@@ -6,6 +6,11 @@
- #include <linux/task_work.h>
+@@ -7,6 +7,11 @@
  #include "ss/policydb.h"
  #include "linux/key.h"
-+
+ 
 +/* 4.19 hides this macro from modules; syscall wrappers pair it explicitly. */
 +#ifndef preempt_enable_no_resched_notrace
 +#define preempt_enable_no_resched_notrace() do { barrier(); __preempt_count_dec(); } while (0)
 +#endif
- 
++
  /*
   * Adapt to Huawei HISI kernel without affecting other kernels ,
+  * Huawei Hisi Kernel EBITMAP Enable or Disable Flag ,
+diff --git a/kernel/core/init.c b/kernel/core/init.c
+index acda13d8..336007c2 100644
 --- a/kernel/core/init.c
 +++ b/kernel/core/init.c
-@@ -52,7 +52,7 @@
+@@ -54,7 +54,7 @@ int ksu_handle_execveat(int *fd, struct filename **filename_ptr, void *argv,
  // Therefore, ksu lkm, which uses gki toolchain, requires this __stack_chk_guard,
  // while those third-party kernel can't provide.
  // Thus, we manually provide it instead of using kernel's
@@ -92,19 +98,37 @@
      (defined(CONFIG_ARM64) && defined(MODULE) &&                               \
       !defined(CONFIG_STACKPROTECTOR_PER_TASK))
  #include <linux/stackprotector.h>
-@@ -176,10 +176,7 @@
- 		ksu_boot_completed = true;
+@@ -105,6 +105,17 @@ module_param_named(bundled, ksu_bundled, bool, 0);
+ 
+ int __init kernelsu_init(void)
+ {
++#ifdef KSU_MUMU_VENDOR_GUARD
++	/* Rechecked against vaddress.ko DWARF on 2026-12-31. A matching
++	 * vermagic cannot detect a moved task/credential/namespace field. */
++	BUILD_BUG_ON(offsetof(struct task_struct, real_cred) != 0x678);
++	BUILD_BUG_ON(offsetof(struct task_struct, cred) != 0x680);
++	BUILD_BUG_ON(offsetof(struct task_struct, files) != 0x6c0);
++	BUILD_BUG_ON(offsetof(struct task_struct, nsproxy) != 0x6e0);
++	BUILD_BUG_ON(offsetof(struct task_struct, seccomp) != 0x758);
++	BUILD_BUG_ON(sizeof(struct seccomp) != 16);
++	BUILD_BUG_ON(offsetof(struct seccomp, filter) != 8);
++#endif
+ #ifdef KSU_MANAGER_PACKAGE
+ 	pr_info("welcome to KernelSU version " __stringify(KERNEL_SU_VERSION) ", package name " KSU_MANAGER_PACKAGE "\n");
+ #else
+@@ -183,10 +194,7 @@ int __init kernelsu_init(void)
  		track_throne(false);
+ 		ksu_feature_apply_forced();
  
 -		if (!getenforce()) {
 -			pr_info("Permissive SELinux, enforcing\n");
 -			setenforce(true);
 -		}
-+		/* MuMu's vendor userspace boots permissive. Preserve its policy mode. */
++		/* The separately verified MuMu policy service enables enforcement. */
  
  	} else {
  		ksu_syscall_hook_manager_init();
-@@ -196,6 +193,8 @@
+@@ -203,6 +211,8 @@ int __init kernelsu_init(void)
  	}
  
  #ifdef MODULE
@@ -113,9 +137,25 @@
  #ifndef CONFIG_KSU_DEBUG
  	kobject_del(&THIS_MODULE->mkobj.kobj);
  #endif
+diff --git a/kernel/feature/shell_su_adb_only.c b/kernel/feature/shell_su_adb_only.c
+index e349dab2..cca08322 100644
+--- a/kernel/feature/shell_su_adb_only.c
++++ b/kernel/feature/shell_su_adb_only.c
+@@ -16,7 +16,8 @@
+ // it is a real `adb shell` session, or by a KernelSU root process (e.g. adb
+ // daemons provided by modules such as altdb). The latter is no escalation, as
+ // only processes already granted root by KernelSU run in the ksu domain.
+-static DEFINE_STATIC_KEY_FALSE(ksu_shell_su_adb_only);
++/* Default to ADB ancestry checks; saved Manager preferences still apply. */
++static DEFINE_STATIC_KEY_TRUE(ksu_shell_su_adb_only);
+ 
+ // Deny instead of walking an unbounded chain of ancestors
+ #define MAX_ANCESTOR_DEPTH 128
+diff --git a/kernel/feature/sucompat.c b/kernel/feature/sucompat.c
+index f6bd4da9..217a4e58 100644
 --- a/kernel/feature/sucompat.c
 +++ b/kernel/feature/sucompat.c
-@@ -78,6 +78,16 @@
+@@ -78,6 +78,16 @@ static char __user *ksud_user_path(void)
  	return userspace_stack_buffer(ksud_path, sizeof(ksud_path));
  }
  
@@ -132,7 +172,7 @@
  int ksu_handle_faccessat(int *dfd, const char __user **filename_user,
  		int *mode, int *__unused_flags)
  {
-@@ -93,7 +103,7 @@
+@@ -93,7 +103,7 @@ int ksu_handle_faccessat(int *dfd, const char __user **filename_user,
  
  	char path[sizeof(su) + 1];
  	memset(path, 0, sizeof(path));
@@ -141,7 +181,7 @@
  
  	if (unlikely(!memcmp(path, su, sizeof(su)))) {
  		ksu_compat_sulog('a');
-@@ -123,7 +133,7 @@
+@@ -123,7 +133,7 @@ int ksu_handle_stat(int *dfd, const char __user **filename_user, int *flags)
  
  	char path[sizeof(su) + 1];
  	memset(path, 0, sizeof(path));
@@ -150,7 +190,7 @@
  
  	if (unlikely(!memcmp(path, su, sizeof(su)))) {
  		ksu_compat_sulog('s');
-@@ -134,6 +144,23 @@
+@@ -134,6 +144,23 @@ int ksu_handle_stat(int *dfd, const char __user **filename_user, int *flags)
  	return 0;
  }
  
@@ -174,7 +214,7 @@
  static long ksu_handle_execve_sucompat_common(const char __user **filename_user,
  		const char __user *const __user *argv_user, bool execveat,
  		const struct pt_regs *regs)
-@@ -141,7 +168,7 @@
+@@ -141,7 +168,7 @@ static long ksu_handle_execve_sucompat_common(const char __user **filename_user,
  	const char su[] = SU_PATH;
  	const char __user *fn;
  	struct ksu_sulog_pending_event *pending_sucompat = NULL;
@@ -183,11 +223,10 @@
  	long ret;
  	unsigned long addr;
  
-@@ -151,6 +178,20 @@
- 
+@@ -152,6 +179,20 @@ static long ksu_handle_execve_sucompat_common(const char __user **filename_user,
  	if (unlikely(!filename_user))
  		goto do_orig_execve;
-+
+ 
 +	/* MuMu's Java API rewrites su to its removed mu_bak provider. Redirect
 +	 * only that API child's legacy helper path to the fixed-purpose client,
 +	 * without granting root or altering ordinary su/stat/access behavior. */
@@ -201,10 +240,11 @@
 +			goto do_orig_execve;
 +		}
 +	}
- 
++
  	if (!ksu_su_compat_enabled)
  		goto do_orig_execve;
-@@ -162,7 +203,7 @@
+ 
+@@ -162,7 +203,7 @@ static long ksu_handle_execve_sucompat_common(const char __user **filename_user,
  	fn = (const char __user *)addr;
  	memset(path, 0, sizeof(path));
  
@@ -213,9 +253,11 @@
  	if (ret < 0 && preempt_count()) {
  		preempt_enable_no_resched_notrace();
  		ret = strncpy_from_user(path, fn, sizeof(path));
+diff --git a/kernel/hook/lsm_hooks.c b/kernel/hook/lsm_hooks.c
+index f7405a77..e63eae06 100644
 --- a/kernel/hook/lsm_hooks.c
 +++ b/kernel/hook/lsm_hooks.c
-@@ -144,7 +144,14 @@
+@@ -144,7 +144,14 @@ static const struct lsm_id ksu_lsmid = {
  
  void __init ksu_lsm_hook_init(void)
  {
@@ -231,6 +273,8 @@
  	security_add_hooks(ksu_hooks, ARRAY_SIZE(ksu_hooks), &ksu_lsmid);
  #elif LINUX_VERSION_CODE >= KERNEL_VERSION(4, 11, 0)
  	security_add_hooks(ksu_hooks, ARRAY_SIZE(ksu_hooks), "ksu");
+diff --git a/kernel/hook/syscall_table_hook.c b/kernel/hook/syscall_table_hook.c
+index 5e4e8143..6a12ec05 100644
 --- a/kernel/hook/syscall_table_hook.c
 +++ b/kernel/hook/syscall_table_hook.c
 @@ -31,6 +31,9 @@
@@ -243,7 +287,7 @@
  // The pt_regs-based syscall ABI (__arm64_sys_*/__x64_sys_*) exists since 4.17
  #if LINUX_VERSION_CODE < KERNEL_VERSION(4, 17, 0)
  #error "syscall table hook requires kernel >= 4.17 (pt_regs syscall ABI)"
-@@ -122,7 +125,7 @@
+@@ -122,7 +125,7 @@ static void ksu_sth_init_exec_tracker(const char __user *filename_user)
  	fn = (const char __user *)addr;
  
  	memset(path, 0, sizeof(path));
@@ -252,7 +296,7 @@
  	if (ret < 0 && preempt_count()) {
  		preempt_enable_no_resched_notrace();
  		ret = strncpy_from_user(path, fn, sizeof(path));
-@@ -168,7 +171,7 @@
+@@ -168,7 +171,7 @@ static long ksu_sth_execveat(const struct pt_regs *regs)
  
  	// New bionic maps execve to execveat(AT_FDCWD, path, argv, envp, 0)
  	if ((int)PT_REGS_PARM1(regs) == AT_FDCWD &&
@@ -261,7 +305,7 @@
  		if (current->pid != 1 && is_init(current_cred())) {
  			ksu_sth_init_exec_tracker(*filename_user);
  			adb_ret = ksu_adb_root_handle_execveat(
-@@ -213,12 +216,25 @@
+@@ -213,12 +216,25 @@ static long ksu_sth_newfstatat(const struct pt_regs *regs)
  }
  #endif
  
@@ -287,16 +331,82 @@
  #ifdef __NR_execve
  		{ __NR_execve, ksu_sth_execve },
  #endif
---- a/uapi/supercall.h
-+++ b/uapi/supercall.h
-@@ -11,7 +11,9 @@
- // 4: add KSU_GET_INFO_FLAG_BUNDLED
- // 5: add EVENT_SERVICES with a start/skip result
- // 6: add KSU_IOCTL_LOOKUP_SYMBOLS and KSU_GET_INFO_FLAG_PREINIT; modules.rc and preinit may live under /metadata/vold/ksu
--#define KERNEL_SU_UAPI_VERSION 6
-+/* MuMu uses the signed v3.4.2 userspace (UAPI 5). The optional preinit
-+ * runner is not built; retain its boot-stage contract for this LKM. */
-+#define KERNEL_SU_UAPI_VERSION 5
+diff --git a/kernel/supercall/dispatch.c b/kernel/supercall/dispatch.c
+index 5f9cd7c8..3eeace69 100644
+--- a/kernel/supercall/dispatch.c
++++ b/kernel/supercall/dispatch.c
+@@ -919,13 +919,13 @@ static const struct ksu_ioctl_cmd_map ksu_ioctl_handlers[] = {
+         .cmd = KSU_IOCTL_GET_INFO,
+         .name = "GET_INFO",
+         .handler = do_get_info,
+-        .perm_check = always_allow
++        .perm_check = manager_root_or_su
+     },
+     {
+         .cmd = KSU_IOCTL_GET_INFO_LEGACY,
+         .name = "GET_INFO_LEGACY",
+         .handler = do_get_info_legacy,
+-        .perm_check = always_allow
++        .perm_check = manager_root_or_su
+     },
+ 	{
+         .cmd = KSU_IOCTL_REPORT_EVENT,
+@@ -943,7 +943,7 @@ static const struct ksu_ioctl_cmd_map ksu_ioctl_handlers[] = {
+         .cmd = KSU_IOCTL_CHECK_SAFEMODE,
+         .name = "CHECK_SAFEMODE",
+         .handler = do_check_safemode,
+-        .perm_check = always_allow
++        .perm_check = manager_root_or_su
+     },
+     {
+         .cmd = KSU_IOCTL_GET_ALLOW_LIST,
+diff --git a/kernel/supercall/internal.h b/kernel/supercall/internal.h
+index d32b4621..ab1fa512 100644
+--- a/kernel/supercall/internal.h
++++ b/kernel/supercall/internal.h
+@@ -11,6 +11,7 @@ bool require_load_policy_perm(void);
+ bool manager_or_root(void);
+ bool always_allow(void);
+ bool allowed_for_su(void);
++bool manager_root_or_su(void);
  
- /* Magic numbers for reboot hook to install fd */
- #define KSU_INSTALL_MAGIC1 0xDEADBEEF
+ long ksu_supercall_handle_ioctl(const struct file *filp, unsigned int cmd,
+                                 void __user *argp);
+diff --git a/kernel/supercall/perm.c b/kernel/supercall/perm.c
+index 08640bc0..ac24b43b 100644
+--- a/kernel/supercall/perm.c
++++ b/kernel/supercall/perm.c
+@@ -19,6 +19,10 @@ bool only_root(void)
+ 
+ bool require_load_policy_perm(void)
+ {
++	/* Keep the legacy root gate even while the vendor boots permissive.
++	 * SELinux permission is an additional requirement, not its replacement. */
++	if (!only_root())
++		return false;
+ #if defined(KSU_COMPAT_USE_SELINUX_STATE) && \
+ 	LINUX_VERSION_CODE < KERNEL_VERSION(6, 6, 0)
+ 	return avc_has_perm(&selinux_state, current_sid(), SECINITSID_SECURITY,
+@@ -44,3 +48,9 @@ bool allowed_for_su(void)
+ 	bool is_allowed = is_manager() || ksu_is_allow_uid_for_current(current_uid().val);
+ 	return is_allowed;
+ }
++
++/* Recheck the current caller even for inherited or previously granted FDs. */
++bool manager_root_or_su(void)
++{
++    return only_root() || allowed_for_su();
++}
+diff --git a/kernel/supercall/supercall.c b/kernel/supercall/supercall.c
+index 9c7ac7bb..baf9f879 100644
+--- a/kernel/supercall/supercall.c
++++ b/kernel/supercall/supercall.c
+@@ -142,7 +142,7 @@ int ksu_handle_sys_reboot(int magic1, int magic2, unsigned int cmd,
+ 		 * the always_allow GET_INFO / CHECK_SAFEMODE ioctls).
+ 		 * Restrict to root, manager, and apps allowed for su.
+ 		 */
+-		if (current_uid().val != 0 && !allowed_for_su())
++		if (!manager_root_or_su())
+ 			return 0;
+ 
+ 		tw = kzalloc(sizeof(*tw), GFP_ATOMIC);

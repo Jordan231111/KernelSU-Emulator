@@ -1,0 +1,307 @@
+{
+  "instance": 2,
+  "context": {
+    "serial": "127.0.0.1:26689",
+    "boot_id": "e64f38a2-8d98-46b3-8833-629e36e17fc9",
+    "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+    "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 0\nStatus: disabled",
+    "actual_selinux_enforcing": "1",
+    "client": "17.32.3",
+    "tools": "14.13.2",
+    "bridge_sha256": "0d63427b4281cacbf14b79824038bf150dc93478042c05f8f7637c073c60a127"
+  },
+  "library_sha256": "43a375d3b2fa68444870cf19e35e7fd93f8c464f47ffea4662dc52f429b9d631",
+  "passed": true,
+  "cases": [
+    {
+      "runtime": "qjs",
+      "kind": "pipe_read",
+      "traced": false,
+      "tid": 10658,
+      "wait_channel": "pipe_wait",
+      "result": {
+        "result": 1,
+        "nzcv": 1610612736,
+        "corrupt": 0,
+        "byte": 81,
+        "event": 0
+      },
+      "passed": true
+    },
+    {
+      "runtime": "qjs",
+      "kind": "futex_wait",
+      "traced": false,
+      "tid": 10662,
+      "wait_channel": "futex_wait_queue_me",
+      "result": {
+        "result": 0,
+        "nzcv": 1610612736,
+        "corrupt": 0,
+        "byte": 0,
+        "event": 0
+      },
+      "passed": true
+    },
+    {
+      "runtime": "qjs",
+      "kind": "epoll_wait",
+      "traced": false,
+      "tid": 10666,
+      "wait_channel": "ep_poll",
+      "result": {
+        "result": 1,
+        "nzcv": 1610612736,
+        "corrupt": 0,
+        "byte": 0,
+        "event": 1447
+      },
+      "passed": true
+    },
+    {
+      "runtime": "qjs",
+      "kind": "pipe_read",
+      "traced": true,
+      "tid": 10670,
+      "wait_channel": "pipe_wait",
+      "returned_during_follow": false,
+      "unload_seconds": 0.002269832883030176,
+      "still_blocked_after_unload": true,
+      "result": {
+        "result": 1,
+        "nzcv": 1610612736,
+        "corrupt": 0,
+        "byte": 81,
+        "event": 1447
+      },
+      "passed": true
+    },
+    {
+      "runtime": "qjs",
+      "kind": "futex_wait",
+      "traced": true,
+      "tid": 10677,
+      "wait_channel": "futex_wait_queue_me",
+      "returned_during_follow": false,
+      "unload_seconds": 0.0022526250686496496,
+      "still_blocked_after_unload": true,
+      "result": {
+        "result": 0,
+        "nzcv": 1610612736,
+        "corrupt": 0,
+        "byte": 0,
+        "event": 1447
+      },
+      "passed": true
+    },
+    {
+      "runtime": "qjs",
+      "kind": "epoll_wait",
+      "traced": true,
+      "tid": 10684,
+      "wait_channel": "ep_poll",
+      "returned_during_follow": true,
+      "unload_seconds": 0.002158166840672493,
+      "still_blocked_after_unload": false,
+      "platform_behavior": "epoll_pwait returned EINTR across ptrace; callers must retry",
+      "result": {
+        "result": -4,
+        "nzcv": 1610612736,
+        "corrupt": 0,
+        "byte": 0,
+        "event": 1447
+      },
+      "passed": true
+    },
+    {
+      "kind": "all_thread_discovery",
+      "runtime": "qjs",
+      "cycle": 0,
+      "targets": 1352,
+      "unload_seconds": 0.011856666998937726,
+      "app_alive": true,
+      "passed": true
+    },
+    {
+      "kind": "all_thread_discovery",
+      "runtime": "qjs",
+      "cycle": 1,
+      "targets": 616,
+      "unload_seconds": 0.008902583969756961,
+      "app_alive": true,
+      "passed": true
+    },
+    {
+      "kind": "all_thread_discovery",
+      "runtime": "qjs",
+      "cycle": 2,
+      "targets": 1456,
+      "unload_seconds": 0.014653709018602967,
+      "app_alive": true,
+      "passed": true
+    },
+    {
+      "kind": "all_thread_discovery",
+      "runtime": "qjs",
+      "cycle": 3,
+      "targets": 1107,
+      "unload_seconds": 0.011829207884147763,
+      "app_alive": true,
+      "passed": true
+    },
+    {
+      "kind": "all_thread_discovery",
+      "runtime": "qjs",
+      "cycle": 4,
+      "targets": 1114,
+      "unload_seconds": 0.011048417072743177,
+      "app_alive": true,
+      "passed": true
+    },
+    {
+      "runtime": "v8",
+      "kind": "pipe_read",
+      "traced": false,
+      "tid": 11766,
+      "wait_channel": "pipe_wait",
+      "result": {
+        "result": 1,
+        "nzcv": 1610612736,
+        "corrupt": 0,
+        "byte": 81,
+        "event": 0
+      },
+      "passed": true
+    },
+    {
+      "runtime": "v8",
+      "kind": "futex_wait",
+      "traced": false,
+      "tid": 11770,
+      "wait_channel": "futex_wait_queue_me",
+      "result": {
+        "result": 0,
+        "nzcv": 1610612736,
+        "corrupt": 0,
+        "byte": 0,
+        "event": 0
+      },
+      "passed": true
+    },
+    {
+      "runtime": "v8",
+      "kind": "epoll_wait",
+      "traced": false,
+      "tid": 11775,
+      "wait_channel": "ep_poll",
+      "result": {
+        "result": 1,
+        "nzcv": 1610612736,
+        "corrupt": 0,
+        "byte": 0,
+        "event": 1447
+      },
+      "passed": true
+    },
+    {
+      "runtime": "v8",
+      "kind": "pipe_read",
+      "traced": true,
+      "tid": 11779,
+      "wait_channel": "pipe_wait",
+      "returned_during_follow": false,
+      "unload_seconds": 0.002311374992132187,
+      "still_blocked_after_unload": true,
+      "result": {
+        "result": 1,
+        "nzcv": 1610612736,
+        "corrupt": 0,
+        "byte": 81,
+        "event": 1447
+      },
+      "passed": true
+    },
+    {
+      "runtime": "v8",
+      "kind": "futex_wait",
+      "traced": true,
+      "tid": 11786,
+      "wait_channel": "futex_wait_queue_me",
+      "returned_during_follow": false,
+      "unload_seconds": 0.0020500419195741415,
+      "still_blocked_after_unload": true,
+      "result": {
+        "result": 0,
+        "nzcv": 1610612736,
+        "corrupt": 0,
+        "byte": 0,
+        "event": 1447
+      },
+      "passed": true
+    },
+    {
+      "runtime": "v8",
+      "kind": "epoll_wait",
+      "traced": true,
+      "tid": 11793,
+      "wait_channel": "ep_poll",
+      "returned_during_follow": true,
+      "unload_seconds": 0.0019627921283245087,
+      "still_blocked_after_unload": false,
+      "platform_behavior": "epoll_pwait returned EINTR across ptrace; callers must retry",
+      "result": {
+        "result": -4,
+        "nzcv": 1610612736,
+        "corrupt": 0,
+        "byte": 0,
+        "event": 1447
+      },
+      "passed": true
+    },
+    {
+      "kind": "all_thread_discovery",
+      "runtime": "v8",
+      "cycle": 0,
+      "targets": 1038,
+      "unload_seconds": 0.018102958099916577,
+      "app_alive": true,
+      "passed": true
+    },
+    {
+      "kind": "all_thread_discovery",
+      "runtime": "v8",
+      "cycle": 1,
+      "targets": 1019,
+      "unload_seconds": 0.013439957983791828,
+      "app_alive": true,
+      "passed": true
+    },
+    {
+      "kind": "all_thread_discovery",
+      "runtime": "v8",
+      "cycle": 2,
+      "targets": 940,
+      "unload_seconds": 0.010836458066478372,
+      "app_alive": true,
+      "passed": true
+    },
+    {
+      "kind": "all_thread_discovery",
+      "runtime": "v8",
+      "cycle": 3,
+      "targets": 1026,
+      "unload_seconds": 0.01417416613548994,
+      "app_alive": true,
+      "passed": true
+    },
+    {
+      "kind": "all_thread_discovery",
+      "runtime": "v8",
+      "cycle": 4,
+      "targets": 912,
+      "unload_seconds": 0.01888345810584724,
+      "app_alive": true,
+      "passed": true
+    }
+  ]
+}

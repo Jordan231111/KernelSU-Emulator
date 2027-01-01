@@ -1,0 +1,55 @@
+{
+  "after_stop_policy_sha256": "9e82116852077e0c24e206c53d98efdf182493fb15ff5ae8e4499b01bca79eb4",
+  "after_coldboot_policy_sha256": "d3982a95ccb8200f08a9d80da544b20e7ea11620ba5726bd2c2a12d61f1e778b",
+  "app": {
+    "root": "not requested",
+    "uid": 10053,
+    "elapsedMs": 20686,
+    "uiTicks": 6,
+    "sensorRegistered": true,
+    "sensorEvents": 13,
+    "sensorTimestampNs": 20608678086,
+    "dns": "104.20.23.154",
+    "https": "HTTP 200",
+    "touches": 0,
+    "nativeKeyboardText": "",
+    "audio": "muted playback",
+    "audioFrames": 20821,
+    "control": {
+      "uid": 10053,
+      "freshFd": false,
+      "retainedFd": false,
+      "infoRc": -1,
+      "infoErrno": 9,
+      "version": 0,
+      "uapi": 0,
+      "seccomp": 2,
+      "noNewPrivs": 0,
+      "freshAttempted": false,
+      "seccompProbeSignal": 31,
+      "netlinkErrnos": [
+        13,
+        0,
+        0
+      ]
+    },
+    "glFrames": 299,
+    "glRenderer": "Adreno (TM) 640",
+    "glError": 0,
+    "vsyncFrames": 298,
+    "protectedRead": "java.io.FileNotFoundException: /data/local/tmp/ksu-selinux-canary: open failed: ENOENT (No such file or directory)",
+    "cleanupIsolation": {
+      "/system/bin/su": 2,
+      "/system/xbin/su": 2,
+      "/system/etc/ksu-emulator": 2,
+      "/system/etc/ksu-emulator/mumu-disk-cleanup": 2,
+      "/data/adb": 2,
+      "/dev/socket/mumu_disk_cleanup": 2,
+      "socket": "java.io.IOException: No such file or directory"
+    },
+    "selinuxStatusError": "java.io.FileNotFoundException: /sys/fs/selinux/status: open failed: EACCES (Permission denied)"
+  },
+  "enforcing": "1",
+  "server_running": "",
+  "boot_id": "9618c980-926a-42f1-90fe-028b2f4c76d7"
+}

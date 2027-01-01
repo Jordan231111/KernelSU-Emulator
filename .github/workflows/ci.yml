@@ -27,9 +27,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: |
-          for script in scripts/build-in-container.sh tests/guest/build-android.sh tests/guest/build-frida-fixtures.sh; do
+          for script in scripts/build-in-container.sh tests/guest/build-android.sh tests/guest/build-frida-fixtures.sh tests/guest/build-native.sh; do
             bash -n "$script"
           done
-          for script in scripts/boot.sh.in scripts/mumu-platform-service.sh scripts/susfs-*.sh* profiles/*/hardening/*.sh; do
+          for script in scripts/boot.sh.in scripts/mumu-platform-service.sh scripts/mumu-shared-mounts.sh scripts/susfs-*.sh* profiles/*/hardening/*.sh; do
             sh -n "$script"
           done

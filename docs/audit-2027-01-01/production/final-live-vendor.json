@@ -1,0 +1,16 @@
+{
+  "instance": 3,
+  "files_match": true,
+  "old_root_processes": [],
+  "vendor_helpers_present": [],
+  "injection_module_processes": [],
+  "legacy_receiver_disabled": true,
+  "platform_api_running": true,
+  "vendor_root_services": {
+    "su_daemon": "",
+    "VBoxShell": ""
+  },
+  "platform_api_ready": true,
+  "vendor_root_setting_disabled": true,
+  "verified": true
+}

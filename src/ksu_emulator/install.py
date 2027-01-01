@@ -36,6 +36,8 @@ def verify(mumu: MuMu, index: int, root: bool = False, profile_id: str = PROFILE
     evidence["privileged_verification_required"] = not loaded and not api_matches
     evidence["disk_cleanup_service"] = adb.shell("getprop init.svc.mumu_disk_cleanup")
     evidence["disk_cleanup_ready"] = evidence["disk_cleanup_service"] == "running"
+    evidence["shared_folders_required"] = adb.shell("getprop sys.ksu_mumu_policy.enforcing_ready") == "1"
+    evidence["shared_folders_ready"] = adb.shell("getprop sys.ksu_mumu.shared_ready") == "1"
     if root:
         evidence["root_test"] = adb.su("id; /data/adb/ksud debug version")
         if "uid=0(root)" not in evidence["root_test"] or f"Kernel Version: {profile['ksu_version']}" not in evidence["root_test"]:
@@ -60,6 +62,8 @@ def verify(mumu: MuMu, index: int, root: bool = False, profile_id: str = PROFILE
                     "u:r:mumu_disk_cleanup:s0" in cleanup_state and
                     all(fields.get(key) == value for key, value in required.items()))
     evidence["persistent_install_ready"] &= evidence["disk_cleanup_ready"]
+    if evidence["shared_folders_required"]:
+        evidence["persistent_install_ready"] &= evidence["shared_folders_ready"]
     return evidence
 
 
@@ -196,8 +200,8 @@ def install(mumu: MuMu, index: int, bundle: Path, *, experimental: bool = False)
         remote = "/system/etc/ksu-emulator"
         command = "set -eu; mkdir " + remote + "; "
         command += "; ".join(f"cp {shlex.quote(stage + '/' + name)} {remote}/{name}" for name in sorted(SYSTEM_FILES))
-        command += f"; chmod 0755 {remote}/ksud {remote}/ksu-probe {remote}/boot.sh {remote}/mumu-disk-cleanup {remote}/mumu-disk-cleanupd"
-        command += f"; chmod 0644 {remote}/kernelsu.ko {remote}/payload.sha256 {remote}/mumu-disk-cleanup.policy"
+        command += f"; chmod 0755 {remote}/ksud {remote}/ksu-probe {remote}/boot.sh {remote}/mumu-disk-cleanup {remote}/mumu-disk-cleanupd {remote}/mumu-shared-mounts {remote}/mumu-shared-mounts.sh"
+        command += f"; chmod 0644 {remote}/kernelsu.ko {remote}/payload.sha256 {remote}/mumu-disk-cleanup.policy {remote}/mumu-shared-mounts.policy"
         command += f"; cd {remote}; sha256sum -c payload.sha256"
         adb.shell(command)
         adb.call("install", bundle / "manager.apk", timeout=120)
@@ -266,7 +270,12 @@ def upgrade(mumu: MuMu, index: int, bundle: Path, *, experimental: bool = False)
     adb.su(f"cd {remote} && sha256sum -c payload.sha256")
     hardened = adb.shell("getprop sys.ksu_mumu_policy.enforcing_ready") == "1"
     if hardened:
-        from .hardening import wait_hardening
+        from .hardening import verify_hardening, wait_hardening
+        current = verify_hardening(mumu, index, profile["id"])
+        if not current["recipe_matches"] or not current["installed_files_match"]:
+            from .hardening_upgrade import upgrade_hardening
+            upgrade_hardening(mumu, index, profile["id"])
+            adb = mumu.connect(index)
         if not wait_hardening(mumu, index, profile["id"])["verified"]:
             raise Error("Resolve the existing boot health failure before upgrading the core")
     stage = "/data/local/tmp/ksu-upgrade-" + uuid.uuid4().hex
@@ -292,7 +301,7 @@ def upgrade(mumu: MuMu, index: int, bundle: Path, *, experimental: bool = False)
         writable = True
         for name in sorted(SYSTEM_FILES - {"payload.sha256"}) + ["ksu-emulator.rc", "payload.sha256"]:
             dest = "/system/etc/init/" + name if name.endswith(".rc") else remote + "/" + name
-            mode = "0755" if name in {"ksud", "ksu-probe", "boot.sh", "mumu-disk-cleanup", "mumu-disk-cleanupd"} else "0644"
+            mode = "0755" if name in {"ksud", "ksu-probe", "boot.sh", "mumu-disk-cleanup", "mumu-disk-cleanupd", "mumu-shared-mounts", "mumu-shared-mounts.sh"} else "0644"
             adb.su(f"set -e; cp {stage}/{name} {dest}.new; chown 0:0 {dest}.new; "
                    f"chmod {mode} {dest}.new; chcon u:object_r:system_file:s0 {dest}.new; mv {dest}.new {dest}")
         adb.su(f"cd {remote} && sha256sum -c payload.sha256 && sync")

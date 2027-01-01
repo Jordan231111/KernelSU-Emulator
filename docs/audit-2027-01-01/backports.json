@@ -1,0 +1,100 @@
+{
+  "instance": 3,
+  "boot_id": "9650b5e6-ae87-4cc8-a449-b8ec858b8d7e",
+  "artifacts": "ab0a2fa737a2183dc8b073105f6ed3b68bc374b79c81b68abeb2a9fc1ecefd22  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko",
+  "probe_sha256": "d60574c2b49000ebb4d54e41329f165eab4b55e4b6a986f7a6a610e00cd82705",
+  "cases": {
+    "pagemap_mixed_vmas": {
+      "expected": "Hidden file entries are zero; both adjacent anonymous VMAs remain present; read length and EINVAL remain correct",
+      "observed": {
+        "app": "uid=19999 bytes=24 expected_bytes=24 left_present=1 right_present=1 hidden_pages=1 hidden_nonzero=0\nunaligned_rc=-1 unaligned_errno=22",
+        "root": "uid=0 bytes=24 expected_bytes=24 left_present=1 right_present=1 hidden_pages=1 hidden_nonzero=1\nunaligned_rc=-1 unaligned_errno=22"
+      },
+      "passed": true
+    },
+    "pagemap_hugetlb": {
+      "expected": "All 512 hidden huge-page entries are zero, visible neighbors and root output remain intact",
+      "observed": {
+        "app": "uid=19999 bytes=4112 expected_bytes=4112 left_present=1 right_present=1 hidden_pages=512 hidden_nonzero=0\nunaligned_rc=-1 unaligned_errno=22",
+        "root": "uid=0 bytes=4112 expected_bytes=4112 left_present=1 right_present=1 hidden_pages=512 hidden_nonzero=512\nunaligned_rc=-1 unaligned_errno=22",
+        "original_hugepage_pool": "0"
+      },
+      "passed": true
+    },
+    "same_path_replacement": {
+      "expected": "New inode hidden; retired inode is an ordinary non-directory",
+      "observed": {
+        "new": "uid=19999\nstat_slash_rc=-1 stat_slash_errno=2\nstat_child_rc=-1 stat_child_errno=2\nopen_directory_rc=-1 open_directory_errno=2\nopen_excl_rc=-1 open_excl_errno=13\nmkdir_rc=-1 mkdir_errno=13\nunlink_slash_rc=-1 unlink_slash_errno=2\nrename_slash_rc=-1 rename_slash_errno=2\nlink_slash_rc=-1 link_slash_errno=2\naccess_child_rc=-1 access_child_errno=2\nreadlink_child_rc=-1 readlink_child_errno=2\nstatfs_child_rc=-1 statfs_child_errno=2\nchmod_child_rc=-1 chmod_child_errno=2\nchown_child_rc=-1 chown_child_errno=2\nutimens_child_rc=0 utimens_child_errno=0\ntruncate_child_rc=-1 truncate_child_errno=2\nchdir_child_rc=-1 chdir_child_errno=2\nexecve_child_rc=-1 execve_child_errno=2\nexecveat_child_rc=-1 execveat_child_errno=2\nopen_creat_read_rc=-1 open_creat_read_errno=13",
+        "retired": "uid=19999\nstat_slash_rc=-1 stat_slash_errno=20\nstat_child_rc=-1 stat_child_errno=20\nopen_directory_rc=-1 open_directory_errno=20\nopen_excl_rc=-1 open_excl_errno=17\nmkdir_rc=-1 mkdir_errno=17\nunlink_slash_rc=-1 unlink_slash_errno=20\nrename_slash_rc=-1 rename_slash_errno=20\nlink_slash_rc=-1 link_slash_errno=20\naccess_child_rc=-1 access_child_errno=20\nreadlink_child_rc=-1 readlink_child_errno=20\nstatfs_child_rc=-1 statfs_child_errno=20\nchmod_child_rc=-1 chmod_child_errno=20\nchown_child_rc=-1 chown_child_errno=20\nutimens_child_rc=0 utimens_child_errno=0\ntruncate_child_rc=-1 truncate_child_errno=20\nchdir_child_rc=-1 chdir_child_errno=20\nexecve_child_rc=-1 execve_child_errno=20\nexecveat_child_rc=-1 execveat_child_errno=20\nopen_creat_read_rc=3 open_creat_read_errno=0"
+      },
+      "passed": true
+    },
+    "hidden_path_errno_rw": {
+      "expected": "Hidden file and absent sibling have the same errors in a non-writable parent",
+      "observed": {
+        "hidden": "uid=19999\nstat_slash_rc=-1 stat_slash_errno=2\nstat_child_rc=-1 stat_child_errno=2\nopen_directory_rc=-1 open_directory_errno=2\nopen_excl_rc=-1 open_excl_errno=13\nmkdir_rc=-1 mkdir_errno=13\nunlink_slash_rc=-1 unlink_slash_errno=2\nrename_slash_rc=-1 rename_slash_errno=2\nlink_slash_rc=-1 link_slash_errno=2\naccess_child_rc=-1 access_child_errno=2\nreadlink_child_rc=-1 readlink_child_errno=2\nstatfs_child_rc=-1 statfs_child_errno=2\nchmod_child_rc=-1 chmod_child_errno=2\nchown_child_rc=-1 chown_child_errno=2\nutimens_child_rc=0 utimens_child_errno=0\ntruncate_child_rc=-1 truncate_child_errno=2\nchdir_child_rc=-1 chdir_child_errno=2\nexecve_child_rc=-1 execve_child_errno=2\nexecveat_child_rc=-1 execveat_child_errno=2\nopen_creat_read_rc=-1 open_creat_read_errno=13",
+        "absent": "uid=19999\nstat_slash_rc=-1 stat_slash_errno=2\nstat_child_rc=-1 stat_child_errno=2\nopen_directory_rc=-1 open_directory_errno=2\nopen_excl_rc=-1 open_excl_errno=13\nmkdir_rc=-1 mkdir_errno=13\nunlink_slash_rc=-1 unlink_slash_errno=2\nrename_slash_rc=-1 rename_slash_errno=2\nlink_slash_rc=-1 link_slash_errno=2\naccess_child_rc=-1 access_child_errno=2\nreadlink_child_rc=-1 readlink_child_errno=2\nstatfs_child_rc=-1 statfs_child_errno=2\nchmod_child_rc=-1 chmod_child_errno=2\nchown_child_rc=-1 chown_child_errno=2\nutimens_child_rc=0 utimens_child_errno=0\ntruncate_child_rc=-1 truncate_child_errno=2\nchdir_child_rc=-1 chdir_child_errno=2\nexecve_child_rc=-1 execve_child_errno=2\nexecveat_child_rc=-1 execveat_child_errno=2\nopen_creat_read_rc=-1 open_creat_read_errno=13"
+      },
+      "passed": true
+    },
+    "hidden_path_errno_ro": {
+      "expected": "Read-only hidden creates match absent creates; metadata remains ENOENT",
+      "observed": {
+        "hidden": "uid=19999\nstat_slash_rc=-1 stat_slash_errno=2\nstat_child_rc=-1 stat_child_errno=2\nopen_directory_rc=-1 open_directory_errno=2\nopen_excl_rc=-1 open_excl_errno=30\nmkdir_rc=-1 mkdir_errno=30\nunlink_slash_rc=-1 unlink_slash_errno=30\nrename_slash_rc=-1 rename_slash_errno=30\nlink_slash_rc=-1 link_slash_errno=2\naccess_child_rc=-1 access_child_errno=2\nreadlink_child_rc=-1 readlink_child_errno=2\nstatfs_child_rc=-1 statfs_child_errno=2\nchmod_child_rc=-1 chmod_child_errno=2\nchown_child_rc=-1 chown_child_errno=2\nutimens_child_rc=0 utimens_child_errno=0\ntruncate_child_rc=-1 truncate_child_errno=2\nchdir_child_rc=-1 chdir_child_errno=2\nexecve_child_rc=-1 execve_child_errno=2\nexecveat_child_rc=-1 execveat_child_errno=2\nopen_creat_read_rc=-1 open_creat_read_errno=30",
+        "absent": "uid=19999\nstat_slash_rc=-1 stat_slash_errno=2\nstat_child_rc=-1 stat_child_errno=2\nopen_directory_rc=-1 open_directory_errno=2\nopen_excl_rc=-1 open_excl_errno=30\nmkdir_rc=-1 mkdir_errno=30\nunlink_slash_rc=-1 unlink_slash_errno=30\nrename_slash_rc=-1 rename_slash_errno=30\nlink_slash_rc=-1 link_slash_errno=2\naccess_child_rc=-1 access_child_errno=2\nreadlink_child_rc=-1 readlink_child_errno=2\nstatfs_child_rc=-1 statfs_child_errno=2\nchmod_child_rc=-1 chmod_child_errno=2\nchown_child_rc=-1 chown_child_errno=2\nutimens_child_rc=0 utimens_child_errno=0\ntruncate_child_rc=-1 truncate_child_errno=2\nchdir_child_rc=-1 chdir_child_errno=2\nexecve_child_rc=-1 execve_child_errno=2\nexecveat_child_rc=-1 execveat_child_errno=2\nopen_creat_read_rc=-1 open_creat_read_errno=30"
+      },
+      "passed": true
+    },
+    "hidden_procfs_create_errno": {
+      "expected": "Module control node create errors match an absent procfs name",
+      "observed": {
+        "hidden": "uid=19999\nstat_slash_rc=-1 stat_slash_errno=2\nstat_child_rc=-1 stat_child_errno=2\nopen_directory_rc=-1 open_directory_errno=2\nopen_excl_rc=-1 open_excl_errno=2\nmkdir_rc=-1 mkdir_errno=2\nunlink_slash_rc=-1 unlink_slash_errno=2\nrename_slash_rc=-1 rename_slash_errno=2\nlink_slash_rc=-1 link_slash_errno=2\naccess_child_rc=-1 access_child_errno=2\nreadlink_child_rc=-1 readlink_child_errno=2\nstatfs_child_rc=-1 statfs_child_errno=2\nchmod_child_rc=-1 chmod_child_errno=2\nchown_child_rc=-1 chown_child_errno=2\nutimens_child_rc=0 utimens_child_errno=0\ntruncate_child_rc=-1 truncate_child_errno=2\nchdir_child_rc=-1 chdir_child_errno=2\nexecve_child_rc=-1 execve_child_errno=2\nexecveat_child_rc=-1 execveat_child_errno=2\nopen_creat_read_rc=-1 open_creat_read_errno=2",
+        "absent": "uid=19999\nstat_slash_rc=-1 stat_slash_errno=2\nstat_child_rc=-1 stat_child_errno=2\nopen_directory_rc=-1 open_directory_errno=2\nopen_excl_rc=-1 open_excl_errno=2\nmkdir_rc=-1 mkdir_errno=2\nunlink_slash_rc=-1 unlink_slash_errno=2\nrename_slash_rc=-1 rename_slash_errno=2\nlink_slash_rc=-1 link_slash_errno=2\naccess_child_rc=-1 access_child_errno=2\nreadlink_child_rc=-1 readlink_child_errno=2\nstatfs_child_rc=-1 statfs_child_errno=2\nchmod_child_rc=-1 chmod_child_errno=2\nchown_child_rc=-1 chown_child_errno=2\nutimens_child_rc=0 utimens_child_errno=0\ntruncate_child_rc=-1 truncate_child_errno=2\nchdir_child_rc=-1 chdir_child_errno=2\nexecve_child_rc=-1 execve_child_errno=2\nexecveat_child_rc=-1 execveat_child_errno=2\nopen_creat_read_rc=-1 open_creat_read_errno=2"
+      },
+      "passed": true
+    },
+    "hidden_metadata_operations": {
+      "expected": "Inline lookup plus LSM hooks prevent hidden unlink/rename/link/chmod and preserve content/mode",
+      "observed": {
+        "unhidden_control": "uid=19999\nunlink_rc=0 unlink_errno=0\nrename_rc=-1 rename_errno=2\nlink_rc=-1 link_errno=2\nchmod_rc=-1 chmod_errno=2",
+        "operations": "uid=19999\nunlink_rc=-1 unlink_errno=2\nrename_rc=-1 rename_errno=2\nlink_rc=-1 link_errno=2\nchmod_rc=-1 chmod_errno=2",
+        "root_view": "protected\n666"
+      },
+      "passed": true
+    },
+    "held_fd_metadata": {
+      "expected": "Hidden inherited FD has no proc symlink or fstat metadata, even with comm=main",
+      "observed": "uid=19999\nreadlink_rc=-1 readlink_errno=2\nfstat_rc=-1 fstat_errno=2",
+      "passed": true
+    },
+    "root_fd_view": {
+      "expected": "Root retains the real FD view",
+      "observed": "uid=0\nreadlink_rc=45 readlink_errno=0\nfstat_rc=0 fstat_errno=0",
+      "passed": true
+    },
+    "statfs_snapshot": {
+      "expected": "Configured app statfs stays at its snapshot while root observes allocation",
+      "observed": {
+        "before": "uid=0\ntype=1021994 bfree=4095 bavail=4095 files=504748 ffree=504746 flags=1000",
+        "app": "uid=19999\ntype=1021994 bfree=4095 bavail=4095 files=504748 ffree=504746 flags=1000",
+        "root": "uid=0\ntype=1021994 bfree=3583 bavail=3583 files=504748 ffree=504745 flags=1000"
+      },
+      "passed": true
+    },
+    "kstat_capacity": {
+      "expected": "All 256 hashed rule slots can be registered and removed",
+      "observed": "registered=256\nremoved=256",
+      "passed": true
+    },
+    "registered_inode_unmount": {
+      "expected": "100 unmounts release registered inodes without explicit clear, stale rules or kernel warnings",
+      "observed": {
+        "summary": "unmounted=100\nhide_from_apps=1  enoent: getattr=1 perm=0 nameop=3 meta=1\nreadlink: enoent=0 lsm_enoent=0 armfail=0\ndirent: pending=0 (counters: /proc/susfs_kstat)\npend: passes=1 ticks=1 walks=0 lost=0 last-rc=-2 caller-cred=1\npath=/proc/susfs_kstat  dev=5 ino=4026532279 name=susfs_kstat  [ours: clear/del refuse it]\npath=/proc/susfs_open_redirect  dev=5 ino=4026532282 name=susfs_open_redirect  [ours: clear/del refuse it]\npath=/proc/susfs_enable_log  dev=5 ino=4026532283 name=susfs_enable_log  [ours: clear/del refuse it]\npath=/proc/susfs_avc_spoof  dev=5 ino=4026532284 name=susfs_avc_spoof  [ours: clear/del refuse it]\npath=/proc/susfs_hide_modules  dev=5 ino=4026532285 name=susfs_hide_modules  [ours: clear/del refuse it]\npath=/proc/susfs_hide_mounts  dev=5 ino=4026532281 name=susfs_hide_mounts  [ours: clear/del refuse it]\npath=/proc/susfs_path  dev=5 ino=4026532277 name=susfs_path  [ours: clear/del refuse it]\npath=/proc/susfs_opath  dev=5 ino=4026532278 name=susfs_opath  [ours: clear/del refuse it]\npath=/proc/susfs_map  dev=5 ino=4026532280 name=susfs_map  [ours: clear/del refuse it]\npath=/sys/module/susfs_guard_lkm  dev=19 ino=17013 name=susfs_guard_lkm  [ours: clear/del refuse it]\npath=/data/adb  dev=8388627 ino=524289 name=adb\npath=/system/etc/ksu-emulator  dev=8388609 ino=8193 name=ksu-emulator\npath=/system/etc/init/ksu-emulator.rc  dev=8388609 ino=2727 name=ksu-emulator.rc\npath=/system/etc/ksu-mumu-policy  dev=8388609 ino=8194 name=ksu-mumu-policy\npath=/system/etc/init/ksu-mumu-policy.rc  dev=8388609 ino=3387 name=ksu-mumu-policy.rc\npath=/dev/socket/mumu_disk_cleanup  dev=21 ino=15344 name=mumu_disk_cleanup\npath=/data/local/tmp/ksu-backports-aeeecef0d9/rw/hidden  dev=8388627 ino=262167 name=hidden\npath=/data/local/tmp/ksu-backports-aeeecef0d9/ro/hidden  dev=86 ino=93030 name=hidden\npath=/data/local/tmp/ksu-backports-aeeecef0d9/writable/hidden  dev=8388627 ino=262169 name=hidden",
+        "warnings": []
+      },
+      "passed": true
+    }
+  },
+  "passed": true,
+  "pagemap_probe_sha256": "5da15b831b1e318300f70741b11b859e52381ed72469c8f4442ed7cc4bcb02ad"
+}

@@ -14,11 +14,12 @@ from .mumu import DEFAULT_APP, Adb, MuMu
 from .probe import probe
 from .common import load_profile
 from .maintenance import capture, compare_capture, create_candidate, patch_preflight, read_capture
-from .profiles import list_profiles
+from .profiles import list_profiles, status
 from .upstream import prepare_framework, updates
 from .susfs import build_susfs, validate_susfs, install_susfs, verify_susfs
 from .hardening import harden_existing, verify_hardening
 from .vendor import clean_vendor_root, verify_vendor_cleanup
+from .removal import prepare_removal, apply_removal
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -33,6 +34,14 @@ def main(argv: list[str] | None = None) -> int:
         action.add_argument("--instance", type=int, required=True)
     create = commands.add_parser("create-lab", help="Create a fresh, isolated MuMu test instance")
     create.add_argument("--name", default="KernelSU Lab")
+    removal_plan = commands.add_parser("plan-removal", help="Prepare a checked stock system restoration; leaves the instance stopped")
+    removal_plan.add_argument("--instance", type=int, required=True)
+    removal_plan.add_argument("--bundle", type=Path, required=True, help="Bundle matching the installed core and Manager")
+    removal_plan.add_argument("--profile", default=PROFILE_ID)
+    removal_plan.add_argument("--stock-defaults", action="store_true", help="Restore fingerprinted factory metadata and receiver defaults where original custom state was not retained")
+    removal = commands.add_parser("uninstall", help="Apply a prepared stock restoration without resetting userdata")
+    removal.add_argument("--instance", type=int, required=True)
+    removal.add_argument("--plan", type=Path, required=True)
     snapshot = commands.add_parser("capture", help="Capture kernel identity and compatibility evidence")
     snapshot.add_argument("--instance", type=int, required=True)
     snapshot.add_argument("--output", type=Path, required=True)
@@ -116,7 +125,8 @@ def main(argv: list[str] | None = None) -> int:
             result = build_susfs(args.output, args.profile)
         elif args.command == "check-susfs-bundle":
             manifest = validate_susfs(args.bundle.expanduser().resolve())
-            result = {"verified": True, "profile": manifest["profile"]["id"], "status": manifest["specification"]["status"]}
+            result = {"verified": True, "profile": manifest["profile"]["id"], "status": manifest["specification"]["status"],
+                      "behavior_tested": False, "note": "Artifact, source and ABI checks only"}
         elif args.command == "compare":
             result = compare_capture(read_capture(args.capture), load_profile(args.profile))
         elif args.command == "new-profile":
@@ -131,15 +141,21 @@ def main(argv: list[str] | None = None) -> int:
                 print(json.dumps(result, indent=2))
                 return 1
         elif args.command == "check-bundle":
-            result = {"verified": True, "profile": validate_bundle(args.bundle)["profile"]["id"]}
+            profile = validate_bundle(args.bundle)["profile"]
+            result = {"verified": True, "profile": profile["id"], "status": status(profile),
+                      "behavior_tested": False, "note": "Artifact, source and ABI checks only"}
         elif args.command == "inspect-module":
-            result = module_info(args.module.read_bytes())
+            result = module_info(args.module.read_bytes(), expected_name=None)
         elif args.command == "probe" and args.serial:
             result = probe(Adb(args.serial, args.adb), root=args.root)
         else:
             mumu = MuMu(args.app, args.adb)
             if args.command == "list":
                 result = mumu.instances()
+            elif args.command == "plan-removal":
+                result = prepare_removal(mumu, args.instance, args.bundle, stock_defaults=args.stock_defaults, profile_id=args.profile)
+            elif args.command == "uninstall":
+                result = apply_removal(mumu, args.instance, args.plan)
             elif args.command == "create-lab":
                 result = mumu.call("create", "--setting", json.dumps({
                     "vmName": args.name, "vmCpuCount": 4, "vmMemoryOfMB": 4096,

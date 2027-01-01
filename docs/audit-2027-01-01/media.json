@@ -1,0 +1,36 @@
+{
+  "instance": 3,
+  "boot_id": "9650b5e6-ae87-4cc8-a449-b8ec858b8d7e",
+  "same_boot": true,
+  "enforcing": true,
+  "passed": true,
+  "runs": [
+    {
+      "codec": "c2.android.avc.decoder",
+      "clientUid": 2000,
+      "format": "{max-bitrate=1907052, sar-width=1, track-id=1, level=512, mime=video/avc, frame-count=60, profile=8, language=und, display-width=1168, csd-1=java.nio.HeapByteBuffer[pos=0 lim=10 cap=10], sar-height=1, durationUs=2000000, display-height=544, width=1168, max-input-size=18380, frame-rate=30, height=544, csd-0=java.nio.HeapByteBuffer[pos=0 lim=30 cap=30]}",
+      "eos": true,
+      "passed": true,
+      "frames": 60,
+      "elapsedMs": 1011
+    },
+    {
+      "codec": "c2.android.avc.decoder",
+      "clientUid": 2000,
+      "format": "{max-bitrate=1907052, sar-width=1, track-id=1, level=512, mime=video/avc, frame-count=60, profile=8, language=und, display-width=1168, csd-1=java.nio.HeapByteBuffer[pos=0 lim=10 cap=10], sar-height=1, durationUs=2000000, display-height=544, width=1168, max-input-size=18380, frame-rate=30, height=544, csd-0=java.nio.HeapByteBuffer[pos=0 lim=30 cap=30]}",
+      "eos": true,
+      "passed": true,
+      "frames": 60,
+      "elapsedMs": 830
+    },
+    {
+      "codec": "c2.android.avc.decoder",
+      "clientUid": 2000,
+      "format": "{max-bitrate=1907052, sar-width=1, track-id=1, level=512, mime=video/avc, frame-count=60, profile=8, language=und, display-width=1168, csd-1=java.nio.HeapByteBuffer[pos=0 lim=10 cap=10], sar-height=1, durationUs=2000000, display-height=544, width=1168, max-input-size=18380, frame-rate=30, height=544, csd-0=java.nio.HeapByteBuffer[pos=0 lim=30 cap=30]}",
+      "eos": true,
+      "passed": true,
+      "frames": 60,
+      "elapsedMs": 748
+    }
+  ]
+}

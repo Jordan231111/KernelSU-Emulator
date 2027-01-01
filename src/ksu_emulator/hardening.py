@@ -91,10 +91,18 @@ def specification(profile_id: str = PROFILE_ID) -> tuple[dict, dict]:
     return profile, spec
 
 
+def check_policy_compilation(result) -> None:
+    # The pinned compiler is silent on valid inputs but may exit zero after
+    # dropping a rule whose type is missing. Such output requires review.
+    diagnostics = (result.stdout + result.stderr).decode(errors="replace").strip()
+    if result.returncode or diagnostics:
+        raise Error("Policy compilation failed: " + (diagnostics[-2000:] or f"exit {result.returncode}"))
+
+
 def recipe_hash(spec: dict) -> str:
     # Repository relocation, a new core profile ID, and promotion do not alter
     # the installed policy. Hash content and guest destinations, not host paths.
-    functional = {key: value for key, value in spec.items() if key not in {"id", "base_profile", "status", "equivalent_recipes"}}
+    functional = {key: value for key, value in spec.items() if key not in {"id", "base_profile", "status", "equivalent_recipes", "upgrades"}}
     functional["policy_rules"] = sha256(repository_file(spec["policy_rules"]))
     functional["boot_files"] = {name: sha256(repository_file(path)) for name, path in spec["boot_files"].items()}
     functional["files"] = [{**item, "patch": sha256(repository_file(item["patch"]))} for item in spec["files"]]
@@ -211,7 +219,9 @@ def harden_existing(mumu: MuMu, target: int, core_bundle: Path,
     if adb.su("if [ -e /system/etc/ksu-mumu-policy/state.json ]; then echo installed; fi"):
         current = verify_hardening(mumu, target, profile["id"])
         if not current["installed_files_match"] or not current["recipe_matches"]:
-            raise Error("Installed hardening files differ from the selected recipe")
+            from .hardening_upgrade import upgrade_hardening
+            upgrade_hardening(mumu, target, profile["id"])
+            current = verify_hardening(mumu, target, profile["id"])
         resumed = None
         if not current["offline_labels_verified"]:
             ext4 = Ext4Tools()
@@ -285,9 +295,7 @@ def harden_existing(mumu: MuMu, target: int, core_bundle: Path,
             # KernelSU's runtime policy additions while labels are prepared.
             result = adb.call("shell", "su -c " + shlex.quote(
                 f"{stage}/policy-tool --load {stage}/original-policy --apply {stage}/policy.rules --save {stage}/compiled-policy"), check=False)
-            diagnostics = result.stderr.decode(errors="replace")
-            if result.returncode or re.search(r"error|failed|syntax|does not exist|aborting", diagnostics, re.I):
-                raise Error("Policy compilation failed: " + diagnostics[-2000:])
+            check_policy_compilation(result)
             compiled = adb.bytes("su -c " + shlex.quote("cat " + stage + "/compiled-policy"))
             if not compiled:
                 raise Error("Policy compiler produced no policy")

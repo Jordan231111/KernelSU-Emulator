@@ -1,0 +1,529 @@
+{
+  "instance": 4,
+  "cases": {
+    "1": {
+      "context": {
+        "serial": "127.0.0.1:26753",
+        "boot_id": "8b096658-bc5a-49ff-8e2a-41ad7c66a59c",
+        "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+        "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+        "actual_selinux_enforcing": "1",
+        "client": "17.32.3",
+        "tools": "14.13.2",
+        "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+      },
+      "server_running": false,
+      "gadget_sha256": "6992833a9b30a6832146ac49e74b7e7229d7e28524f7bcc05df3d677274b0592",
+      "module_hashes": "675083ef67fab4ccf023f2ccba1603c2d1452e08f2c7e9aa83812afe71829551  /data/adb/modules/zygisksu/lib64/libzygisk.so\neb4fd26f0de9956a315e1f4820720a4a51449bdcd997df66130f2c2adce2f10b  /data/adb/modules/zygiskfrida/zygisk/arm64-v8a.so",
+      "endpoint": {
+        "name": "Gadget",
+        "pid": 4802
+      },
+      "cycles": [
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 20
+        },
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 18
+        },
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 18
+        },
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 18
+        },
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 18
+        },
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 20
+        },
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 20
+        },
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 20
+        },
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 18
+        },
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 20
+        },
+        {
+          "pid": 4802,
+          "arch": "arm64",
+          "frames": 19
+        }
+      ],
+      "background_rpc": {
+        "uid": 10055,
+        "value": "gadget-owned"
+      },
+      "native_resume": {
+        "index": 4,
+        "resumed_activity": "ResumedActivity: ActivityRecord{514c692 u0 io.github.kernelsuemulator.probe/.ProbeActivity",
+        "callback_warning": "MuMu control callback failed (3002): Api Action Not Supported",
+        "launch_attempts": 1
+      },
+      "resumed": {
+        "pid": 4802,
+        "arch": "arm64",
+        "frames": 136
+      },
+      "reconnected_same_pid": true,
+      "cli_exit": 0,
+      "cli_report": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 4802,
+        "client": "17.32.3",
+        "cases": {
+          "live_function_trace": {
+            "expected": "Natural native and Java frame calls plus live handler reload",
+            "observed": {
+              "native_frame_calls": 372,
+              "java_frame_calls": 381,
+              "seconds": 3,
+              "live_handler_reload": true
+            },
+            "passed": true
+          },
+          "live_instruction_trace": {
+            "expected": "A bounded real frame call produces instruction chunks and clean trace records",
+            "observed": {
+              "bytes": 1233663,
+              "chunks": 22,
+              "chunk_bytes": 1233449,
+              "message_types": [
+                "itrace:end"
+              ],
+              "bounds": {
+                "start": "0x779c2988c0",
+                "end": "0x779107a43c",
+                "tid": 4827
+              }
+            },
+            "passed": true
+          },
+          "repl": {
+            "expected": "Existing CLI evaluates Java/native agent expressions in the app",
+            "observed": "\"{\"pid\":4802,\"arch\":\"arm64\",\"java\":true}\"",
+            "passed": true
+          }
+        },
+        "context": {
+          "serial": "127.0.0.1:26753",
+          "boot_id": "8b096658-bc5a-49ff-8e2a-41ad7c66a59c",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 1\nStatus: enabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+        },
+        "transport": {
+          "remote": "127.0.0.1:60620",
+          "adb": "127.0.0.1:26753"
+        },
+        "function_trace_stop": {
+          "exit": 0,
+          "forced_termination": false,
+          "log": "<workspace>/out/audit/frida-gadget-0c2aac3eba09/cli-shell-1/function-trace.log"
+        },
+        "instruction_trace_stop": {
+          "exit": 0,
+          "forced_termination": false,
+          "log": "<workspace>/out/audit/frida-gadget-0c2aac3eba09/cli-shell-1/instruction-trace.log"
+        },
+        "final_pid": "4802",
+        "enforcing": "1",
+        "passed": true
+      },
+      "early_spawn_resume": {
+        "pid": 4975,
+        "gadget_identifier": "re.frida.Gadget",
+        "same_as_previous": false
+      },
+      "disabled_no_endpoint": true,
+      "passed": true
+    },
+    "0": {
+      "context": {
+        "serial": "127.0.0.1:26752",
+        "boot_id": "056c861e-ac64-4960-873d-50b7d660329b",
+        "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+        "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 0\nStatus: disabled",
+        "actual_selinux_enforcing": "1",
+        "client": "17.32.3",
+        "tools": "14.13.2",
+        "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+      },
+      "server_running": false,
+      "gadget_sha256": "6992833a9b30a6832146ac49e74b7e7229d7e28524f7bcc05df3d677274b0592",
+      "module_hashes": "675083ef67fab4ccf023f2ccba1603c2d1452e08f2c7e9aa83812afe71829551  /data/adb/modules/zygisksu/lib64/libzygisk.so\neb4fd26f0de9956a315e1f4820720a4a51449bdcd997df66130f2c2adce2f10b  /data/adb/modules/zygiskfrida/zygisk/arm64-v8a.so",
+      "endpoint": {
+        "name": "Gadget",
+        "pid": 4834
+      },
+      "cycles": [
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 20
+        },
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 20
+        },
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 20
+        },
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 20
+        },
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 20
+        },
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 20
+        },
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 20
+        },
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 18
+        },
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 18
+        },
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 20
+        },
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 20
+        },
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 20
+        },
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 20
+        },
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 20
+        },
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 19
+        },
+        {
+          "pid": 4834,
+          "arch": "arm64",
+          "frames": 19
+        }
+      ],
+      "background_rpc": {
+        "uid": 10055,
+        "value": "gadget-owned"
+      },
+      "native_resume": {
+        "index": 4,
+        "resumed_activity": "ResumedActivity: ActivityRecord{67156dc u0 io.github.kernelsuemulator.probe/.ProbeActivity",
+        "callback_warning": "MuMu control callback failed (3002): Api Action Not Supported",
+        "launch_attempts": 1
+      },
+      "resumed": {
+        "pid": 4834,
+        "arch": "arm64",
+        "frames": 140
+      },
+      "reconnected_same_pid": true,
+      "cli_exit": 0,
+      "cli_report": {
+        "package": "io.github.kernelsuemulator.probe",
+        "pid": 4834,
+        "client": "17.32.3",
+        "cases": {
+          "live_function_trace": {
+            "expected": "Natural native and Java frame calls plus live handler reload",
+            "observed": {
+              "native_frame_calls": 373,
+              "java_frame_calls": 383,
+              "seconds": 3,
+              "live_handler_reload": true
+            },
+            "passed": true
+          },
+          "live_instruction_trace": {
+            "expected": "A bounded real frame call produces instruction chunks and clean trace records",
+            "observed": {
+              "bytes": 1229808,
+              "chunks": 23,
+              "chunk_bytes": 1229586,
+              "message_types": [
+                "itrace:end"
+              ],
+              "bounds": {
+                "start": "0x73d9aeb8c0",
+                "end": "0x73f334243c",
+                "tid": 4858
+              }
+            },
+            "passed": true
+          },
+          "repl": {
+            "expected": "Existing CLI evaluates Java/native agent expressions in the app",
+            "observed": "\"{\"pid\":4834,\"arch\":\"arm64\",\"java\":true}\"",
+            "passed": true
+          }
+        },
+        "context": {
+          "serial": "127.0.0.1:26752",
+          "boot_id": "056c861e-ac64-4960-873d-50b7d660329b",
+          "artifact_hashes": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1  /data/adb/ksud\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\nce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd  /data/adb/modules/mumu_susfs/ksu_susfs\na34767f8c678e065a27069c32eb5c9baf6aa66145a684688a4f9f244ec52dfb4  /data/local/tmp/uf-server\n6d06615d5a1e6d89bba602f18d14ff91ae7bf044416133597f8485aeca1c1078  /system/etc/init/ksu-emulator.rc\na92fc21db94b8196fe812ac7cac7aee29aae01c6c024930eb07a855bc8953e62  /system/etc/ksu-emulator/payload.sha256\nb75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76  /vendor/etc/selinux/precompiled_sepolicy",
+          "shell_restriction": "Feature: shell_su_adb_only (6)\nDescription: Shell SU ADB Only - when shell is granted root, additionally require the process to be spawned by adbd or a KernelSU root process (ksu domain)\nValue: 0\nStatus: disabled",
+          "actual_selinux_enforcing": "1",
+          "client": "17.32.3",
+          "tools": "14.13.2",
+          "bridge_sha256": "7050f05ab4f1c52573673727e62f2cbc7e0fd8e5def52fcd18fd90bbd18a8f2f"
+        },
+        "transport": {
+          "remote": "127.0.0.1:62367",
+          "adb": "127.0.0.1:26752"
+        },
+        "function_trace_stop": {
+          "exit": 0,
+          "forced_termination": false,
+          "log": "<workspace>/out/audit/frida-gadget-0c2aac3eba09/cli-shell-0/function-trace.log"
+        },
+        "instruction_trace_stop": {
+          "exit": 0,
+          "forced_termination": false,
+          "log": "<workspace>/out/audit/frida-gadget-0c2aac3eba09/cli-shell-0/instruction-trace.log"
+        },
+        "final_pid": "4834",
+        "enforcing": "1",
+        "passed": true
+      },
+      "early_spawn_resume": {
+        "pid": 5006,
+        "gadget_identifier": "re.frida.Gadget",
+        "same_as_previous": false
+      },
+      "disabled_no_endpoint": true,
+      "passed": true
+    }
+  },
+  "passed": true,
+  "configuration_restored": true
+}

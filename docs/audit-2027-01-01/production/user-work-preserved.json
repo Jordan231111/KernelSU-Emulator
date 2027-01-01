@@ -1,0 +1,15 @@
+{
+  "rms_config": {
+    "files": 2,
+    "unchanged": true,
+    "hash_manifest_sha256": "7c740d687a63bb49580de65c0530517573f44ea05268229a97d21edcb0fe9b29"
+  },
+  "rms_custom_scripts": {
+    "files": 44,
+    "unchanged": true,
+    "hash_manifest_sha256": "2519ffd3ba0f2978ebce0f92f6575fa0cf29de108b318e83b84d31570b019815"
+  },
+  "archero_git_status": "",
+  "archero_commit": "c7d0a5353a4103fd45f1415a4e1f2e02806fd16c",
+  "medusa_existing_untracked_agent_preserved": true
+}

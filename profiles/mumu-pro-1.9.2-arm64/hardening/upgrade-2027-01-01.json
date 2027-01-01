@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "profile": "mumu-pro-1.9.2-arm64",
+  "from_recipes": [
+    "0e4075b79772ebf111d733e83f6a5bbad71f32192ebfb304e509517e9fbdff98",
+    "72fe0cff84b36491a3c8b6be009c777ede55527eb2a498c89b280d9989bd838c",
+    "8c948fe9e203b379355a45f3b45d11b55e75bca703a05f12721cbccab3787b58",
+    "431b4653f0da15da0bdadea9297f43c414e838ce9bb3b1767e7603a2f6d0278f",
+    "aebb36136d136e13d4b5185b99f94e74d0245bf4bc97e4dbe78daf8abe327a93"
+  ],
+  "before_files": {
+    "/system/apex/com.android.media.swcodec/etc/init.rc": [
+      "8053c816e4d0d547f6bcea390cecf380e478e84d123047fdf23ea462e4d5ef13"
+    ],
+    "/system/apex/com.android.os.statsd/etc/init.rc": [
+      "eb075a3eb36a1d969c4f3ae58c67b9f2a3bd746b0da02dfa10b31f0b2888aac7"
+    ],
+    "/system/etc/init/android.hidl.allocator@1.0-service.rc": [
+      "e0d6428657a004c9f6b7cdc203a5ca051b948646f98b94204aaf406fe47f81a3"
+    ],
+    "/system/etc/init/android.system.suspend@1.0-service.rc": [
+      "a2ce8ed34616fb610ed4f9054638865568c27c6f48d8ed5e2024fd4b8786a83d"
+    ],
+    "/system/etc/init/audioserver.rc": [
+      "834a56ea17d1f7b4435f3c09dec3e3bbfc6f48f324a7f24ac884d81b6161cb53"
+    ],
+    "/system/etc/init/bpfloader.rc": [
+      "c6f6b207207993f78fe012ea9f978b26af95b6127725bff78a59cb28f5679bfa"
+    ],
+    "/system/etc/init/cameraserver.rc": [
+      "880bd86387323d2c9ca6a5b0dbd48fc05ef42463a130c2b7fd872e5673cf9daa"
+    ],
+    "/system/etc/init/credstore.rc": [
+      "21390b239e4615cbdff1451298419780b4fde9b0a06a091421d84dbeae1cab6d"
+    ],
+    "/system/etc/init/dumpstate.rc": [
+      "7ad0befa979d31d552088d871187739bb3e979acbe3ca2f9a7d2d6e504b05b3c"
+    ],
+    "/system/etc/init/heapprofd.rc": [
+      "b62546dd449a55022ba8ad6097dc50ba791eb6cca6340dda9239c0f4800c6105"
+    ],
+    "/system/etc/init/hw/init.rc": [
+      "24bd4fb6c0511fc30eecf2f0b424486b494a43319b3b939023f80b09f306e514"
+    ],
+    "/system/etc/init/hwservicemanager.rc": [
+      "a3d1d2cbdb159c10681cd3d9207d4155034ab22cc4cf4de9a2939af9d2a0281e"
+    ],
+    "/system/etc/init/idmap2d.rc": [
+      "d6aff3239e75b53d486147701f9c8d70b652df4859986939cc53638176eb6fd8"
+    ],
+    "/system/etc/init/installd.rc": [
+      "b2b55aa46b108427e92b2853fc5a834c24ab8a723007ca671a7ce70160024ffc"
+    ],
+    "/system/etc/init/keystore2.rc": [
+      "aa5001c7e58ab14d8592b3a67584b648abf796b38002d2f801e4538532a1f51a"
+    ],
+    "/system/etc/init/llkd.rc": [
+      "cdab312885836946cbc032add7b58e25521a3f55c9f035939ef813a5ce836629"
+    ],
+    "/system/etc/init/lmkd.rc": [
+      "ba3f96bfa7ce0ee4b01212164cf3f6d0a6ff3c4785e7456f68fd1211b3bb4598"
+    ],
+    "/system/etc/init/logd.rc": [
+      "db6d50dee74bf0c76f72b97c03379301f601b60cf5ea1cde2e1e9d56d7dd5791"
+    ],
+    "/system/etc/init/lpdumpd.rc": [
+      "630e544613f7e1db6643742e718eca83886e30942735dc708161815b788142de"
+    ],
+    "/system/etc/init/mediaextractor.rc": [
+      "713d725448c4daf4cd8edcb5dea0221f3500220bf66a70806280086ba58125d8"
+    ],
+    "/system/etc/init/mediametrics.rc": [
+      "fdaf4a78456727d9085432678d5463059f0fb2bb9d26b139b85de28c2eb0ec12"
+    ],
+    "/system/etc/init/mediaserver.rc": [
+      "97b97a17e81639dd2eb413cefe4c42aa69ede1c9f45a1d9b0b1c5882c9791703"
+    ],
+    "/system/etc/init/netd.rc": [
+      "1eab5478814ed57748d4d7f03be13fa9fc493a30fa81478b4827002dc9819ed7"
+    ],
+    "/system/etc/init/odsign.rc": [
+      "dcfbb3d49ef754309a4f5629276db762458f9d198849a9b70576ed9d7c341b90"
+    ],
+    "/system/etc/init/perfetto.rc": [
+      "82d5196b0b50504038fd1555959ab004870e89b50fd2ff3e5e9567d46d9a24ca"
+    ],
+    "/system/etc/init/servicemanager.rc": [
+      "a163be78e9b797a12c1b23da29f1508a7cd2e4f9ecdbf9668aea52338f2fd9f1"
+    ],
+    "/system/etc/init/storaged.rc": [
+      "9456c2986005d06c3ba72a8033e546f22d84aae248cfd2d9d57a2afa6ce7a60f"
+    ],
+    "/system/etc/init/surfaceflinger.rc": [
+      "76499e9d5d2436b67b1e5b8f16f81249b57700a969b398095a3f33fa1142c650"
+    ],
+    "/system/etc/init/tombstoned.rc": [
+      "7b2e4b836c69f61c0121b409395a47985bc621257880f8e23d3367baae676957"
+    ],
+    "/system/etc/init/traced_perf.rc": [
+      "4ee2cb84d132f5029f3e0ec04bc6fd38e252440d39568c5a279d31b1a142b819"
+    ],
+    "/system/etc/init/vdc.rc": [
+      "870fd49227efad78417ad93788dd331559fdb370a9736c947b83560f248bfbc0"
+    ],
+    "/system/etc/init/vold.rc": [
+      "49300ed0bda37cccaca9c8556cbf5c83aef93e8a5eb87b1a794f3b0326af7815"
+    ],
+    "/system/etc/init/wait_for_keymaster.rc": [
+      "d8e80039f2cc44ee68b12cd209fb1d7fddbeb87b1b1d122ed31cfdaac46324e6"
+    ],
+    "/system/etc/init/wificond.rc": [
+      "c4cfb597cbdcfc2da288556f5203b99ef57751c89e6206dab8b30441b453a650"
+    ],
+    "/system/etc/selinux/plat_file_contexts": [
+      "7941d97a81c0c0dd413ec5aa9909fdf7a6230a6b477d731feec16dc1b293b310"
+    ],
+    "/system/etc/selinux/plat_property_contexts": [
+      "d5407beba966c5b930f26a75f89c92646a33c36c4104c9cc55afee5101293667"
+    ],
+    "/system/etc/selinux/plat_service_contexts": [
+      "5e31535a757a33a15f4a4f9ef9e6c0536a981756fdff255fa49f34cbcf13d067"
+    ],
+    "/vendor/etc/init/android.hardware.audio.service.rc": [
+      "660c51e646d9f2f7375c9e5acd3f9ea7da47e0440cd2ae454540b8b4b312cc50"
+    ],
+    "/vendor/etc/init/android.hardware.bluetooth@1.1-service.sim.rc": [
+      "640d806f9d726e2e4bd3c079c0083414b849f5d63613c9ea077bd613a7ef19b9"
+    ],
+    "/vendor/etc/init/android.hardware.camera.provider@2.4-service_64.rc": [
+      "29d8cccf92b7f1b3e7a0c91c632202c6010adeb19263e1f07e8b16b5b9659a6c"
+    ],
+    "/vendor/etc/init/android.hardware.configstore@1.1-service.rc": [
+      "b9fae6c54839da427ce018166b7b01de5cc70152980da5ccc606c90584262582"
+    ],
+    "/vendor/etc/init/android.hardware.drm@1.0-service.rc": [
+      "72678f0e0eafe386c814b20269217a1db3a2a0b48cba7509cffff47dad156ed3"
+    ],
+    "/vendor/etc/init/android.hardware.gatekeeper@1.0-service.software.rc": [
+      "5eda78f15014f6a8751736de548fed50faa73e3b804e0a13b7e31747769407a7"
+    ],
+    "/vendor/etc/init/android.hardware.gnss@2.0-service.x86.rc": [
+      "b68b6b0a72bc35e4ae48a9ebbcf7f52ba028748981a19463dfef3f11d9875ac5"
+    ],
+    "/vendor/etc/init/android.hardware.graphics.allocator@2.0-service.rc": [
+      "bb0cc3db58daaa5bc4eb4991d4d6d4b1e87060308a6f83a574e04ce3fdfd4e15"
+    ],
+    "/vendor/etc/init/android.hardware.health@2.0-service.rc": [
+      "06ee2edfe091deaa35ebc3e7acfce1a3bd723d0ca46747c6c6ed38132ab31548"
+    ],
+    "/vendor/etc/init/android.hardware.keymaster@4.0-service.rc": [
+      "1cd5685d79f677f7e0b84cc238f7afa9fbf6351a6c920461f4c345b53ac8a795"
+    ],
+    "/vendor/etc/init/android.hardware.power.stats@1.0-service.rc": [
+      "560243770809b2ebe2eba916c07260e6d34aa3d7e139e3b06768d85be2cfa74d"
+    ],
+    "/vendor/etc/init/android.hardware.sensors@2.1-service-multihal.rc": [
+      "2382b6c77a01d00d78e0e74f05f7e277cf3c4614ba6da790b57b8acde383fe9b"
+    ],
+    "/vendor/etc/init/android.hardware.vibrator@1.0-service.rc": [
+      "ba75cbf89bf61a927aa133dc8e7eca9fae609b1213e5e2cd24554eb022ec3c4a"
+    ],
+    "/vendor/etc/init/android.hardware.wifi@1.0-service.rc": [
+      "dcd7936a1667dc36fb1fdab4cc0bae53670a31746a80702b709a3c12f1b57c78"
+    ],
+    "/vendor/etc/init/rild.rc": [
+      "ad28cd1262d93a658cec807cb326d6c687e8dede7bd8ca5791ca34eb9aac2e6b"
+    ],
+    "/system/bin/nemu_sys_opt": [
+      "f9dca50a3bd2c234d30ae2927972789f35772ebfba2fdcf58576e014e120b137"
+    ],
+    "/vendor/etc/selinux/precompiled_sepolicy": [
+      "38d0b169e953950b1b92daeb197c0f8c281ed8ed3e972aae3a25faa549fed0ca",
+      "e9a67efa6b65d3aa41b5d6be58e5977f647979cb04f8345cf7b75bfc8bdbd8fe",
+      "e514eb790c01eb8993b28c3d2894fda3649e4df6d28a7aa04c7ee80e50d519ff"
+    ],
+    "/system/etc/ksu-mumu-policy/labels.sh": [
+      "0be994d159f96eb6a266bfb9d367537975870b190abe55162d294dafb1967202"
+    ],
+    "/system/etc/ksu-mumu-policy/guard.sh": [
+      "781ce15f171e4a21edfa0b4f0c8a3d1eaf028445dface3ab3eddc6377ea0e3a1"
+    ],
+    "/system/etc/ksu-mumu-policy/mark-boot.sh": [
+      "f11ea57093400efcba39118aa28ddc5a34bbb25cc5b424cf99212ca5af9c3769"
+    ],
+    "/system/etc/init/ksu-mumu-policy.rc": [
+      "0f0957818d07fe3a7ae43a48fc659e830536f9aa8a3a6ea6e5e6c4f7886eb459"
+    ]
+  },
+  "offline_label_trees": [
+    "/etc/mumu-configs/java_patch",
+    "/etc/mumu-configs/shared_libs"
+  ],
+  "changes": [
+    "/system/etc/selinux/plat_file_contexts",
+    "/vendor/etc/selinux/precompiled_sepolicy",
+    "/system/etc/init/hw/init.rc"
+  ],
+  "new_label": {
+    "/system/bin/am": "u:object_r:shell_exec:s0",
+    "/system/bin/logwrapper": "u:object_r:shell_exec:s0"
+  },
+  "purpose": "Preserve native shared-folder/logwrapper labels and real enforcement; retain vold across framework restarts so abort_fuse cannot race a forced vold restart. Permit vold to clean only the fixed share filesystem during its own recovery.",
+  "source_overrides": {
+    "8c948fe9e203b379355a45f3b45d11b55e75bca703a05f12721cbccab3787b58": {
+      "/system/etc/selinux/plat_file_contexts": [
+        "d9c11494979c8c65206e9df725c05dcae11657321b24c4cd343aeeffd1e123c0"
+      ],
+      "/vendor/etc/selinux/precompiled_sepolicy": [
+        "5bfcba4ceb43ddfa8c1b0b66bcaae2f38e4f49b4b9808a1961302b8e5b452a2d"
+      ]
+    },
+    "431b4653f0da15da0bdadea9297f43c414e838ce9bb3b1767e7603a2f6d0278f": {
+      "/system/etc/init/hw/init.rc": [
+        "24bd4fb6c0511fc30eecf2f0b424486b494a43319b3b939023f80b09f306e514"
+      ],
+      "/system/etc/selinux/plat_file_contexts": [
+        "a345bc402f69a5a7ff0e4d01e0ba47655c202a4a455dd7434a694e49af11629f"
+      ],
+      "/vendor/etc/selinux/precompiled_sepolicy": [
+        "5bfcba4ceb43ddfa8c1b0b66bcaae2f38e4f49b4b9808a1961302b8e5b452a2d"
+      ]
+    },
+    "aebb36136d136e13d4b5185b99f94e74d0245bf4bc97e4dbe78daf8abe327a93": {
+      "/system/etc/init/hw/init.rc": [
+        "357b9faa73ff709173123c8cfd46fc6634369f89f133797392f00eebf50442e2"
+      ],
+      "/system/etc/selinux/plat_file_contexts": [
+        "a345bc402f69a5a7ff0e4d01e0ba47655c202a4a455dd7434a694e49af11629f"
+      ],
+      "/vendor/etc/selinux/precompiled_sepolicy": [
+        "b75918f066b7395b8faa2152f00179bc477d16677f526462c4a82bb5fd259c76"
+      ]
+    }
+  }
+}

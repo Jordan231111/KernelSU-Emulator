@@ -1,0 +1,68 @@
+{
+  "instance": 3,
+  "artifacts": "2dc30c78f53c92f98f5202ad8ed9f4429cf6dada1ab24ee2621c8c8e742444a5  /system/etc/ksu-emulator/kernelsu.ko\n32b1aa0ab2306fa883ef3eeacec0a666baa42de351d0f1b9a031c70820add9d2  /system/etc/ksu-emulator/mumu-shared-mounts\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko",
+  "cases": [
+    {
+      "name": "surface",
+      "command": [
+        "/opt/homebrew/opt/python@3.11/bin/python3.11",
+        "tests/guest/qualify.py",
+        "--instance",
+        "3"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "modernization",
+      "command": [
+        "/opt/homebrew/opt/python@3.11/bin/python3.11",
+        "tests/guest/qualify_modernization.py",
+        "--instance",
+        "3"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "edges",
+      "command": [
+        "/opt/homebrew/opt/python@3.11/bin/python3.11",
+        "tests/guest/qualify_susfs_edges.py",
+        "--instance",
+        "3"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "mount-lifecycle",
+      "command": [
+        "/opt/homebrew/opt/python@3.11/bin/python3.11",
+        "tests/guest/qualify_mount_lifecycle.py",
+        "--instance",
+        "3"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "disk-cleanup",
+      "command": [
+        "/opt/homebrew/opt/python@3.11/bin/python3.11",
+        "tests/guest/qualify_disk_cleanup.py",
+        "--instance",
+        "3"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "media-software",
+      "command": [
+        "/opt/homebrew/opt/python@3.11/bin/python3.11",
+        "tests/guest/qualify_media.py",
+        "--instance",
+        "3",
+        "--repeats",
+        "3"
+      ],
+      "exit": 0
+    }
+  ]
+}

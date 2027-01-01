@@ -4,7 +4,7 @@ set -eu
 cap_startup_logs() {
     # Bound retained startup diagnostics without a polling daemon or log copies.
     # The sentinel preserves trailing newlines in these text logs.
-    for log in /data/adb/ksu-emulator/boot.log /data/adb/ksu-emulator/policy.log /data/adb/ksu-emulator/susfs.log /data/adb/ksu-emulator/platform-service.log; do
+    for log in /data/adb/ksu-emulator/boot.log /data/adb/ksu-emulator/policy.log /data/adb/ksu-emulator/susfs.log /data/adb/ksu-emulator/platform-service.log /data/adb/ksu-emulator/shared-mounts.log; do
         [ ! -L "$log" ] && [ -f "$log" ] || continue
         size=$(wc -c <"$log") || continue
         [ "$size" -gt 65536 ] || continue
@@ -17,6 +17,19 @@ case "${1-}" in
     '') cap_startup_logs ;;
     *) exit 64 ;;
 esac
+boot_failed() {
+    result=$?
+    trap - EXIT
+    if [ "$result" -ne 0 ]; then
+        setprop sys.ksu_emulator.ready 0 || :
+        setprop sys.ksu_emulator.status "failed:$result" || :
+        echo "KernelSU-Emulator startup failed: exit $result" >&2
+    fi
+    exit "$result"
+}
+trap boot_failed EXIT
+setprop sys.ksu_emulator.ready 0
+setprop sys.ksu_emulator.status starting
 base=/system/etc/ksu-emulator
 mkdir -p /data/adb/ksu-emulator
 exec >>/data/adb/ksu-emulator/boot.log 2>&1
@@ -32,6 +45,8 @@ if grep -q '^kernelsu ' /proc/modules; then
 fi
 ./ksud insmod ./kernelsu.ko allow_shell=0 norc=1
 ./ksud install
+[ -x /data/adb/ksud ] || exit 27
+[ "$(sha256sum /data/adb/ksud | cut -d ' ' -f 1)" = '@KSUD_SHA256@' ] || exit 28
 # The init exec hook recognizes this absolute path and enters the ksu domain.
 # A relative ./ksud call leaves early helpers in init/toolbox under enforcing.
 [ "$(/data/adb/ksud debug version)" = 'Kernel Version: @KSU_VERSION@' ] || exit 25
@@ -44,6 +59,12 @@ fi
 # AVC masking has no connected audit hook in this syscall-table build.
 /data/adb/ksud feature set 10003 0
 /data/adb/ksud sepolicy apply "$base/mumu-disk-cleanup.policy"
+if [ -f /system/etc/ksu-mumu-policy/state.json ]; then
+    # The hardening recipe defines the mount-directory label. Fresh core-only
+    # installs retain the stock permissive startup until hardening is installed.
+    /data/adb/ksud sepolicy apply "$base/mumu-shared-mounts.policy"
+fi
 setprop sys.ksu_emulator.ready 1
+setprop sys.ksu_emulator.status ready
 echo 'KernelSU-Emulator ready'
 cap_startup_logs

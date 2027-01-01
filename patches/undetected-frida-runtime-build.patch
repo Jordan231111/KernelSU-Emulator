@@ -1,0 +1,13 @@
+diff --git a/compat/build-android.sh b/compat/build-android.sh
+index 3a4b86a..cf8627f 100755
+--- a/compat/build-android.sh
++++ b/compat/build-android.sh
+@@ -21,7 +21,7 @@ for kind in ['strongR-frida','florida','rycoh99','zer0def']:
+   for patch in sorted(project.glob('*.patch')):
+    data=patch.read_text().replace('${FRIDA_PREFIX}',prefix).replace('${SESSION_SERVICE}',service).replace('$FRIDA_PREFIX',prefix).replace('$SESSION_SERVICE',service)
+    subprocess.run(['patch','-Np1','--no-backup-if-mismatch'],cwd=source/'subprojects'/project.name,input=data,text=True,check=True)
+-for project,patch in [('frida-core','linux-mapper.patch'),('frida-gum','android-libc.patch')]:
++for project,patch in [('frida-core','linux-mapper.patch'),('frida-gum','android-libc.patch'),('frida-gum','stalker-syscall-restart.patch'),('frida-core','fork-message-delivery.patch')]:
+  subprocess.run(['git','apply',str(patch_root/'compat'/patch)],cwd=source/'subprojects'/project,check=True)
+ PATCHES
+ mkdir "$work/output"

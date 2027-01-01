@@ -1,0 +1,117 @@
+{
+  "artifacts": "ab0a2fa737a2183dc8b073105f6ed3b68bc374b79c81b68abeb2a9fc1ecefd22  /system/etc/ksu-emulator/kernelsu.ko\n8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8  /data/adb/modules/mumu_susfs/susfs_guard_lkm.ko\n3564152a046bb2a57702d8d743c25b0d9d5dcff627027c247b490975e6dd721d  /system/etc/ksu-emulator/mumu-shared-mounts",
+  "boot_id": "423d3bce-517c-4b97-b192-fbd6536cf3db",
+  "apk_sha256": "26950207930fde191ade022ac6a6c7978d42060ab11277f421d803fa2e6ddf0d",
+  "without_frida": {
+    "policy_sha256": "d3982a95ccb8200f08a9d80da544b20e7ea11620ba5726bd2c2a12d61f1e778b",
+    "pid": 4676,
+    "domain": "u:r:untrusted_app:s0:c53,c256,c512,c768\u0000",
+    "status": "Name:\tuemulator.probe\nUmask:\t0077\nState:\tS (sleeping)\nTgid:\t4676\nNgid:\t0\nPid:\t4676\nPPid:\t2252\nTracerPid:\t0\nUid:\t10053\t10053\t10053\t10053\nGid:\t10053\t10053\t10053\t10053\nFDSize:\t128\nGroups:\t3003 9997 20053 50053 \nNStgid:\t4676\nNSpid:\t4676\nNSpgid:\t2252\nNSsid:\t1\nVmPeak:\t13753584 kB\nVmSize:\t13456608 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  213716 kB\nVmRSS:\t  176700 kB\nRssAnon:\t   76252 kB\nRssFile:\t   99504 kB\nRssShmem:\t     944 kB\nVmData:\t 1162928 kB\nVmStk:\t    8192 kB\nVmExe:\t      12 kB\nVmLib:\t  129228 kB\nVmPTE:\t    1152 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nThreads:\t30\nSigQ:\t0/15632\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000080001204\nSigIgn:\t0000000000000001\nSigCgt:\t0000006e400084f8\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t2\nSpeculation_Store_Bypass:\tunknown\nCpus_allowed:\tf\nCpus_allowed_list:\t0-3\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t738\nnonvoluntary_ctxt_switches:\t118",
+    "report": {
+      "root": "not requested",
+      "uid": 10053,
+      "elapsedMs": 21837,
+      "uiTicks": 8,
+      "sensorRegistered": true,
+      "sensorEvents": 18,
+      "sensorTimestampNs": 21665921710,
+      "dns": "104.20.23.154",
+      "https": "HTTP 200",
+      "touches": 0,
+      "nativeKeyboardText": "",
+      "audio": "muted playback",
+      "audioFrames": 28842,
+      "control": {
+        "uid": 10053,
+        "freshFd": false,
+        "retainedFd": false,
+        "infoRc": -1,
+        "infoErrno": 9,
+        "version": 0,
+        "uapi": 0,
+        "seccomp": 2,
+        "noNewPrivs": 0,
+        "freshAttempted": false,
+        "seccompProbeSignal": 31,
+        "netlinkErrnos": [
+          13,
+          0,
+          0
+        ]
+      },
+      "glFrames": 418,
+      "glRenderer": "Adreno (TM) 640",
+      "glError": 0,
+      "vsyncFrames": 418,
+      "protectedRead": "java.io.FileNotFoundException: /data/local/tmp/ksu-selinux-canary: open failed: ENOENT (No such file or directory)",
+      "cleanupIsolation": {
+        "/system/bin/su": 2,
+        "/system/xbin/su": 2,
+        "/system/etc/ksu-emulator": 2,
+        "/system/etc/ksu-emulator/mumu-disk-cleanup": 2,
+        "/data/adb": 2,
+        "/dev/socket/mumu_disk_cleanup": 2,
+        "socket": "java.io.IOException: No such file or directory"
+      },
+      "selinuxStatusError": "java.io.FileNotFoundException: /sys/fs/selinux/status: open failed: EACCES (Permission denied)"
+    },
+    "enforcing": "1"
+  },
+  "with_frida_server": {
+    "policy_sha256": "9e82116852077e0c24e206c53d98efdf182493fb15ff5ae8e4499b01bca79eb4",
+    "pid": 4784,
+    "domain": "u:r:untrusted_app:s0:c53,c256,c512,c768\u0000",
+    "status": "Name:\tuemulator.probe\nUmask:\t0077\nState:\tS (sleeping)\nTgid:\t4784\nNgid:\t0\nPid:\t4784\nPPid:\t2252\nTracerPid:\t0\nUid:\t10053\t10053\t10053\t10053\nGid:\t10053\t10053\t10053\t10053\nFDSize:\t128\nGroups:\t3003 9997 20053 50053 \nNStgid:\t4784\nNSpid:\t4784\nNSpgid:\t2252\nNSsid:\t1\nVmPeak:\t13753584 kB\nVmSize:\t13490372 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  214036 kB\nVmRSS:\t  181596 kB\nRssAnon:\t   76212 kB\nRssFile:\t  104444 kB\nRssShmem:\t     940 kB\nVmData:\t 1162136 kB\nVmStk:\t    8192 kB\nVmExe:\t      12 kB\nVmLib:\t  129228 kB\nVmPTE:\t    1140 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nThreads:\t29\nSigQ:\t0/15632\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000080001204\nSigIgn:\t0000000000000001\nSigCgt:\t0000006e400084f8\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t2\nSpeculation_Store_Bypass:\tunknown\nCpus_allowed:\tf\nCpus_allowed_list:\t0-3\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t761\nnonvoluntary_ctxt_switches:\t176",
+    "report": {
+      "root": "not requested",
+      "uid": 10053,
+      "elapsedMs": 26219,
+      "uiTicks": 8,
+      "sensorRegistered": true,
+      "sensorEvents": 18,
+      "sensorTimestampNs": 26065921710,
+      "dns": "104.20.23.154",
+      "https": "HTTP 200",
+      "touches": 0,
+      "nativeKeyboardText": "",
+      "audio": "muted playback",
+      "audioFrames": 29184,
+      "control": {
+        "uid": 10053,
+        "freshFd": false,
+        "retainedFd": false,
+        "infoRc": -1,
+        "infoErrno": 9,
+        "version": 0,
+        "uapi": 0,
+        "seccomp": 2,
+        "noNewPrivs": 0,
+        "freshAttempted": false,
+        "seccompProbeSignal": 31,
+        "netlinkErrnos": [
+          0,
+          0,
+          0
+        ]
+      },
+      "glFrames": 437,
+      "glRenderer": "Adreno (TM) 640",
+      "glError": 0,
+      "vsyncFrames": 423,
+      "protectedRead": "java.io.FileNotFoundException: /data/local/tmp/ksu-selinux-canary: open failed: ENOENT (No such file or directory)",
+      "cleanupIsolation": {
+        "/system/bin/su": 2,
+        "/system/xbin/su": 2,
+        "/system/etc/ksu-emulator": 2,
+        "/system/etc/ksu-emulator/mumu-disk-cleanup": 2,
+        "/data/adb": 2,
+        "/dev/socket/mumu_disk_cleanup": 2,
+        "socket": "java.io.IOException: No such file or directory"
+      },
+      "selinuxStatusError": "java.io.FileNotFoundException: /sys/fs/selinux/status: open failed: EACCES (Permission denied)"
+    },
+    "enforcing": "1"
+  },
+  "icon": "3c61dc5ca202b03c7230b69ba1e270720cbd989d50a52ab23d0d906e1e4293f5  /mnt/shared/private_shared/AppIcon/io.github.kernelsuemulator.probe.png",
+  "system_profile": "{\n  \"key\": \"android\",\n  \"uid\": 1000,\n  \"stored\": false,\n  \"allow_su\": false,\n  \"non_root\": {\n    \"use_default\": true,\n    \"umount_modules\": true\n  }\n}"
+}

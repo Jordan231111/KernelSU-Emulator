@@ -1,0 +1,33 @@
+{
+  "source": "authorized read-only installed instance 0 APKs; no app data copied",
+  "apks": [
+    {
+      "name": "split_UnityDataAssetPack.apk",
+      "sha256": "a31776151b0a71a80d3aab11d5a91743c2f249067707b535f32b2c66171a5963",
+      "bytes": 2106428858,
+      "signature_verified": true,
+      "badging": "package: name='com.habby.archero' versionCode='14891' versionName='' split='UnityDataAssetPack' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'"
+    },
+    {
+      "name": "base.apk",
+      "sha256": "e18d475e9723c97359e5f7c6ebda13c497a9c9f51adbc5172b8da4bbc720151d",
+      "bytes": 61120140,
+      "signature_verified": true,
+      "badging": "package: name='com.habby.archero' versionCode='14891' versionName='8.5.1' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'"
+    },
+    {
+      "name": "split_config.arm64_v8a.apk",
+      "sha256": "9c0af6d131e9f8c6f0094b5f7ce6d4551cd8080fe1d135f8efc4552db25a49cc",
+      "bytes": 57292864,
+      "signature_verified": true,
+      "badging": "package: name='com.habby.archero' versionCode='14891' versionName='' split='config.arm64_v8a'"
+    },
+    {
+      "name": "split_UnityStreamingAssetsPack.apk",
+      "sha256": "414b0d0cb70228e809e09129fc842bd37a1c353fd3c93279f849ccd855de1ed1",
+      "bytes": 461099738,
+      "signature_verified": true,
+      "badging": "package: name='com.habby.archero' versionCode='14891' versionName='' split='UnityStreamingAssetsPack' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'"
+    }
+  ]
+}

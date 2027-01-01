@@ -27,7 +27,7 @@
  
      # /data/apex is now available. Start apexd to scan and activate APEXes.
      #
-@@ -1045,7 +1045,7 @@
+@@ -1045,13 +1045,12 @@
      group root readproc reserved_disk
      socket zygote stream 660 root system
      socket usap_pool_primary stream 660 root system
@@ -36,3 +36,9 @@
      onrestart write /sys/power/state on
      onrestart restart audioserver
      onrestart restart cameraserver
+     onrestart restart media
+     onrestart restart netd
+-    onrestart restart vold
+     onrestart restart wificond
+     task_profiles ProcessCapacityHigh MaxPerformance
+     critical window=${zygote.critical_window.minute:-off} target=zygote-fatal

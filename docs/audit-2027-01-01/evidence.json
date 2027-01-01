@@ -1,0 +1,539 @@
+{
+  "schema": 1,
+  "research_date": "2027-01-01",
+  "generated_at": "2027-01-01T08:50:49.649464+00:00",
+  "baseline_commit": "4646e818cd6732b550317336940a190b9af8705d",
+  "delivery": "working tree; no Git commit or published release created",
+  "tested_artifacts": {
+    "kernelsu.ko": "ab0a2fa737a2183dc8b073105f6ed3b68bc374b79c81b68abeb2a9fc1ecefd22",
+    "susfs_guard_lkm.ko": "8206d93b58e9952dce81510fa2876d298e2dde831b60146633579bf4a53431e8",
+    "ksud": "6d2c496bb44e5b2f871b7513e940ac6d209002c898a8155b6b3cec9b937ad3a1",
+    "manager.apk": "ae396d421dc4c27dfa4d3947cf78c4f3e38587fc65f52d2a7d0179c618354b50",
+    "mumu-shared-mounts": "3564152a046bb2a57702d8d743c25b0d9d5dcff627027c247b490975e6dd721d",
+    "ksu_susfs": "ce3f111e3b1310ab87668ec989a9abbf0c7ab424679942ebf48d8999b9b306fd",
+    "frida-server": "188a442156320f984fd569f3c9acab80a736fcab00dec874cd207582cb9340d3",
+    "frida-gadget": "a34801c2be6e2bafd96a0fbc821e394934af8089f40d71035c9e76cab99c5334",
+    "java-bridge": "0d63427b4281cacbf14b79824038bf150dc93478042c05f8f7637c073c60a127"
+  },
+  "reports": {
+    "general": {
+      "file": "general.json",
+      "sha256": "198e955d8e5357917a7b7d8396a0ee2ea2390f5ab5d7054115f0930bca1bd6a9",
+      "source_report": "out/guest-tests/3-6f184c63b17a.json",
+      "source_report_sha256": "198e955d8e5357917a7b7d8396a0ee2ea2390f5ab5d7054115f0930bca1bd6a9"
+    },
+    "modernization": {
+      "file": "modernization.json",
+      "sha256": "66e65ffd50428d27e845dbdecb1a2af8d4472bfe3a204774ad4e448b4b39c189",
+      "source_report": "out/audit/ksu-modern-6678e22810c0.json",
+      "source_report_sha256": "66e65ffd50428d27e845dbdecb1a2af8d4472bfe3a204774ad4e448b4b39c189"
+    },
+    "susfs-edges": {
+      "file": "susfs-edges.json",
+      "sha256": "dfcb7dd2959138298ab8494c01802e39173dca9612aab94f9915c9ea4b8252d8",
+      "source_report": "out/audit/susfs-edges.json",
+      "source_report_sha256": "dfcb7dd2959138298ab8494c01802e39173dca9612aab94f9915c9ea4b8252d8"
+    },
+    "mount-lifecycle": {
+      "file": "mount-lifecycle.json",
+      "sha256": "d8ca6bef719975ca38beb43fa98b8c5dd2fc0cf175980b4ecc999ca4ff9f83b6",
+      "source_report": "out/audit/mount-lifecycle.json",
+      "source_report_sha256": "d8ca6bef719975ca38beb43fa98b8c5dd2fc0cf175980b4ecc999ca4ff9f83b6"
+    },
+    "disk-cleanup": {
+      "file": "disk-cleanup.json",
+      "sha256": "a6a493dfc6d75c02728291db3f5f2aef2922ab6c326ed8179031a11b56b4d68e",
+      "source_report": "out/audit/disk-cleanup-qualification.json",
+      "source_report_sha256": "a6a493dfc6d75c02728291db3f5f2aef2922ab6c326ed8179031a11b56b4d68e"
+    },
+    "backports": {
+      "file": "backports.json",
+      "sha256": "8461c9476ff6f9262bb18389fd08b79c4ac980ad0b9eaef12b49d38bf60ac1d8",
+      "source_report": "out/audit/ksu-backports-aeeecef0d9.json",
+      "source_report_sha256": "8461c9476ff6f9262bb18389fd08b79c4ac980ad0b9eaef12b49d38bf60ac1d8"
+    },
+    "public-api": {
+      "file": "public-api.json",
+      "sha256": "92c4cc3713af4069acd2fd028d09df86f97bdaf014a2e5ac445a72ed63cb685b",
+      "source_report": "out/audit/susfs-public-api.json",
+      "source_report_sha256": "92c4cc3713af4069acd2fd028d09df86f97bdaf014a2e5ac445a72ed63cb685b"
+    },
+    "uid": {
+      "file": "uid.json",
+      "sha256": "f48059556951894452e1054aa82e9f5e9b057ebeba563a39e12709e3ab2b6eb9",
+      "source_report": "out/audit/susfs-uid.json",
+      "source_report_sha256": "f48059556951894452e1054aa82e9f5e9b057ebeba563a39e12709e3ab2b6eb9"
+    },
+    "revocation": {
+      "file": "revocation.json",
+      "sha256": "287ea875f94ca02d794b83de5bb336ba50d4a036db6214a0f4e5c55012f22cc1",
+      "source_report": "out/audit/revocation-0bcfddfc7b95.json",
+      "source_report_sha256": "287ea875f94ca02d794b83de5bb336ba50d4a036db6214a0f4e5c55012f22cc1"
+    },
+    "installation-lifecycle": {
+      "file": "installation-lifecycle.json",
+      "sha256": "00a50ac2e897926a3a92bf360c7060b4594cd9b1d6779ca54ece8c71d87520e5",
+      "source_report": "out/audit/installation-lifecycle-1753eca6ba3a.json",
+      "source_report_sha256": "148b4187637e99a59557f5955e5ab72126af12d07a90408483e9dcc11308e7d2"
+    },
+    "frida-commands-shell1": {
+      "file": "frida-commands-shell1.json",
+      "sha256": "7019f3642f774300c1f7ff06bd90fd0d4e74d9e9ec8f3f2c6456c1e8332430ec",
+      "source_report": "out/audit/frida-commands-0becfe1a8831/results.json",
+      "source_report_sha256": "b46aa4b7f45d7d754d99017cca162f0bff762a78dcb197e267847f1f7d5975af"
+    },
+    "frida-commands-shell0": {
+      "file": "frida-commands-shell0.json",
+      "sha256": "5e85ea23a091db7b9e018cc9522eca86fbab529cc50051770cd3d1a272f1dd9f",
+      "source_report": "out/audit/frida-commands-1f723d261b59/results.json",
+      "source_report_sha256": "dca28a4b27db4bf3ae173a1a0fee265cc220dbcc2382d56514d11fb727d3bc74"
+    },
+    "core-abi": {
+      "file": "core-abi.json",
+      "sha256": "b8012caed939ee12211fd6d12e386a236affc906f9db02fbbc7e5d564a7d49ce",
+      "source_report": ".work/followup-2027-01-01/core-delivery-abi.json",
+      "source_report_sha256": "b8012caed939ee12211fd6d12e386a236affc906f9db02fbbc7e5d564a7d49ce"
+    },
+    "susfs-abi": {
+      "file": "susfs-abi.json",
+      "sha256": "40338688585cdccbfa631089bfeab17b971216d28e0f516b9eed2477be740bae",
+      "source_report": ".work/followup-2027-01-01/susfs-delivery-abi.json",
+      "source_report_sha256": "40338688585cdccbfa631089bfeab17b971216d28e0f516b9eed2477be740bae"
+    },
+    "removal-cycle": {
+      "file": "removal-cycle.json",
+      "sha256": "39386def58bdfeda509e88f02becc8c54f1cbc6936197c7b01b8e03189d0e748",
+      "source_report": ".work/followup-2027-01-01/full-removal-cycle-delivery.json",
+      "source_report_sha256": "df54f47f875abb0a76ef30e5ab247dfe4f47e859b095045a25001e27edecc656"
+    },
+    "native-files": {
+      "file": "native-files.json",
+      "sha256": "dad87a5701a3a1a929247f8754a524dad74bb8f247e8a1d1377c8ca3db86899b",
+      "source_report": ".work/followup-2027-01-01/native-final-files.json",
+      "source_report_sha256": "932a2e62eb67849dd0f947eab183e28fc92325a17cb074b276a84e072ac64b95"
+    },
+    "native-controls-adb": {
+      "file": "native-controls-adb.json",
+      "sha256": "5f814575cc5c86a1e0a3f45875731beabeb2fc3c4719ce2bbdbb69a26826541a",
+      "source_report": ".work/followup-2027-01-01/delivery-adb-controls.json",
+      "source_report_sha256": "5f814575cc5c86a1e0a3f45875731beabeb2fc3c4719ce2bbdbb69a26826541a"
+    },
+    "native-controls-earlier": {
+      "file": "native-controls-earlier.json",
+      "sha256": "228f19f1fb896eb8d164a4d384d82d2ecd233796d53b9ae0a3d1170efff667f9",
+      "source_report": ".work/followup-2027-01-01/native-controls-final.json",
+      "source_report_sha256": "1b183f713a5e548ce6c5568ecd48977c189f6720c716f9cda02d775aefd79e36"
+    },
+    "native-disk-cleanup-earlier": {
+      "file": "native-disk-cleanup-earlier.json",
+      "sha256": "ec5bc58deefefedc8cd28bb3c33873c3bcaaf3c1213c1bf5f1d3e7d984de50d8",
+      "source_report": ".work/followup-2027-01-01/native-disk-cleanup.json",
+      "source_report_sha256": "ec5bc58deefefedc8cd28bb3c33873c3bcaaf3c1213c1bf5f1d3e7d984de50d8"
+    },
+    "policy-base-share-proof": {
+      "file": "policy-base-share-proof.json",
+      "sha256": "e3dc46a0a690707e86cb03968866f89646183d7befde14e7a5a233ce0e35bfed",
+      "source_report": ".work/followup-2027-01-01/shared-policy-final.json",
+      "source_report_sha256": "e3dc46a0a690707e86cb03968866f89646183d7befde14e7a5a233ce0e35bfed"
+    },
+    "frida-policy-diff": {
+      "file": "frida-policy-diff.json",
+      "sha256": "c4d2245e5545f951955334f750f277eacfb084104f83aeeb0214393202723fd4",
+      "source_report": ".work/followup-2027-01-01/frida-policy-diff.json",
+      "source_report_sha256": "c4d2245e5545f951955334f750f277eacfb084104f83aeeb0214393202723fd4"
+    },
+    "frida-policy-header": {
+      "file": "frida-policy-header.json",
+      "sha256": "837db7ae91cc1fe62a77b3f96e8cc81757bf552418e791aac8c082616db1a605",
+      "source_report": ".work/followup-2027-01-01/frida-policy-header.json",
+      "source_report_sha256": "00971eb0f9dd3eb47f9b4321997f85511970abc57276f6a95bca69c0a81e3af3"
+    },
+    "frida-policy-recovery": {
+      "file": "frida-policy-recovery.json",
+      "sha256": "87d930f295cf5fd645eb9d52cd6501db52a0462a2c6cdc8ff6e4521b8bbf1afc",
+      "source_report": ".work/followup-2027-01-01/frida-policy-recovery.json",
+      "source_report_sha256": "87d930f295cf5fd645eb9d52cd6501db52a0462a2c6cdc8ff6e4521b8bbf1afc"
+    },
+    "frida-policy-gadget": {
+      "file": "frida-policy-gadget.json",
+      "sha256": "a5c0d11bc809bf5cd0c901a294bb72b4f249bed32c227589e858c6084754a500",
+      "source_report": ".work/followup-2027-01-01/gadget-policy.json",
+      "source_report_sha256": "a5c0d11bc809bf5cd0c901a294bb72b4f249bed32c227589e858c6084754a500"
+    },
+    "uname-admin": {
+      "file": "uname-admin.json",
+      "sha256": "bb73cc743e1b7b2f1f440d696a8dbe46c30b84525c7d081afaab57f125c0e772",
+      "source_report": ".work/followup-2027-01-01/uname-admin.json",
+      "source_report_sha256": "bb73cc743e1b7b2f1f440d696a8dbe46c30b84525c7d081afaab57f125c0e772"
+    },
+    "frida-restart": {
+      "file": "frida-restart.json",
+      "sha256": "2704e504b5fa2f223734171d66c728cd569d810ceb58a24aa806bc1a648ecc8a",
+      "source_report": ".work/followup-2027-01-01/frida-restart/results.json",
+      "source_report_sha256": "750c80da16f56f9163e52e85bbefa1b4ed74f63d7d6660f909764960a6cd573e"
+    },
+    "frida-inject": {
+      "file": "frida-inject.json",
+      "sha256": "1535ce36b64ae340ab768958a5d5c60e689a5fc8866a83df22e09fefb656520a",
+      "source_report": ".work/followup-2027-01-01/frida-inject/results.json",
+      "source_report_sha256": "1535ce36b64ae340ab768958a5d5c60e689a5fc8866a83df22e09fefb656520a"
+    },
+    "frida-apk": {
+      "file": "frida-apk.json",
+      "sha256": "f630402aae73c7517630aa58e46bc9af2776b13fe32a17e30c6e58ec3aa225a4",
+      "source_report": ".work/followup-2027-01-01/frida-apk/results.json",
+      "source_report_sha256": "f630402aae73c7517630aa58e46bc9af2776b13fe32a17e30c6e58ec3aa225a4"
+    },
+    "frida-qbdi-android": {
+      "file": "frida-qbdi-android.json",
+      "sha256": "a929f1eb5b52078809eab47eaf383681c71a53b3152f7b797127474ca5f0a458",
+      "source_report": ".work/followup-2027-01-01/qbdi-android/results.json",
+      "source_report_sha256": "c27d1350068122f8e89479d6a8e394194bae9fd29847a3b2f636994a4068f0cc"
+    },
+    "frida-r2-compiler": {
+      "file": "frida-r2-compiler.json",
+      "sha256": "780198f3faa6af40e89dabcaa67be01dc5987150e13fed8951f3d8f4c2cdf043",
+      "source_report": ".work/followup-2027-01-01/r2-compiler/results.json",
+      "source_report_sha256": "780198f3faa6af40e89dabcaa67be01dc5987150e13fed8951f3d8f4c2cdf043"
+    },
+    "frida-host": {
+      "file": "frida-host.json",
+      "sha256": "8a18e6fe4b1a782e72b96d703cd6aa619e7c8d62f2af43e6d6d87994b868c0b6",
+      "source_report": ".work/followup-2027-01-01/frida-host/inventory.json",
+      "source_report_sha256": "7bb1661da22bae7f2e4a3fac71ddf99887a8fad1cd0a4fb551e25636f6534080"
+    },
+    "frida-sources": {
+      "file": "frida-sources.json",
+      "sha256": "30167f26f1b4f088495da23568c368e9661c2aae43ae66e814bfb865e7fd6958",
+      "source_report": ".work/followup-2027-01-01/frida-sources-final.json",
+      "source_report_sha256": "7b0ca587fc7ad0255a2775a107bdceaa5d97677279795fc5e21e8dc6c59e0e12"
+    },
+    "frida-upstream": {
+      "file": "frida-upstream.json",
+      "sha256": "ace47a2d653264970ed1f927c593012f0601c724ad88f7b44fccfefa835492e2",
+      "source_report": ".work/followup-2027-01-01/frida-upstream-final.json",
+      "source_report_sha256": "9756bd92f40d93a2877ee9daece29e8b9d8df046a9bfeeff9d508f5048318cae"
+    },
+    "frida-binary-metadata": {
+      "file": "frida-binary-metadata.json",
+      "sha256": "11a8f0d2ff9e530de99535c3cd3ef33a41c9fba75380438584be4618cac60267",
+      "source_report": ".work/followup-2027-01-01/frida-binarymetadata.json",
+      "source_report_sha256": "98cd35454fbb857199829cb6da170765554bc2f5c4152f6c3847b22d031fdc13"
+    },
+    "medusa-installed": {
+      "file": "medusa-installed.json",
+      "sha256": "69894ed6959dfa15be103ca51332e8312fe763338948f788f1ff9bc8051df9da",
+      "source_report": ".work/followup-2027-01-01/medusa/installed-results.json",
+      "source_report_sha256": "7d33627297efa38da4a470baa2809e37523810e1ad3275650ce148b065e14540"
+    },
+    "rms-installed": {
+      "file": "rms-installed.json",
+      "sha256": "4ba96dd900b4c0d29599cb1eae6bd0f87b814f68400e6eca4a29a4b3080de390",
+      "source_report": ".work/followup-2027-01-01/rms/installed-final.json",
+      "source_report_sha256": "fd445414f328487acdb8d1f979e247bb891c68061b5c6f022de745314f0255a0"
+    },
+    "inventory-update": {
+      "file": "inventory-update.json",
+      "sha256": "b0be66baebcbc56e28d060d1132899ca43c4ba6ad89db2fda23d16c2ddae0407",
+      "source_report": ".work/followup-2027-01-01/inventory-frida-update.json",
+      "source_report_sha256": "0aea574d77510864984132334bdc5a52c29cc56eec04d8970a05a6cc4666e2cc"
+    },
+    "manager": {
+      "file": "manager.json",
+      "sha256": "3576b11dc668b326dcaff63d9287e431c843cd0dde97619a670c75e5f8abd983",
+      "source_report": ".work/followup-2027-01-01/manager-delivery.json",
+      "source_report_sha256": "a1222832d3aff8d5d28b577d6c17f4e685fa7e3fa8b056151ca4a219bdad1f24"
+    },
+    "vector-manager": {
+      "file": "vector-manager.json",
+      "sha256": "b81ea460e2d9105171531b5f492054ab4c914705bafd6a6fbd197949adcd9de2",
+      "source_report": ".work/followup-2027-01-01/archero/vector-manager.json",
+      "source_report_sha256": "769a4733a158aa3a2ab19658f741a9c24350adef5a6232c124e7522aa72c120e"
+    },
+    "vector-modules": {
+      "file": "vector-modules.json",
+      "sha256": "6322248fce5c218abe92664c65b17cc46e9ea26c6396749065390dee66ae1f88",
+      "source_report": ".work/followup-2027-01-01/archero/vector-modules.json",
+      "source_report_sha256": "4929b17e29d16e6440a509405808d4baefeb8f25dfeb32fbe475e462d96d78d0"
+    },
+    "native-policy-transition": {
+      "file": "native-policy-transition.json",
+      "sha256": "56e9668cc11448346b5edcb20b5fa64b42f935e46e92228642878eb58576c1fb",
+      "source_report": ".work/followup-2027-01-01/final-native-policy.json",
+      "source_report_sha256": "8c93b60eff97c21b7bcb7d82d63092a13281d0102a8fa3d91c593bf182a42ff5"
+    },
+    "frida-frontends": {
+      "file": "frida-frontends.json",
+      "sha256": "4d114cc5a74ceb7d5f9eb9e4ec0a9c98c36ab10348e2157b893f440bd4744be4",
+      "source_report": "out/audit/frida-frontends-633c6b1645fd/results.json",
+      "source_report_sha256": "077f9accdb0011b30dc4f668a32b9f5a86b36581009b984d74b9df13b800016c"
+    },
+    "frida-gadget": {
+      "file": "frida-gadget.json",
+      "sha256": "7983970e259dd831b2e04bcea133bd6cb9bea2f8c343b34fd3b1835e39c1c18a",
+      "source_report": "out/audit/frida-gadget-2ad8be6fd606/results.json",
+      "source_report_sha256": "12694ce302914353db5bdd50d16ebb5a9c81b0bebf86412346a532484811373b"
+    },
+    "frida-plain": {
+      "file": "frida-plain.json",
+      "sha256": "23872d5c386fc356c8d9cf89805dc2650f261416e381ebfde39f50c9ba8f17ce",
+      "source_report": ".work/followup-2027-01-01/frida-delivery-plain/matrix.json",
+      "source_report_sha256": "23872d5c386fc356c8d9cf89805dc2650f261416e381ebfde39f50c9ba8f17ce"
+    },
+    "frida-plain-shell-0-cli": {
+      "file": "frida-plain-shell-0-cli.json",
+      "sha256": "1b7ef34e768ce0962d50505a3f42b1e951f5f678da050b15bd62e812ffd9b399",
+      "source_report": ".work/followup-2027-01-01/frida-delivery-plain/shell-0-cli.json",
+      "source_report_sha256": "73c5d6758cc4bcb179d58cb0fc50659684ce73a4292e4f9c9df411425e1ca200"
+    },
+    "frida-plain-shell-0-extra-java_backtrace": {
+      "file": "frida-plain-shell-0-extra-java_backtrace.json",
+      "sha256": "2835db5f042a0753690502fc86908f943b99a1ea802b805b43f4c3c36ca2e2fc",
+      "source_report": ".work/followup-2027-01-01/frida-delivery-plain/shell-0-extra-java_backtrace.json",
+      "source_report_sha256": "2835db5f042a0753690502fc86908f943b99a1ea802b805b43f4c3c36ca2e2fc"
+    },
+    "frida-plain-shell-0-extra-javascript_worker": {
+      "file": "frida-plain-shell-0-extra-javascript_worker.json",
+      "sha256": "5f27a2502587d986e0808827339a04a1f47d4f3cc6dffe26212c8fac787720bf",
+      "source_report": ".work/followup-2027-01-01/frida-delivery-plain/shell-0-extra-javascript_worker.json",
+      "source_report_sha256": "5f27a2502587d986e0808827339a04a1f47d4f3cc6dffe26212c8fac787720bf"
+    },
+    "frida-plain-shell-0-extra-native_child_gating": {
+      "file": "frida-plain-shell-0-extra-native_child_gating.json",
+      "sha256": "0f9d6afdead43c89d74c3e102824e2e8c8d5a454d89a702767e71dc6d5fc4fbb",
+      "source_report": ".work/followup-2027-01-01/frida-delivery-plain/shell-0-extra-native_child_gating.json",
+      "source_report_sha256": "0f9d6afdead43c89d74c3e102824e2e8c8d5a454d89a702767e71dc6d5fc4fbb"
+    },
+    "frida-plain-shell-0-extra-persistent_session_resume": {
+      "file": "frida-plain-shell-0-extra-persistent_session_resume.json",
+      "sha256": "d5a9e8559e59808d9364abc2434c0bf06ed3ad11d960cf90d96e966677587d53",
+      "source_report": ".work/followup-2027-01-01/frida-delivery-plain/shell-0-extra-persistent_session_resume.json",
+      "source_report_sha256": "d5a9e8559e59808d9364abc2434c0bf06ed3ad11d960cf90d96e966677587d53"
+    },
+    "frida-plain-shell-0-helpers": {
+      "file": "frida-plain-shell-0-helpers.json",
+      "sha256": "e097066b078805d22f5daf343a9ef2759d69334a6ad8aebe3cd6779e02d0815b",
+      "source_report": ".work/followup-2027-01-01/frida-delivery-plain/shell-0-helpers.json",
+      "source_report_sha256": "e097066b078805d22f5daf343a9ef2759d69334a6ad8aebe3cd6779e02d0815b"
+    },
+    "frida-plain-shell-0-lifecycle": {
+      "file": "frida-plain-shell-0-lifecycle.json",
+      "sha256": "94b4684865f9b1ae002f7691410176020b46aca743e854d081563d993ae9ef8f",
+      "source_report": ".work/followup-2027-01-01/frida-delivery-plain/shell-0-lifecycle.json",
+      "source_report_sha256": "94b4684865f9b1ae002f7691410176020b46aca743e854d081563d993ae9ef8f"
+    },
+    "frida-plain-shell-0-main": {
+      "file": "frida-plain-shell-0-main.json",
+      "sha256": "88e4d001f275dcbc4691fc50d9a33b13b720c78100a3c1ffc4f262ecc0562b43",
+      "source_report": ".work/followup-2027-01-01/frida-delivery-plain/shell-0-main.json",
+      "source_report_sha256": "88e4d001f275dcbc4691fc50d9a33b13b720c78100a3c1ffc4f262ecc0562b43"
+    },
+    "frida-plain-shell-1-cli": {
+      "file": "frida-plain-shell-1-cli.json",
+      "sha256": "450d19a57374d012ea3655dff8b043f3007936dde2156be354e8247ad1ec200b",
+      "source_report": ".work/followup-2027-01-01/frida-delivery-plain/shell-1-cli.json",
+      "source_report_sha256": "61757d599e262a968085cc6feecdb80c091782093b0b2989c3f9454510f39529"
+    },
+    "frida-plain-shell-1-extra-java_backtrace": {
+      "file": "frida-plain-shell-1-extra-java_backtrace.json",
+      "sha256": "175f169bfdd2321f8a33e849884197c6ce56614e9040723f91c796bf0ea8376d",
+      "source_report": ".work/followup-2027-01-01/frida-delivery-plain/shell-1-extra-java_backtrace.json",
+      "source_report_sha256": "175f169bfdd2321f8a33e849884197c6ce56614e9040723f91c796bf0ea8376d"
+    },
+    "frida-plain-shell-1-extra-javascript_worker": {
+      "file": "frida-plain-shell-1-extra-javascript_worker.json",
+      "sha256": "c6a6d1520c89f738e9d813f2ae3ca26714de774f55e01e6bb5c1f5cb98c252f5",
+      "source_report": ".work/followup-2027-01-01/frida-delivery-plain/shell-1-extra-javascript_worker.json",
+      "source_report_sha256": "c6a6d1520c89f738e9d813f2ae3ca26714de774f55e01e6bb5c1f5cb98c252f5"
+    },
+    "frida-plain-shell-1-extra-native_child_gating": {
+      "file": "frida-plain-shell-1-extra-native_child_gating.json",
+      "sha256": "81112c250a63057fd21e65ae6a9588bde34d8c9859eeb10ae99a2cd9dbe9e23c",
+      "source_report": ".work/followup-2027-01-01/frida-delivery-plain/shell-1-extra-native_child_gating.json",
+      "source_report_sha256": "81112c250a63057fd21e65ae6a9588bde34d8c9859eeb10ae99a2cd9dbe9e23c"
+    },
+    "frida-plain-shell-1-extra-persistent_session_resume": {
+      "file": "frida-plain-shell-1-extra-persistent_session_resume.json",
+      "sha256": "f4914ce52372543843dbaabca96d32ad6a14b6f042bdffda542f24bc7b4ab2fc",
+      "source_report": ".work/followup-2027-01-01/frida-delivery-plain/shell-1-extra-persistent_session_resume.json",
+      "source_report_sha256": "f4914ce52372543843dbaabca96d32ad6a14b6f042bdffda542f24bc7b4ab2fc"
+    },
+    "frida-plain-shell-1-helpers": {
+      "file": "frida-plain-shell-1-helpers.json",
+      "sha256": "ed9e41384f43f52209cd729c83514d3e293f0d8c6095fb2906d49d0043f917c6",
+      "source_report": ".work/followup-2027-01-01/frida-delivery-plain/shell-1-helpers.json",
+      "source_report_sha256": "ed9e41384f43f52209cd729c83514d3e293f0d8c6095fb2906d49d0043f917c6"
+    },
+    "frida-plain-shell-1-lifecycle": {
+      "file": "frida-plain-shell-1-lifecycle.json",
+      "sha256": "770906c9408af63329dc291f09185cbd14159a0326592423365c96afe650a34e",
+      "source_report": ".work/followup-2027-01-01/frida-delivery-plain/shell-1-lifecycle.json",
+      "source_report_sha256": "770906c9408af63329dc291f09185cbd14159a0326592423365c96afe650a34e"
+    },
+    "frida-plain-shell-1-main": {
+      "file": "frida-plain-shell-1-main.json",
+      "sha256": "4dd6b16161ae3365d880778d54674563edd626d5fa190f01624a5a4eb0943bb6",
+      "source_report": ".work/followup-2027-01-01/frida-delivery-plain/shell-1-main.json",
+      "source_report_sha256": "4dd6b16161ae3365d880778d54674563edd626d5fa190f01624a5a4eb0943bb6"
+    },
+    "archero-server": {
+      "file": "archero-server.json",
+      "sha256": "5ac1d1052de249154e5c2b5b1c2f4168f74854312476f883ecf0af46b1b8a11b",
+      "source_report": ".work/followup-2027-01-01/archero/delivery-server-results.json",
+      "source_report_sha256": "a75e88eef9ad2346535ebf280f6f57e33749d4f39ae990a4b9540a32e13589c8"
+    },
+    "archero-gadget": {
+      "file": "archero-gadget.json",
+      "sha256": "f85e75ab8d794e407d15a85859f1d11be84e8a2f67681b5b8fc86e3b29e4ff03",
+      "source_report": ".work/followup-2027-01-01/archero/delivery-gadget/gadget-unity-summary.json",
+      "source_report_sha256": "f85e75ab8d794e407d15a85859f1d11be84e8a2f67681b5b8fc86e3b29e4ff03"
+    },
+    "archero-visual": {
+      "file": "archero-visual.json",
+      "sha256": "a9f4e6d953c57ccd8a78ede72f0c5d24d64539c637ed220bb8535c07c0a8d1dc",
+      "source_report": ".work/followup-2027-01-01/archero/851-visual-toggle-results.json",
+      "source_report_sha256": "a9f4e6d953c57ccd8a78ede72f0c5d24d64539c637ed220bb8535c07c0a8d1dc"
+    },
+    "archero-851-delivery-coldboot": {
+      "file": "archero-851-delivery-coldboot.json",
+      "sha256": "9f1ee0eeeaec89cfb61f7aef19dd3fcb44c424c1aa5fba0a6f00091b99f62b8c",
+      "source_report": ".work/followup-2027-01-01/archero/visual-851-delivery-coldboot.json",
+      "source_report_sha256": "9f1ee0eeeaec89cfb61f7aef19dd3fcb44c424c1aa5fba0a6f00091b99f62b8c"
+    },
+    "archero-851-delivery-restored": {
+      "file": "archero-851-delivery-restored.json",
+      "sha256": "4ccd236a8a47a8e35c1213845c31e5a4e3dfe66b5621fa49e508dedb383f174b",
+      "source_report": ".work/followup-2027-01-01/archero/visual-851-delivery-restored.json",
+      "source_report_sha256": "4ccd236a8a47a8e35c1213845c31e5a4e3dfe66b5621fa49e508dedb383f174b"
+    },
+    "archero-unity-server": {
+      "file": "archero-unity-server.json",
+      "sha256": "1589e97dbfe45e6b45be901bf002fc361060306cacf7ea8804e9bb0ad0f54ac0",
+      "source_report": "out/audit/frida-unity-77f5a8a657ed.json",
+      "source_report_sha256": "8f2463f0d47834680d5bc261c0fe6057a3cd1d9453ec6c9a127756c01f72f04a"
+    },
+    "archero-unity-gadget": {
+      "file": "archero-unity-gadget.json",
+      "sha256": "28d8f16f39f66f93523aaf8821c563ba53a2e984756d3c2407979be02f5c6c21",
+      "source_report": "out/audit/frida-unity-52102feed7f8.json",
+      "source_report_sha256": "6290343181224a1049e8864b0fec4f6d7a50970205bf435e8d21cbf4621492de"
+    },
+    "archero-stock-identities": {
+      "file": "archero-stock-identities.json",
+      "sha256": "3d632fbfffbb3798cdc23e69a92e6a868595922cb08b6fdc1e4480072d7f68e8",
+      "source_report": ".work/followup-2027-01-01/archero/stock-8.5.1/verified.json",
+      "source_report_sha256": "3d632fbfffbb3798cdc23e69a92e6a868595922cb08b6fdc1e4480072d7f68e8"
+    },
+    "upstream": {
+      "file": "upstream.json",
+      "sha256": "84fe1c0ce2a160f6c131478ae73f120befd0da3d7f24a82c7ec17760bd9e1ad0",
+      "source_report": ".work/followup-2027-01-01/upstream-final.json",
+      "source_report_sha256": "5f3da7f385caa7caf27b899958a28f439db088417f536b2a3607054893bdd96e"
+    },
+    "media": {
+      "file": "media.json",
+      "sha256": "a273bb2b062da4aeb5c2687841c6a96264703831006d7b1377d48823a8076d5c",
+      "source_report": "guest-delivery/media-software.log",
+      "source_report_sha256": "a273bb2b062da4aeb5c2687841c6a96264703831006d7b1377d48823a8076d5c"
+    },
+    "original-instances-preserved": {
+      "file": "original-instances-preserved.json",
+      "sha256": "8c00d4f7485d9bd572412a347155f056dd926ff8cde86d860d662d0380b5db8c",
+      "source_report": ".work/followup-2027-01-01/original-instances-preserved.json",
+      "source_report_sha256": "8c00d4f7485d9bd572412a347155f056dd926ff8cde86d860d662d0380b5db8c"
+    },
+    "historical-audit-preserved": {
+      "file": "historical-audit-preserved.json",
+      "sha256": "31fcd9c6d1da19988e5a59818c88c66d9439af7bddb20b3c99ab7a8df7b02908",
+      "source_report": ".work/followup-2027-01-01/historical-audit-preserved.json",
+      "source_report_sha256": "107a07c5f40840afcf4fb07afa3c8cd8ac9e6aab2bd34d748f501d28f081b249"
+    },
+    "clean-build-matching": {
+      "file": "clean-build-matching.json",
+      "sha256": "ed186d89bde757f67051ec16a52609e9973e8451065ebf197700dba5f58972a7",
+      "source_report": ".work/followup-2027-01-01/clean-build-matching.json",
+      "source_report_sha256": "ed186d89bde757f67051ec16a52609e9973e8451065ebf197700dba5f58972a7"
+    },
+    "media-codecs": {
+      "file": "media-codecs.json",
+      "sha256": "52701602af28c9654dde44b15457523db09ac2998265dff73cb4be5529e9aebe",
+      "source_report": ".work/followup-2027-01-01/media-codecs.json",
+      "source_report_sha256": "52701602af28c9654dde44b15457523db09ac2998265dff73cb4be5529e9aebe"
+    },
+    "delivery-core": {
+      "file": "delivery-core.json",
+      "sha256": "54daa5727d4cde464ccb0f6b0013d2d23a28ec643119007b39fd614eafddb53e",
+      "source_report": ".work/followup-2027-01-01/verify-delivery-core.json",
+      "source_report_sha256": "54daa5727d4cde464ccb0f6b0013d2d23a28ec643119007b39fd614eafddb53e"
+    },
+    "delivery-hardening": {
+      "file": "delivery-hardening.json",
+      "sha256": "b7b9bfb6332a06434c1b9357b6cf0c5cae09e333373619772301f647aca1e8e1",
+      "source_report": ".work/followup-2027-01-01/verify-delivery-hardening.json",
+      "source_report_sha256": "b7b9bfb6332a06434c1b9357b6cf0c5cae09e333373619772301f647aca1e8e1"
+    },
+    "delivery-susfs": {
+      "file": "delivery-susfs.json",
+      "sha256": "5618d1903bd47456393618d0e5692bcdeeb4bfea2bcfc20aa2a7a640ed72ec98",
+      "source_report": ".work/followup-2027-01-01/verify-delivery-susfs.json",
+      "source_report_sha256": "5618d1903bd47456393618d0e5692bcdeeb4bfea2bcfc20aa2a7a640ed72ec98"
+    },
+    "delivery-vendor": {
+      "file": "delivery-vendor.json",
+      "sha256": "1602d66957e5d84db8c3407d2a9c7dffd64f6597ef06de65fb61f0e428c196fc",
+      "source_report": ".work/followup-2027-01-01/verify-delivery-vendor.json",
+      "source_report_sha256": "1602d66957e5d84db8c3407d2a9c7dffd64f6597ef06de65fb61f0e428c196fc"
+    },
+    "media-OMX.qcom.video.decoder.avc": {
+      "file": "media-OMX.qcom.video.decoder.avc.json",
+      "sha256": "676a3e69fd52ec7630fabf91675c7e6b5191b341bb31c7d8c79635d03fe9408a",
+      "source_report": ".work/followup-2027-01-01/media-final/OMX.qcom.video.decoder.avc.json",
+      "source_report_sha256": "676a3e69fd52ec7630fabf91675c7e6b5191b341bb31c7d8c79635d03fe9408a"
+    },
+    "media-OMX.qcom.video.decoder.hevc": {
+      "file": "media-OMX.qcom.video.decoder.hevc.json",
+      "sha256": "c57aace6f0358f2d728c02c2bf1ee59848e6318b89291dab01e59f4991183739",
+      "source_report": ".work/followup-2027-01-01/media-final/OMX.qcom.video.decoder.hevc.json",
+      "source_report_sha256": "c57aace6f0358f2d728c02c2bf1ee59848e6318b89291dab01e59f4991183739"
+    },
+    "media-c2.android.hevc.decoder": {
+      "file": "media-c2.android.hevc.decoder.json",
+      "sha256": "29f69a34f5ac4556b5a915bddcf1d9626852b2592ed793b015ba168803e51c86",
+      "source_report": ".work/followup-2027-01-01/media-final/c2.android.hevc.decoder.json",
+      "source_report_sha256": "29f69a34f5ac4556b5a915bddcf1d9626852b2592ed793b015ba168803e51c86"
+    },
+    "media-c2.qti.avc.decoder": {
+      "file": "media-c2.qti.avc.decoder.json",
+      "sha256": "3488fe84f5578ecb59a57d02a1252739f35909f6dbee78d41d92bcced74a223c",
+      "source_report": ".work/followup-2027-01-01/media-final/c2.qti.avc.decoder.json",
+      "source_report_sha256": "3488fe84f5578ecb59a57d02a1252739f35909f6dbee78d41d92bcced74a223c"
+    },
+    "media-c2.qti.hevc.decoder": {
+      "file": "media-c2.qti.hevc.decoder.json",
+      "sha256": "f059f950de65ca2437c8e1bd761e35ec7d20f64434a96278f41b7e72567e3612",
+      "source_report": ".work/followup-2027-01-01/media-final/c2.qti.hevc.decoder.json",
+      "source_report_sha256": "f059f950de65ca2437c8e1bd761e35ec7d20f64434a96278f41b7e72567e3612"
+    },
+    "control-node-labels": {
+      "file": "control-node-labels.json",
+      "sha256": "846848774035fc6b76022a7119609a35787f192cd73bc29480a481d7b959416b",
+      "source_report": ".work/followup-2027-01-01/control-node-labels.json",
+      "source_report_sha256": "846848774035fc6b76022a7119609a35787f192cd73bc29480a481d7b959416b"
+    },
+    "arm64-scope": {
+      "file": "arm64-scope.json",
+      "sha256": "41143ce0e639dab04840f76385ceb667462739b3c2371b45475723f09f621fa3",
+      "note": "Supplemental aggregate/input identity; original private APK paths omitted"
+    },
+    "frida-client-bindings": {
+      "file": "frida-client-bindings.json",
+      "sha256": "e5ef0e7d6a2ab87bcd733c6fad89cedcf04c4a940701c0a4e0cbbec168b1603c",
+      "note": "Supplemental aggregate/input identity; original private APK paths omitted"
+    }
+  },
+  "notes": [
+    "Reports labeled earlier record their original candidate hashes. They are not silently relabeled as final-artifact observations.",
+    "Original full reports, logs, game metadata dumps and APKs remain in ignored local research directories. Public Unity reports omit game class/method dumps.",
+    "Final bundle/release verification is recorded separately after the clean matching builds."
+  ]
+}

@@ -105,8 +105,10 @@ def main():
             f"echo ROOT_STAT; {base}/path_probe {base}/merged/shared; "
             f"echo UPPER_LIST; {base}/path_probe {base}/merged/upper-only app; "
             f"echo ROOT_FS; {base}/state_probe root statfs {base}/merged")
-        record("overlay_statfs", "App sees lower ext4 type and its private read-only mount flags, original size 8 after copy-up; upper-only name omitted; root retains size 18 and overlay magic",
-               overlay, "type=ef53 flags=420" in overlay and "type=ef53 flags=421" in overlay and "type=794c7630" in overlay
+        lower_flags = int(re.search(r"LOWER\n.*?flags=([0-9a-f]+)", overlay, re.S).group(1), 16)
+        overlay_flags = int(re.search(r"OVERLAY\n.*?flags=([0-9a-f]+)", overlay, re.S).group(1), 16)
+        record("overlay_statfs", "App sees lower ext4 type and lower flags plus ST_RDONLY, original size 8 after copy-up; upper-only name omitted; root retains size 18 and overlay magic",
+               overlay, "type=ef53" in overlay and overlay_flags == (lower_flags | 1) and "type=794c7630" in overlay
                and "size=8 " in overlay.split("ROOT_STAT")[0] and "size=18 " in overlay.split("ROOT_STAT")[1]
                and "dirent=0" in overlay.split("UPPER_LIST")[1])
         report["implemented_checks_passed"] = all(v["passed"] for v in report["cases"].values() if not v["canonical_gap"])

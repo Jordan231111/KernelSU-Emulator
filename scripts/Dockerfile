@@ -1,4 +1,4 @@
-FROM ubuntu:22.04@sha256:252bffe20cd96f4eca79e59b95ac87d05021ab22fcf57f621f9e244645c4eac7
+FROM ubuntu:22.04@sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfaefc6653c8215aa876f7762f
 RUN apt-get update && task_cross_package='' \
     && if [ "$(dpkg --print-architecture)" != arm64 ]; then task_cross_package='gcc-9-aarch64-linux-gnu libc6-dev-arm64-cross'; fi \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \

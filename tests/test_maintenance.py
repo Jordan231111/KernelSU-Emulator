@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -15,6 +16,8 @@ from src.ksu_emulator.upstream import select_manager
 class CompatibilityTests(unittest.TestCase):
     def setUp(self):
         self.profile = load_profile()
+        # These tests exercise installation phases after candidate approval.
+        self.profile.setdefault("validation", {})["status"] = "verified"
 
     def test_app_only_update_is_candidate_for_reuse(self):
         result = compare_capture({"evidence": {**self.profile, "emulator_version": "2.0"}}, self.profile)
@@ -229,7 +232,7 @@ class CompatibilityTests(unittest.TestCase):
         mumu = Mock()
         adb = mumu.connect.return_value
         evidence = {**self.profile, "kernel_modules": "vaddress 100 0", "installer_ready": "1"}
-        adb.shell.side_effect = lambda command: "running" if command.startswith("getprop ") else '{"version":33355,"uapi":5}'
+        adb.shell.side_effect = lambda command: "running" if command.startswith("getprop ") else json.dumps({'version': self.profile['ksu_version'], 'uapi': self.profile['build']['uapi_version']})
         with patch("src.ksu_emulator.install.probe", return_value=evidence.copy()):
             result = verify(mumu, 2)
         self.assertFalse(result["kernel_module_listed"])
@@ -251,7 +254,7 @@ class CompatibilityTests(unittest.TestCase):
 
     def test_failed_cleanup_service_prevents_healthy_install_result(self):
         mumu = Mock()
-        mumu.connect.return_value.shell.side_effect = lambda command: "restarting" if command.startswith("getprop ") else '{"version":33355,"uapi":5}'
+        mumu.connect.return_value.shell.side_effect = lambda command: "restarting" if command.startswith("getprop ") else json.dumps({'version': self.profile['ksu_version'], 'uapi': self.profile['build']['uapi_version']})
         evidence = {**self.profile, "kernel_modules": "", "installer_ready": "1"}
         with patch("src.ksu_emulator.install.probe", return_value=evidence):
             result = verify(mumu, 2)
@@ -261,7 +264,7 @@ class CompatibilityTests(unittest.TestCase):
     def test_cleanup_process_accepts_proc_nul_and_rejects_extra_capabilities(self):
         mumu = Mock()
         adb = mumu.connect.return_value
-        api = '{"version":33355,"uapi":5}'
+        api = json.dumps({'version': self.profile['ksu_version'], 'uapi': self.profile['build']['uapi_version']})
         adb.shell.side_effect = lambda command: "running" if command.startswith("getprop ") else api
         state = ("u:r:mumu_disk_cleanup:s0\0Uid:\t1000\t1000\t1000\t1000\n"
                  "CapEff:\t0000000000200000\nCapPrm:\t0000000000200000\n"
@@ -270,7 +273,7 @@ class CompatibilityTests(unittest.TestCase):
         for process_state, expected in ((state, True),
                 (state.replace("CapEff:\t0000000000200000", "CapEff:\t0000000000200001"), False)):
             with self.subTest(expected=expected):
-                adb.su.side_effect = ["uid=0(root)\nKernel Version: 33355", api, process_state]
+                adb.su.side_effect = [f"uid=0(root)\nKernel Version: {self.profile['ksu_version']}", api, process_state]
                 with patch("src.ksu_emulator.install.probe", return_value=evidence.copy()):
                     result = verify(mumu, 2, root=True)
                 self.assertEqual(result["disk_cleanup_ready"], expected)

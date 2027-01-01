@@ -1,0 +1,95 @@
+{
+  "checked_at": "2027-01-01T06:55:35.642048+00:00",
+  "queries": {
+    "next_release": {
+      "url": "https://api.github.com/repos/KernelSU-Next/KernelSU-Next/releases/latest",
+      "observed": {
+        "tag_name": "v3.5.0",
+        "published_at": "2026-12-31T16:34:00Z",
+        "prerelease": false,
+        "html_url": "https://github.com/KernelSU-Next/KernelSU-Next/releases/tag/v3.5.0"
+      }
+    },
+    "next_legacy": {
+      "url": "https://api.github.com/repos/KernelSU-Next/KernelSU-Next/commits/legacy",
+      "observed": {
+        "sha": "aff55cb161b41be6668079b32db9b8609c7640fa",
+        "html_url": "https://github.com/KernelSU-Next/KernelSU-Next/commit/aff55cb161b41be6668079b32db9b8609c7640fa"
+      }
+    },
+    "susfs_stable": {
+      "url": "https://api.github.com/repos/inforcqb/susfs4ksu-for-lkm/releases/latest",
+      "observed": {
+        "tag_name": "ver2.3.0",
+        "published_at": "2026-11-27T17:19:51Z",
+        "prerelease": false,
+        "html_url": "https://github.com/inforcqb/susfs4ksu-for-lkm/releases/tag/ver2.3.0"
+      }
+    },
+    "susfs_main": {
+      "url": "https://api.github.com/repos/inforcqb/susfs4ksu-for-lkm/commits/main",
+      "observed": {
+        "sha": "be2580f29a1cefe9b15f2e53e964a6bd9bc0491e",
+        "html_url": "https://github.com/inforcqb/susfs4ksu-for-lkm/commit/be2580f29a1cefe9b15f2e53e964a6bd9bc0491e"
+      }
+    },
+    "susfs_feature": {
+      "url": "https://api.github.com/repos/inforcqb/susfs4ksu-for-lkm/commits/feat%2F2.4.0",
+      "observed": {
+        "sha": "24b2bae93c096c166f7c7a6403d6e3dc3e97d91c",
+        "html_url": "https://github.com/inforcqb/susfs4ksu-for-lkm/commit/24b2bae93c096c166f7c7a6403d6e3dc3e97d91c"
+      }
+    },
+    "susfs_prerelease": {
+      "url": "https://api.github.com/repos/inforcqb/susfs4ksu-for-lkm/releases/tags/v2.4.0-r9",
+      "observed": {
+        "tag_name": "v2.4.0-r9",
+        "published_at": "2026-12-20T10:34:19Z",
+        "prerelease": true,
+        "html_url": "https://github.com/inforcqb/susfs4ksu-for-lkm/releases/tag/v2.4.0-r9"
+      }
+    },
+    "windows_head": {
+      "url": "https://api.github.com/repos/abdoghanem2011/KernelSU-Next-MuMu-Windows/commits/main",
+      "observed": {
+        "sha": "db25bc5de12edffe3cf328d5f2f9dcc231f5ff05",
+        "html_url": "https://github.com/abdoghanem2011/KernelSU-Next-MuMu-Windows/commit/db25bc5de12edffe3cf328d5f2f9dcc231f5ff05"
+      }
+    },
+    "windows_issues": {
+      "url": "https://api.github.com/repos/abdoghanem2011/KernelSU-Next-MuMu-Windows/issues?state=all&per_page=100",
+      "observed": []
+    },
+    "windows_prs": {
+      "url": "https://api.github.com/repos/abdoghanem2011/KernelSU-Next-MuMu-Windows/pulls?state=all&per_page=100",
+      "observed": []
+    },
+    "frida": {
+      "url": "https://api.github.com/repos/frida/frida/releases/latest",
+      "observed": {
+        "tag_name": "17.32.3",
+        "published_at": "2026-12-23T22:08:32Z",
+        "prerelease": false,
+        "html_url": "https://github.com/frida/frida/releases/tag/17.32.3"
+      }
+    },
+    "frida_tools_tags": {
+      "url": "https://api.github.com/repos/frida/frida-tools/tags?per_page=1",
+      "observed": [
+        {
+          "sha": null,
+          "name": "14.13.2"
+        }
+      ]
+    },
+    "client_head": {
+      "url": "https://api.github.com/repos/sidex15/susfs4ksu-binaries/commits?per_page=1",
+      "observed": [
+        {
+          "sha": "78ad42654cbae06a12a7b2991def2a29108388cd",
+          "name": null
+        }
+      ]
+    }
+  }
+}

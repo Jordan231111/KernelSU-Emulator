@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import plistlib
+import re
 import shlex
 import shutil
 import time
@@ -10,6 +11,12 @@ from pathlib import Path
 from .common import Error, run, sha256
 
 DEFAULT_APP = Path("/Applications/MuMuPlayer Pro.app")
+
+
+class ControlError(Error):
+    def __init__(self, callback: dict):
+        self.code = callback.get("errcode")
+        super().__init__(f"MuMu control callback failed ({self.code}): {callback.get('message', 'unknown error')}")
 
 
 class Adb:
@@ -24,7 +31,10 @@ class Adb:
         return self.call("shell", command, timeout=timeout, check=check).stdout.decode(errors="replace").strip()
 
     def bytes(self, command: str) -> bytes:
-        return self.call("exec-out", command).stdout
+        # Shell v2 without a PTY preserves binary bytes, separates stderr and
+        # carries the remote exit status. exec-out merges error text into the
+        # payload and can report success when the guest command failed.
+        return self.call("shell", "-T", command).stdout
 
     def push(self, source: Path, dest: str) -> None:
         self.call("push", source, dest, timeout=120)
@@ -50,7 +60,47 @@ class MuMu:
             raise Error("MuMu returned invalid JSON") from exc
         if value.get("errcode") != 0 or "return" not in value:
             raise Error(f"MuMu {command} failed: {value.get('message', value)}")
-        return value["return"]
+        result = value["return"]
+        # The host request can succeed while the Android platform API fails.
+        # In particular, install_apk returned outer success for a missing share.
+        callback = result.get("callback") if isinstance(result, dict) else None
+        if command == "control" and isinstance(callback, dict) and callback.get("errcode") != 0:
+            raise ControlError(callback)
+        return result
+
+    def open_app(self, index: int, package: str) -> dict:
+        """Use MuMu's native app route and verify Android's resumed activity.
+
+        Pro 1.9.2 AppsManager's existing-task branch calls openTab but omits
+        setOKResponse. Only its 3002 reply can be recovered by this observation.
+        Other actions and errors retain call()'s strict callback handling.
+        """
+        if isinstance(index, bool) or not isinstance(index, int) or index < 0:
+            raise Error("An explicit nonnegative instance index is required")
+        if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_]+)+", package):
+            raise Error("Expected an Android package identifier")
+        warning = None
+        pattern = re.compile(r"(?:mResumedActivity|topResumedActivity|ResumedActivity):[^\n]*\s" + re.escape(package) + r"/[^\s}]+")
+        # The native bridge may acknowledge an open while Android is recovering
+        # its framework. Retry this idempotent launcher action once, retaining
+        # strict callback handling and requiring the actual resumed Activity.
+        for launch in range(2):
+            try:
+                result = self.call("control", str(index), "--action", "open_app", "--package", package)
+            except ControlError as exc:
+                if exc.code != 3002:
+                    raise
+                warning = str(exc)
+                result = {"index": index}
+            adb = self.connect(index)
+            for attempt in range(75):
+                match = pattern.search(adb.shell("dumpsys activity activities"))
+                if match:
+                    return {**result, "resumed_activity": match.group(0), "callback_warning": warning,
+                            "launch_attempts": launch + 1}
+                if attempt != 74:
+                    time.sleep(0.2)
+        raise Error(f"MuMu did not resume {package}" + (f" ({warning})" if warning else ""))
 
     def instances(self) -> list[dict]:
         return self.call("info", "all")["results"]

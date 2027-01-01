@@ -1,0 +1,286 @@
+{
+  "reference": "784ac9e6fd49bb02499b5b60c57ccc9d0c680204",
+  "observed_head": "f04b9e96ff82dad507406146abe8435c5fc9d11b",
+  "commits": [
+    {
+      "commit": "54f3b6a6e77f1a8f82d96b64254754fb1c2bc3b9",
+      "subject": "kernel: sus_path: Fix wrong logic for isolated process",
+      "files": [
+        {
+          "path": "kernel_patches/fs/susfs.c",
+          "line": 809,
+          "url": "https://gitlab.com/simonpunk/susfs4ksu/-/blob/54f3b6a6e77f1a8f82d96b64254754fb1c2bc3b9/kernel_patches/fs/susfs.c#L809"
+        }
+      ],
+      "decision": "Local caller gate accounts for Android isolated/app_zygote ranges and checks actual authorization rather than canonical task flags. Preserve measured UID/SID handling.",
+      "regression": "UID filtering, app_zygote range/source checks and ordinary/root tests."
+    },
+    {
+      "commit": "6205b1e5c24710b3b07505a2e6984dbba7dcf6a6",
+      "subject": "KernelSU: Sync with upstream",
+      "files": [
+        {
+          "path": "kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch",
+          "line": 599,
+          "url": "https://gitlab.com/simonpunk/susfs4ksu/-/blob/6205b1e5c24710b3b07505a2e6984dbba7dcf6a6/kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch#L599"
+        }
+      ],
+      "decision": "Synchronization of the canonical built-in integration. It cannot be applied wholesale to the proprietary 4.19 Image or used to replace Next legacy aff55cb1. Keep the exact independent-LKM and Next source decisions in the component matrix.",
+      "regression": "Review changed files at the immutable commit; local ABI, authorization, feature and lifecycle suites cover the selected implementation, not canonical internals."
+    },
+    {
+      "commit": "95b86d5b92536fdcbc79e2c318254cd9e995644e",
+      "subject": "kernel: selinux_hide: store and compare type_value in SUS_TYPE_HLIST",
+      "files": [
+        {
+          "path": "kernel_patches/fs/susfs.c",
+          "line": 53,
+          "url": "https://gitlab.com/simonpunk/susfs4ksu/-/blob/95b86d5b92536fdcbc79e2c318254cd9e995644e/kernel_patches/fs/susfs.c#L53"
+        }
+      ],
+      "decision": "Canonical SELinux-hide hash/type-value storage belongs to its built-in SID/AVD subsystem, not the independent main LKM. Do not transplant policy blob assumptions or imply enforcement from visibility.",
+      "regression": "Real SELinux policy/enforcement tests and preserved settings; no forced SID parser linked."
+    },
+    {
+      "commit": "76716bb0b4c371de3f005efd46bb6b74154c17d0",
+      "subject": "KernelSU: Sync with upstream",
+      "files": [
+        {
+          "path": "kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch",
+          "line": 179,
+          "url": "https://gitlab.com/simonpunk/susfs4ksu/-/blob/76716bb0b4c371de3f005efd46bb6b74154c17d0/kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch#L179"
+        }
+      ],
+      "decision": "Synchronization of the canonical built-in integration. It cannot be applied wholesale to the proprietary 4.19 Image or used to replace Next legacy aff55cb1. Keep the exact independent-LKM and Next source decisions in the component matrix.",
+      "regression": "Review changed files at the immutable commit; local ABI, authorization, feature and lifecycle suites cover the selected implementation, not canonical internals."
+    },
+    {
+      "commit": "d85ed77b9a7de1f345fef1b28c593d801715d714",
+      "subject": "kernel: selinux_hide: optimize susfs_av_rule_hash() and susfs_add_sus_avd_allowed_by_type()",
+      "files": [
+        {
+          "path": "kernel_patches/fs/susfs.c",
+          "line": 97,
+          "url": "https://gitlab.com/simonpunk/susfs4ksu/-/blob/d85ed77b9a7de1f345fef1b28c593d801715d714/kernel_patches/fs/susfs.c#L97"
+        }
+      ],
+      "decision": "Canonical SELinux-hide hash/type-value storage belongs to its built-in SID/AVD subsystem, not the independent main LKM. Do not transplant policy blob assumptions or imply enforcement from visibility.",
+      "regression": "Real SELinux policy/enforcement tests and preserved settings; no forced SID parser linked."
+    },
+    {
+      "commit": "088fd87d11809bc732c9d3d11f16b05af2c26b85",
+      "subject": "kernel & KernelSU: Refactor KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS",
+      "files": [
+        {
+          "path": "kernel_patches/50_add_susfs_in_gki-android12-5.10.patch",
+          "line": 2284,
+          "url": "https://gitlab.com/simonpunk/susfs4ksu/-/blob/088fd87d11809bc732c9d3d11f16b05af2c26b85/kernel_patches/50_add_susfs_in_gki-android12-5.10.patch#L2284"
+        },
+        {
+          "path": "kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch",
+          "line": 35,
+          "url": "https://gitlab.com/simonpunk/susfs4ksu/-/blob/088fd87d11809bc732c9d3d11f16b05af2c26b85/kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch#L35"
+        }
+      ],
+      "decision": "Canonical build-time kallsyms filtering modifies the kernel symbol table. MuMu retains the stock Image and uses runtime, identity-checked module/seq filtering instead; no build-time symbol deletion is imported.",
+      "regression": "Vendor vaddress retained; exact root-module names hidden; host hide-name tests. Arbitrary late modules remain separately limited."
+    },
+    {
+      "commit": "f71782b89139ef4631844aad6eb9bb10f5d09ae1",
+      "subject": "KernelSU: Sync with upstream",
+      "files": [
+        {
+          "path": "kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch",
+          "line": 3278,
+          "url": "https://gitlab.com/simonpunk/susfs4ksu/-/blob/f71782b89139ef4631844aad6eb9bb10f5d09ae1/kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch#L3278"
+        }
+      ],
+      "decision": "Synchronization of the canonical built-in integration. It cannot be applied wholesale to the proprietary 4.19 Image or used to replace Next legacy aff55cb1. Keep the exact independent-LKM and Next source decisions in the component matrix.",
+      "regression": "Review changed files at the immutable commit; local ABI, authorization, feature and lifecycle suites cover the selected implementation, not canonical internals."
+    },
+    {
+      "commit": "dd960139ccb53765896ee048be85ad7232d758cf",
+      "subject": "kernel: symbol_hide: Fix mistakenly hiding legit symbols",
+      "files": [
+        {
+          "path": "kernel_patches/50_add_susfs_in_gki-android12-5.10.patch",
+          "line": 2431,
+          "url": "https://gitlab.com/simonpunk/susfs4ksu/-/blob/dd960139ccb53765896ee048be85ad7232d758cf/kernel_patches/50_add_susfs_in_gki-android12-5.10.patch#L2431"
+        }
+      ],
+      "decision": "Canonical build-time kallsyms filtering modifies the kernel symbol table. MuMu retains the stock Image and uses runtime, identity-checked module/seq filtering instead; no build-time symbol deletion is imported.",
+      "regression": "Vendor vaddress retained; exact root-module names hidden; host hide-name tests. Arbitrary late modules remain separately limited."
+    },
+    {
+      "commit": "5c126c2d3ad4b2733115fd0c9eaf6c69ab3fe819",
+      "subject": "kernel: symbol_hide: update symbol list",
+      "files": [
+        {
+          "path": "kernel_patches/50_add_susfs_in_gki-android12-5.10.patch",
+          "line": 2431,
+          "url": "https://gitlab.com/simonpunk/susfs4ksu/-/blob/5c126c2d3ad4b2733115fd0c9eaf6c69ab3fe819/kernel_patches/50_add_susfs_in_gki-android12-5.10.patch#L2431"
+        }
+      ],
+      "decision": "Canonical build-time kallsyms filtering modifies the kernel symbol table. MuMu retains the stock Image and uses runtime, identity-checked module/seq filtering instead; no build-time symbol deletion is imported.",
+      "regression": "Vendor vaddress retained; exact root-module names hidden; host hide-name tests. Arbitrary late modules remain separately limited."
+    },
+    {
+      "commit": "b171b24ba026cd9e66f7f99b7ea4852d1bf9c916",
+      "subject": "KernelSU: sucompat: Fix cred leak in ksu_handle_execveat_init()",
+      "files": [
+        {
+          "path": "kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch",
+          "line": 2170,
+          "url": "https://gitlab.com/simonpunk/susfs4ksu/-/blob/b171b24ba026cd9e66f7f99b7ea4852d1bf9c916/kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch#L2170"
+        }
+      ],
+      "decision": "The leaking get_current_cred-based canonical sucompat init adapter is absent from the pinned Next legacy tree. Current native init tracker reads current_cred without taking an unbalanced reference.",
+      "regression": "Clean startup and repeated execve/execveat through current native dispatch."
+    },
+    {
+      "commit": "cfa08c385724de6a7c172a0e024b69ca3cd92953",
+      "subject": "kernel & KernelSU: Sync with upstrea and update symbol list",
+      "files": [
+        {
+          "path": "kernel_patches/50_add_susfs_in_gki-android12-5.10.patch",
+          "line": 2431,
+          "url": "https://gitlab.com/simonpunk/susfs4ksu/-/blob/cfa08c385724de6a7c172a0e024b69ca3cd92953/kernel_patches/50_add_susfs_in_gki-android12-5.10.patch#L2431"
+        },
+        {
+          "path": "kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch",
+          "line": 1,
+          "url": "https://gitlab.com/simonpunk/susfs4ksu/-/blob/cfa08c385724de6a7c172a0e024b69ca3cd92953/kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch#L1"
+        },
+        {
+          "path": "kernel_patches/fs/susfs.c",
+          "line": 2379,
+          "url": "https://gitlab.com/simonpunk/susfs4ksu/-/blob/cfa08c385724de6a7c172a0e024b69ca3cd92953/kernel_patches/fs/susfs.c#L2379"
+        }
+      ],
+      "decision": "Synchronization of the canonical built-in integration. It cannot be applied wholesale to the proprietary 4.19 Image or used to replace Next legacy aff55cb1. Keep the exact independent-LKM and Next source decisions in the component matrix.",
+      "regression": "Review changed files at the immutable commit; local ABI, authorization, feature and lifecycle suites cover the selected implementation, not canonical internals."
+    },
+    {
+      "commit": "3fae6ad608156a8bd3b354151283026349f7da08",
+      "subject": "KernelSU: Sync with upstream",
+      "files": [
+        {
+          "path": "kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch",
+          "line": 2620,
+          "url": "https://gitlab.com/simonpunk/susfs4ksu/-/blob/3fae6ad608156a8bd3b354151283026349f7da08/kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch#L2620"
+        }
+      ],
+      "decision": "Synchronization of the canonical built-in integration. It cannot be applied wholesale to the proprietary 4.19 Image or used to replace Next legacy aff55cb1. Keep the exact independent-LKM and Next source decisions in the component matrix.",
+      "regression": "Review changed files at the immutable commit; local ABI, authorization, feature and lifecycle suites cover the selected implementation, not canonical internals."
+    },
+    {
+      "commit": "6f9968f20f0afa11a21f40ed159262c3b3881c73",
+      "subject": "KernelSU: fix seccomp_filter_release WARN on 6.6 in disable_seccomp",
+      "files": [
+        {
+          "path": "kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch",
+          "line": 2927,
+          "url": "https://gitlab.com/simonpunk/susfs4ksu/-/blob/6f9968f20f0afa11a21f40ed159262c3b3881c73/kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch#L2927"
+        }
+      ],
+      "decision": "6.6 seccomp release WARN fix is not the 4.19 ABI. Keep measured legacy root-escape filter ownership; ordinary app filters are no longer removed.",
+      "regression": "Real app seccomp/revocation and owned root helpers; inspect kernel warnings."
+    },
+    {
+      "commit": "10182e277155b9b9f3875f1578711ab87da3c991",
+      "subject": "KernelSU: Sync with upstream",
+      "files": [
+        {
+          "path": "kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch",
+          "line": 160,
+          "url": "https://gitlab.com/simonpunk/susfs4ksu/-/blob/10182e277155b9b9f3875f1578711ab87da3c991/kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch#L160"
+        }
+      ],
+      "decision": "Synchronization of the canonical built-in integration. It cannot be applied wholesale to the proprietary 4.19 Image or used to replace Next legacy aff55cb1. Keep the exact independent-LKM and Next source decisions in the component matrix.",
+      "regression": "Review changed files at the immutable commit; local ABI, authorization, feature and lifecycle suites cover the selected implementation, not canonical internals."
+    },
+    {
+      "commit": "22cb310d506c77c81df6901724abf9fb28302690",
+      "subject": "kernel & KernelSU: Sync with upstream",
+      "files": [
+        {
+          "path": "kernel_patches/50_add_susfs_in_gki-android12-5.10.patch",
+          "line": 3476,
+          "url": "https://gitlab.com/simonpunk/susfs4ksu/-/blob/22cb310d506c77c81df6901724abf9fb28302690/kernel_patches/50_add_susfs_in_gki-android12-5.10.patch#L3476"
+        },
+        {
+          "path": "kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch",
+          "line": 601,
+          "url": "https://gitlab.com/simonpunk/susfs4ksu/-/blob/22cb310d506c77c81df6901724abf9fb28302690/kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch#L601"
+        }
+      ],
+      "decision": "Synchronization of the canonical built-in integration. It cannot be applied wholesale to the proprietary 4.19 Image or used to replace Next legacy aff55cb1. Keep the exact independent-LKM and Next source decisions in the component matrix.",
+      "regression": "Review changed files at the immutable commit; local ABI, authorization, feature and lifecycle suites cover the selected implementation, not canonical internals."
+    },
+    {
+      "commit": "9394914f9fd3f2279823ea36829899f5d589f429",
+      "subject": "KernelSU: capture sucompat sulog before escape and filename rewrite",
+      "files": [
+        {
+          "path": "kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch",
+          "line": 2498,
+          "url": "https://gitlab.com/simonpunk/susfs4ksu/-/blob/9394914f9fd3f2279823ea36829899f5d589f429/kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch#L2498"
+        }
+      ],
+      "decision": "Canonical sucompat logging order is outside the selected syscall-table implementation; local core retains native dispatch and current allowed-root logging behavior.",
+      "regression": "Native execve/execveat and root-helper behavior; do not equate log visibility with authorization."
+    },
+    {
+      "commit": "276b2328194da6700bf4df0475d9a6ea76032934",
+      "subject": "KernelSU: Move susfs version display from Makefile to Kbuild",
+      "files": [
+        {
+          "path": "kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch",
+          "line": 1,
+          "url": "https://gitlab.com/simonpunk/susfs4ksu/-/blob/276b2328194da6700bf4df0475d9a6ea76032934/kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch#L1"
+        }
+      ],
+      "decision": "Build-label relocation in the canonical KernelSU patch. Local engine/protocol/package identities are explicit profile fields and are not generated from that Makefile.",
+      "regression": "Matching manifests, module metadata and release payload checks."
+    },
+    {
+      "commit": "73bc7b81dbc87b8d276d62ccbca0364ae70f64cf",
+      "subject": "KernelSU: Fix memory leak for sulog",
+      "files": [
+        {
+          "path": "kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch",
+          "line": 2494,
+          "url": "https://gitlab.com/simonpunk/susfs4ksu/-/blob/73bc7b81dbc87b8d276d62ccbca0364ae70f64cf/kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch#L2494"
+        }
+      ],
+      "decision": "Canonical sulog ownership change is in its separate KernelSU integration patch. The supplied Next legacy implementation is independently pinned to its maintained head; that canonical patch is not a drop-in source update.",
+      "regression": "Current root grant/revocation, daemon and lifecycle checks; no canonical sulog runtime parity claim."
+    },
+    {
+      "commit": "fecbf967f1aa60b90adc8237ab79a615f603f578",
+      "subject": "kernel: sus_path: Always make sus paths visible to root allowed apps.",
+      "files": [
+        {
+          "path": "kernel_patches/fs/susfs.c",
+          "line": 130,
+          "url": "https://gitlab.com/simonpunk/susfs4ksu/-/blob/fecbf967f1aa60b90adc8237ab79a615f603f578/kernel_patches/fs/susfs.c#L130"
+        }
+      ],
+      "decision": "Intent already covered by the live KernelSU authorization/umount predicate; do not copy seccomp.mode==0 as a trust signal. Granted apps now correctly retain seccomp2 locally. Filter state is not a grant or revocation record.",
+      "regression": "Granted/revoked app FD authorization and real seccomp behavior; trusted versus ordinary path views."
+    },
+    {
+      "commit": "f04b9e96ff82dad507406146abe8435c5fc9d11b",
+      "subject": "KernelSU: Sync with upstream",
+      "files": [
+        {
+          "path": "kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch",
+          "line": 4086,
+          "url": "https://gitlab.com/simonpunk/susfs4ksu/-/blob/f04b9e96ff82dad507406146abe8435c5fc9d11b/kernel_patches/KernelSU/10_enable_susfs_for_ksu.patch#L4086"
+        }
+      ],
+      "decision": "Synchronization of the canonical built-in integration. It cannot be applied wholesale to the proprietary 4.19 Image or used to replace Next legacy aff55cb1. Keep the exact independent-LKM and Next source decisions in the component matrix.",
+      "regression": "Review changed files at the immutable commit; local ABI, authorization, feature and lifecycle suites cover the selected implementation, not canonical internals."
+    }
+  ]
+}
