@@ -631,7 +631,7 @@
     },
     "delivery": {
       "file": "delivery.json",
-      "sha256": "aaabc1322a6e7facc3033f0f586431399849cdd5d4245421fdf0601ce8b450f6",
+      "sha256": "45dd1b6eb50ed2c18b72b4a53a39ce1880b9251d04375c89df6ed7588c4215cd",
       "classification": "final delivery, preservation or cleanup verification"
     },
     "final-live-core": {
